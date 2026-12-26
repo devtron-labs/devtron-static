@@ -251,7 +251,7 @@ const faq = [
           <figcaption>Policies / Plugin policy</figcaption>
           <div class="uib">
             <div class="ul "><span>Pre-build</span><span>Secret scan</span><span><i class="pl ok">Present</i></span></div>
-            <div class="ul "><span>Post-build</span><span>Trivy image scan</span><span><i class="pl ok">Present</i></span></div>
+            <div class="ul "><span>Post-build</span><span>Image scan, your tool</span><span><i class="pl ok">Present</i></span></div>
             <div class="ul "><span>Pre-deploy</span><span>Load test with k6</span><span><i class="pl no">Missing</i></span></div>
             <p class="lg">Action if missing: block the pipeline.</p>
           </div>
@@ -326,7 +326,7 @@ const faq = [
       </div>
       <div role="tabpanel" id="pk21-3p" aria-labelledby="pk21-3" data-off>
         <h3>Security scans</h3>
-        <div class="pt"><p>See vulnerabilities, license risks and exposed secrets for the exact build.</p></div>
+        <div class="pt"><p>See vulnerabilities, license risks and exposed secrets for the exact build. Use the built-in scanners, or bring your own for images.</p></div>
         <figure class="shot">
           <img src="/img/scan.webp" alt="Image and code scan results in Devtron" loading="lazy" decoding="async">
         </figure>
@@ -433,6 +433,7 @@ const faq = [
       <li><span class="tk"><img src="/tools/grafana.webp" alt="" width="24" height="24" loading="lazy">Grafana</span></li>
       <li><span class="tk"><img src="/tools/trivy.webp" alt="" width="24" height="24" loading="lazy">Trivy</span></li>
       <li><span class="tk"><img src="/tools/snyk.webp" alt="" width="24" height="24" loading="lazy">Snyk</span></li>
+      <li><span class="tk"><svg class="ic" aria-hidden="true"><use href="#ic-plug"/></svg>Your own scanner</span></li>
       <li><span class="tk"><img src="/tools/slack.webp" alt="" width="24" height="24" loading="lazy">Slack</span></li>
       <li><span class="tk"><img src="/tools/microsoft-teams.webp" alt="" width="24" height="24" loading="lazy">Microsoft Teams</span></li>
     </ul>

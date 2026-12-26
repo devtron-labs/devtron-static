@@ -61,3 +61,4 @@ How to use this file: take an item by writing your name or branch in **Who**. Wh
 | 2026-12-26 | Checks for links, search basics, behavior, layout and accessibility                                         |
 | 2026-12-26 | Handover documents                                                                                          |
 | 2026-12-26 | Removed the 2023 website. The product owner confirmed the repository was stale and nothing deploys from it. |
+| 2026-12-26 | "Bring your own scanner" wherever the site mentions scan tools, with a section on the security page         |

@@ -1229,6 +1229,13 @@ pre {
   gap: 14px;
   align-items: center;
 }
+.tools .ic {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  stroke-width: 1.6;
+  color: var(--brand);
+}
 .tools img {
   width: 44px;
   height: 44px;
@@ -1608,6 +1615,12 @@ i.no {
   width: 24px;
   height: 24px;
   object-fit: contain;
+}
+.tk .ic {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--brand);
 }
 .trow {
   list-style: none;
@@ -2062,6 +2075,7 @@ body > footer .cols a:hover {
     padding: 12px;
     gap: 10px;
   }
+  .tools .ic,
   .tools img {
     width: 32px;
     height: 32px;

@@ -4,14 +4,18 @@ import Faq from '@/components/Faq.astro';
 
 const seo = {
   "title": "Kubernetes security, policy and approvals | Devtron",
-  "description": "Scan images, enforce policy, control access and require approvals on every Kubernetes deployment, with one audit trail for people and AI agents."
+  "description": "Scan images with your own scanner or ours, enforce policy and require approvals on every Kubernetes deployment, with one audit trail for people and agents."
 };
 
 // Shown on the page and written into its structured data.
 const faq = [
   {
     "q": "Can we use the scanners we already have?",
-    "a": "Yes. Devtron works with Trivy, Clair, Snyk, SonarQube, Docker Scout and AWS Inspector."
+    "a": "Yes. Trivy and Clair are supported out of the box, and Devtron also works with Snyk, SonarQube, Docker Scout and AWS Inspector. If you use another image scanner, you can connect that too."
+  },
+  {
+    "q": "How do we connect our own scanner?",
+    "a": "A super-admin registers it once: the tool, the pipeline step that runs it and a template that maps its results to Devtron’s format. This works for container image scans, and our support team helps you set it up. The steps are in the <a href=\"https://docs.devtron.ai/docs/user-guide/integrations/vulnerability-scanning/aws-inspector#integrating-your-own-scan-tool\" rel=\"noopener\">documentation</a>."
   },
   {
     "q": "Does Devtron help with PCI DSS, SOC 2 or SOX audits?",
@@ -31,7 +35,7 @@ const faq = [
 <Base {...seo} section="platform" id="security" parent={{"name": "Platform", "url": "/platform"}}>
 <section class="stage" data-f="front">
   <div class="txt">
-    <h1>Kubernetes security, built into every release</h1><p>Nine kinds of policy, image scanning and time-limited access protect every deployment. Pick an icon beside the animation to see what each policy stops.</p>
+    <h1>Kubernetes security, built into every release</h1><p>Nine kinds of policy, image scanning with the tool you choose and time-limited access protect every deployment. Pick an icon beside the animation to see what each policy stops.</p>
     <div class="act"><a class="btn alt" href="/demo">Book a demo</a></div>
   </div>
   <div class="dock" role="group" aria-label="Animation controls">
@@ -160,7 +164,7 @@ const faq = [
           <figcaption>Policies / Plugin policy</figcaption>
           <div class="uib">
             <div class="ul "><span>Pre-build</span><span>Secret scan</span><span><i class="pl ok">Present</i></span></div>
-            <div class="ul "><span>Post-build</span><span>Trivy image scan</span><span><i class="pl ok">Present</i></span></div>
+            <div class="ul "><span>Post-build</span><span>Image scan, your tool</span><span><i class="pl ok">Present</i></span></div>
             <div class="ul "><span>Pre-deploy</span><span>Load test with k6</span><span><i class="pl no">Missing</i></span></div>
             <p class="lg">Action if missing: block the pipeline.</p>
           </div>
@@ -204,13 +208,14 @@ const faq = [
       <div role="tabpanel" id="pk4-0p" aria-labelledby="pk4-0">
         <h3>Image and code scanning</h3>
         <div class="pt">
-          <p>Use the scanner you prefer and see results where developers already work.</p>
+          <p>Start with Trivy or Clair, or bring the scanner your security team already trusts. Developers see the results next to the build.</p>
           <ul class="trow">
             <li><span class="tk"><img src="/tools/trivy.webp" alt="" width="24" height="24" loading="lazy">Trivy</span></li>
             <li><span class="tk"><img src="/tools/clair.webp" alt="" width="24" height="24" loading="lazy">Clair</span></li>
             <li><span class="tk"><img src="/tools/snyk.webp" alt="" width="24" height="24" loading="lazy">Snyk</span></li>
             <li><span class="tk"><img src="/tools/sonarqube.webp" alt="" width="24" height="24" loading="lazy">SonarQube</span></li>
             <li><span class="tk"><img src="/tools/aws-inspector.webp" alt="" width="24" height="24" loading="lazy">AWS Inspector</span></li>
+            <li><span class="tk"><svg class="ic" aria-hidden="true"><use href="#ic-plug"/></svg>Your own scanner</span></li>
           </ul>
         </div>
         <figure class="shot">
@@ -255,6 +260,22 @@ const faq = [
         </figure>
       </div>
     </div>
+  </div>
+</section>
+<section class="band w" id="your-scanner">
+  <div class="duo">
+    <div class="head">
+      <h2>Bring your own image scanner</h2><p>Your security team has chosen a scanner, and it stays. Register it in Devtron once, and your pipelines can use it. Its findings are turned into Devtron’s standard format, with the CVE, severity and package for each one.</p><a class="go" href="https://docs.devtron.ai/docs/user-guide/integrations/vulnerability-scanning/aws-inspector#integrating-your-own-scan-tool" rel="noopener">See how to connect a scanner</a>
+    </div>
+    <figure class="ui ">
+      <figcaption>Security / Scan tools</figcaption>
+      <div class="uib">
+        <div class="ul "><span class="tk"><img src="/tools/trivy.webp" alt="" width="24" height="24" loading="lazy">Trivy</span><span>Images, code, manifests</span><span><i class="pl ok">Built in</i></span></div>
+        <div class="ul "><span class="tk"><img src="/tools/clair.webp" alt="" width="24" height="24" loading="lazy">Clair</span><span>Images</span><span><i class="pl ok">Built in</i></span></div>
+        <div class="ul "><span class="tk"><img src="/tools/aws-inspector.webp" alt="" width="24" height="24" loading="lazy">AWS Inspector</span><span>Images</span><span><i class="pl ok">Integration</i></span></div>
+        <div class="ul "><span class="tk"><svg class="ic" aria-hidden="true"><use href="#ic-plug"/></svg>Your own scanner</span><span>Images</span><span><i class="pl ok">Connect yours</i></span></div>
+      </div>
+    </figure>
   </div>
 </section>
 <section class="band">
