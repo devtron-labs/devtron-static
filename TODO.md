@@ -55,6 +55,7 @@ How to use this file: take an item by writing your name or branch in **Who**. Wh
 | Date       | Item                                                                                                        |
 | ---------- | ----------------------------------------------------------------------------------------------------------- |
 | 2026-12-26 | Every remaining page of the previous site: guides, FAQ, webinars, videos, ebooks, reviews, legal, campaigns |
+| 2026-12-26 | Menu on phones: an icon instead of text, a proper "Start free" button, a link to resources                  |
 | 2026-12-26 | News as a timeline by year, from 2021 to 2025                                                               |
 | 2026-12-26 | `npm run og` draws share images                                                                             |
 | 2026-12-26 | 30 pages written and designed, with product views, tool logos, all nine policies and team photos            |

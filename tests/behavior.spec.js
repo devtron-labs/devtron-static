@@ -95,7 +95,10 @@ test('videos: the player loads only after a click', async ({ page }) => {
 test('phone menu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, '/');
-  await page.click('#mbtn');
+  const button = page.getByRole('button', { name: 'Menu' });
+  await expect(button).toHaveText('');
+  await button.click();
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
   await page.locator('#panel-all a[href="/pricing"]').first().click();
   await page.waitForURL('**/pricing');
   await expect(page.locator('#panel-all')).toBeHidden();

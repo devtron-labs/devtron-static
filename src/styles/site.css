@@ -290,7 +290,7 @@ main.out {
   color: var(--soft);
   margin-bottom: 8px;
 }
-.panel a {
+.panel a:not(.btn) {
   display: block;
   text-decoration: none;
   padding: 9px 0;
@@ -320,10 +320,6 @@ main.out {
 .panel .wide a {
   break-inside: avoid;
 }
-.panel .btn {
-  display: inline-flex;
-  color: #fff;
-}
 @media (max-width: 1100px) {
   .top {
     padding: 11px var(--pad);
@@ -339,23 +335,61 @@ main.out {
     margin-right: auto;
   }
   #mbtn {
-    display: block;
+    display: grid;
+    place-items: center;
     appearance: none;
     background: none;
     border: 0;
     color: inherit;
-    font:
-      650 16px 'Funnel Display Variable',
-      Arial,
-      sans-serif;
-    min-height: 44px;
-    padding: 0 6px;
+    width: 48px;
+    height: 48px;
+    margin-right: -12px;
+    padding: 0;
     cursor: pointer;
+  }
+  /* three bars that turn into a cross while the menu is open */
+  #mbtn i {
+    position: relative;
+  }
+  #mbtn i,
+  #mbtn i::before,
+  #mbtn i::after {
+    width: 24px;
+    height: 3px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+  #mbtn i::before,
+  #mbtn i::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    transition: transform 0.2s;
+  }
+  #mbtn i::before {
+    transform: translateY(-8px);
+  }
+  #mbtn i::after {
+    transform: translateY(8px);
+  }
+  #mbtn[aria-expanded='true'] i {
+    background: none;
+  }
+  #mbtn[aria-expanded='true'] i::before {
+    transform: rotate(45deg);
+  }
+  #mbtn[aria-expanded='true'] i::after {
+    transform: rotate(-45deg);
   }
   .panel {
     grid-template-columns: minmax(0, 1fr);
     inset: 0;
     padding-top: 86px;
+  }
+  .panel .btn {
+    width: 100%;
+    max-width: 420px;
   }
   .panel .wide {
     grid-column: auto;

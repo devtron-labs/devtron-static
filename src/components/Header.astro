@@ -32,8 +32,8 @@ const here = (s) => (s === section ? { 'aria-current': 'true' } : {});
   <a class="btn" href="/demo">
     Book a demo
   </a>
-  <button id="mbtn" type="button" data-panel="all" aria-expanded="false">
-    Menu
+  <button id="mbtn" type="button" data-panel="all" aria-expanded="false" aria-label="Menu">
+    <i></i>
   </button>
 </header>
 <div class="panel" id="panel-plat" hidden>
@@ -168,6 +168,9 @@ const here = (s) => (s === section ? { 'aria-current': 'true' } : {});
     </a>
     <a href="https://docs.devtron.ai/" rel="noopener">
       <b>Docs</b>
+    </a>
+    <a href="/resources">
+      <b>Resources</b>
     </a>
     <a href="/about">
       <b>About</b>

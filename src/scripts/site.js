@@ -19,7 +19,6 @@ function menu(name) {
   });
   $$('[data-panel]').forEach((b) => b.setAttribute('aria-expanded', b.dataset.panel === name));
   $('top').classList.toggle('lit', !!name);
-  $('mbtn').textContent = name ? 'Close' : 'Menu';
   document.documentElement.style.overflow = name === 'all' ? 'hidden' : '';
 }
 document.addEventListener('click', (e) => {
