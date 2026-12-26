@@ -1,0 +1,49 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const seo = {
+  "title": "Contact Devtron: sales, support and partnerships",
+  "description": "Contact Devtron about pricing, support, partnerships or press. Find our offices in Delaware and Gurugram, or ask the community on Discord."
+};
+---
+
+<Base {...seo} section="about" id="contact">
+<section class="stage form" data-f="line">
+  <div class="two">
+    <div>
+      <h1>Contact Devtron</h1><p class="lead">An engineer reads these and writes back.</p>
+      <div class="rows">
+        <div class="row" style="grid-template-columns:1fr">
+          <h2>Already a customer?</h2><p>Use your support channel for the fastest answer.</p>
+        </div>
+        <div class="row" style="grid-template-columns:1fr">
+          <h2>Using the open source?</h2><p><a href="https://discord.devtron.ai/" rel="noopener">Ask on Discord</a>. The team and other users are there.</p>
+        </div>
+      </div>
+    </div>
+    <form data-astro-reload data-form="contact">
+      <label for="ct-n">Name<input id="ct-n" name="name" autocomplete="name" required></label><label for="ct-e">Work email<input id="ct-e" name="email" type="email" autocomplete="email" required></label><label for="ct-c">Company<input id="ct-c" name="company" autocomplete="organization" required></label><label for="ct-k">What’s it about?<select id="ct-k" name="topic"><option>Pricing and plans</option><option>OSS Plus support</option><option>Partnerships</option><option>Press</option><option>Something else</option></select></label><label class="full" for="ct-m">Your message<textarea id="ct-m" name="message" required></textarea></label><label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="full act">
+        <button class="btn" type="submit">Send message</button>
+      </div>
+      <p class="full" data-sent role="status" hidden></p><small class="full">By sending this, you agree to our <a href="/privacy-policy">privacy policy</a>.</small>
+    </form>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Our offices</h2>
+  </div>
+  <div class="rows" data-lay="wide">
+    <div class="row">
+      <h2>Gurugram, India</h2>
+      <div><p>1st Floor, The Circle.Work, Unitech Trade Center, Block D, Sushant Lok Phase I, Sector 43, Gurugram, Haryana 122009</p></div>
+    </div>
+    <div class="row">
+      <h2>Dover, United States</h2>
+      <div><p>Devtron Inc., 8 The Green, Suite A, Dover, DE 19901</p></div>
+    </div>
+  </div>
+  <!--/rows-->
+</section>
+</Base>

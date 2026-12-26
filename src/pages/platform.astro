@@ -1,0 +1,280 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const seo = {
+  "title": "Kubernetes DevOps platform: build, deploy, run | Devtron",
+  "description": "Devtron joins CI/CD, GitOps, policy, cluster management, cost and AI incident response in one Kubernetes platform. See how the parts work together."
+};
+---
+
+<Base {...seo} section="platform" id="platform">
+<section class="stage" data-f="platform">
+  <div class="txt">
+    <h1>One Kubernetes platform, from commit to production</h1><p>Build, deploy, secure, run and pay for your applications in one system. Your team and your agents work from the same records.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="https://license.devtron.ai/dashboard" rel="noopener">Start free</a></div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>What’s in the platform</h2>
+  </div>
+  <ul class="index">
+    <li class=vt>
+      <a href="/platform/application-management"><span class="tt"><b>Applications</b><span>CI/CD, GitOps, promotion and releases for every app you run on Kubernetes.</span></span>
+      <figure class="ui ">
+        <figcaption>Build & Deploy / catalog-api</figcaption>
+        <div class="uib">
+          <div class="nd"><b class="on">Build<small>4 min</small></b><b class="on">Scan<small>passed</small></b><b class="on">Staging<small>healthy</small></b><b class="hot">Production<small>needs approval</small></b></div>
+        </div>
+      </figure>
+    </a>
+  </li>
+  <li class=vt>
+    <a href="/platform/infrastructure-management"><span class="tt"><b>Infrastructure</b><span>Every cluster, node, workload and Helm release in one console.</span></span>
+    <figure class="ui ">
+      <figcaption>Cluster / Upgrade readiness</figcaption>
+      <div class="uib">
+        <div class="ul "><span>Kubernetes 1.33 to 1.34</span><span></span><span><i class="pl hot">2 to fix</i></span></div>
+        <div class="ul "><span>Deprecated API</span><span>ingress in legacy-web</span><span><i class="pl no">Fix</i></span></div>
+        <div class="ul "><span>Add-ons</span><span>6 compatible</span><span><i class="pl ok">Ready</i></span></div>
+        <div class="ul "><span>Workloads</span><span>212 compatible</span><span><i class="pl ok">Ready</i></span></div>
+      </div>
+    </figure>
+  </a>
+</li>
+<li class=vt>
+  <a href="/platform/security-compliance"><span class="tt"><b>Security</b><span>Scanning, policy, approvals and access that apply on every deployment.</span></span>
+  <figure class="ui ">
+    <figcaption>Security / Vulnerability policy</figcaption>
+    <div class="uib">
+      <div class="ul "><span>Critical</span><span>Every environment</span><span><i class="pl no">Block</i></span></div>
+      <div class="ul "><span>High, fix available</span><span>Production</span><span><i class="pl no">Block</i></span></div>
+      <div class="ul "><span>High, no fix yet</span><span>Production</span><span><i class="pl ">Allow</i></span></div>
+      <div class="ul "><span>CVE-2024-6387</span><span>One app, 7 days</span><span><i class="pl hot">Exception</i></span></div>
+    </div>
+  </figure>
+</a>
+</li>
+<li class=vt>
+<a href="/platform/finops-cloud-cost-management"><span class="tt"><b>Cost</b><span>Spend by app, team and environment, with savings ready to approve.</span></span>
+<figure class="ui ">
+  <figcaption>Cost visibility / This month</figcaption>
+  <div class="uib">
+    <div class="br"><span>payments</span><b class="" style="width:86%"></b><em>$12,400</em></div>
+    <div class="br"><span>search</span><b class="" style="width:61%"></b><em>$8,760</em></div>
+    <div class="br"><span>ml-platform</span><b class="" style="width:48%"></b><em>$6,910</em></div>
+    <div class="br"><span>checkout</span><b class="" style="width:34%"></b><em>$4,880</em></div>
+    <div class="br"><span>idle</span><b class="hot" style="width:22%"></b><em>$3,150</em></div>
+  </div>
+</figure>
+</a>
+</li>
+<li class=vt>
+<a href="/platform/gpu-orchestration"><span class="tt"><b>GPUs</b><span>Scheduling, sharing and cost for training and inference.</span></span>
+<figure class="ui ">
+<figcaption>GPU / Shared card</figcaption>
+<div class="uib">
+  <div class="mg"><i style="flex:3">training<small>3g.40gb</small></i><i style="flex:2" class="b">inference<small>2g.20gb</small></i><i style="flex:1" class="c">notebook<small>1g.10gb</small></i><i style="flex:1" class="d">free</i></div>
+</div>
+</figure>
+</a>
+</li>
+<li class=vt>
+<a href="/atlas"><span class="tt"><b>Atlas, the AI SRE</b><span>An agent that investigates incidents, proposes fixes and checks they worked.</span></span>
+<figure class="ui talk">
+<figcaption>Atlas</figcaption>
+<div class="uib">
+<div class="bb me">Why are checkout responses slow?</div>
+<div class="bb">payments-api v2.41.0 raised memory use. Two pods restarted at 14:28, seven minutes after the deployment.</div>
+<div class="bb">
+  I can roll back to v2.40.3.<p class="bt"><i>Approve</i><i>Not now</i></p>
+</div>
+</div>
+</figure>
+</a>
+</li>
+<li class=vt>
+<a href="/platform/agent-control"><span class="tt"><b>Agent control</b><span>The permissions, approvals and audit trail that agents work under.</span></span>
+<figure class="ui ">
+<figcaption>Agents / Permissions</figcaption>
+<div class="uib">
+<div class="ul "><span>Clusters</span><span>staging, prod-in-1</span><span></span></div>
+<div class="ul "><span>Namespaces</span><span>payments, search</span><span></span></div>
+<div class="ul "><span>Runbooks</span><span>Restart, scale, roll back</span><span></span></div>
+<div class="ul "><span>Until</span><span>31 January</span><span></span></div>
+</div>
+</figure>
+</a>
+</li>
+</ul>
+</section>
+<section class="band">
+<div class="head">
+<h2>Everything that comes with it</h2><p>The parts you’d otherwise buy, build or wire together.</p>
+</div>
+<div class="caps">
+<div>
+<h3><a href="/platform/application-management">Build</a></h3>
+<ul>
+<li>Build cache</li>
+<li>Build infrastructure profiles</li>
+<li>Pre-build and post-build steps</li>
+<li>Scheduled jobs</li>
+<li>x86 and ARM images</li>
+<li>External CI</li>
+</ul>
+</div>
+<div>
+<h3><a href="/platform/application-management">Deploy</a></h3>
+<ul>
+<li>Canary, blue-green and rolling</li>
+<li>Rollback</li>
+<li>Argo CD and Flux</li>
+<li>Configuration comparison</li>
+<li>Environment overrides</li>
+<li>Scoped variables</li>
+<li>Application groups</li>
+<li>Bulk edit</li>
+<li>Deployment metrics</li>
+</ul>
+</div>
+<div>
+<h3><a href="/platform/security-compliance">Govern</a></h3>
+<ul>
+<li>Nine kinds of policy</li>
+<li>Image and code scanning</li>
+<li>SSO and permission groups</li>
+<li>Time-based access</li>
+<li>API tokens</li>
+<li>Audit log</li>
+</ul>
+</div>
+<div>
+<h3><a href="/solutions/customer-end-deployment">Release</a></h3>
+<ul>
+<li>Release hub</li>
+<li>Release tracks</li>
+<li>Tenants and installations</li>
+<li>Offline packages</li>
+</ul>
+</div>
+<div>
+<h3><a href="/platform/infrastructure-management">Operate</a></h3>
+<ul>
+<li>Resource browser</li>
+<li>Cluster terminal</li>
+<li>Helm marketplace</li>
+<li>Watchers and runbooks</li>
+<li>Upgrade readiness</li>
+<li>Backup and restore</li>
+</ul>
+</div>
+<div>
+<h3><a href="/platform/finops-cloud-cost-management">Spend less</a></h3>
+<ul>
+<li>Cost by app and team</li>
+<li>Anomaly alerts</li>
+<li>Right-sizing</li>
+<li>Hibernation</li>
+<li>Spot capacity</li>
+<li>GPU sharing</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="band">
+<h2>Why agents need one system</h2><p class="lead">An agent is only as good as what it can see. When builds, deployments and clusters live in separate tools, it has to guess what changed. Devtron already has the record.</p>
+<div class="man">
+<header>payments-api v2.41.0<span>Example record</span></header>
+<div class="ln ">
+<b>Built</b>
+<div>From commit 8f31c2a, by the Java template</div>
+<div>14:02</div>
+</div>
+<div class="ln ">
+<b>Checked</b>
+<div>No critical vulnerabilities, policy passed</div>
+<div>14:06</div>
+</div>
+<div class="ln ">
+<b>Approved</b>
+<div>By the service owner</div>
+<div>14:20</div>
+</div>
+<div class="ln ">
+<b>Deployed</b>
+<div>Production, EKS Mumbai</div>
+<div>14:21</div>
+</div>
+<div class="ln hot">
+<b>Errors began</b>
+<div>Seven minutes after this deployment</div>
+<div>14:28</div>
+</div>
+<div class="ln hot">
+<b>Atlas</b>
+<div>Proposes rollback to v2.40.3, the last healthy release</div>
+<div>14:29</div>
+</div>
+</div>
+</section>
+<section class="band">
+<div class="head">
+<h2>Where it runs</h2>
+</div>
+<div class="rows" data-lay="wide">
+<div class="row">
+<h3>Your clusters</h3>
+<div>
+<p>Self-host Devtron on any Kubernetes you run.</p>
+<ul class="trow">
+<li><span class="tk"><img src="/tools/amazon-eks.webp" alt="" width="24" height="24" loading="lazy">Amazon EKS</span></li>
+<li><span class="tk"><img src="/tools/google-gke.webp" alt="" width="24" height="24" loading="lazy">Google GKE</span></li>
+<li><span class="tk"><img src="/tools/azure-aks.webp" alt="" width="24" height="24" loading="lazy">Azure AKS</span></li>
+<li><span class="tk"><img src="/tools/openshift.webp" alt="" width="24" height="24" loading="lazy">OpenShift</span></li>
+<li><span class="tk"><img src="/tools/rancher.webp" alt="" width="24" height="24" loading="lazy">Rancher</span></li>
+<li><span class="tk"><img src="/tools/k3s.webp" alt="" width="24" height="24" loading="lazy">K3s</span></li>
+</ul>
+</div>
+</div>
+<div class="row">
+<h3>Our cloud</h3>
+<div><p>Enterprise teams can choose the managed SaaS option. You can try it for 30 days on Freemium.</p></div>
+</div>
+<div class="row">
+<h3>Closed networks</h3>
+<div><p>Install and ship releases in air-gapped and restricted environments.</p></div>
+</div>
+</div>
+<!--/rows-->
+</section>
+<section class="band">
+<div class="head">
+<h2>How teams move over</h2>
+</div>
+<ol class="track">
+<li style="--k:25%">
+<i class="box"></i>
+<div><h3>Connect what you have</h3><p>Link Git, registries, clusters and any CI you want to keep.</p></div>
+</li>
+<li style="--k:50%">
+<i class="box"></i>
+<div><h3>Bring in one service</h3><p>Start with a single app and a template your team agrees on.</p></div>
+</li>
+<li style="--k:75%">
+<i class="box"></i>
+<div><h3>Turn that into the standard</h3><p>Other teams reuse the template, with the policies already in it.</p></div>
+</li>
+<li style="--k:100%">
+<i class="box"></i>
+<div><h3>Hand agents the routine work</h3><p>Begin with suggestions. Move jobs to approval, then to automatic, as trust builds.</p></div>
+</li>
+</ol>
+</section>
+<section class="stage end" data-f="close">
+<div class="txt">
+<h2>See it with your own setup</h2><p>Bring your current pipeline and cluster layout. We’ll show you what stays, what moves and what an agent could take on.</p>
+<div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/pricing">See pricing</a></div>
+</div>
+</section>
+</Base>

@@ -1,0 +1,80 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const seo = {
+  "title": "Book a Devtron demo",
+  "description": "Book 30 minutes with a Devtron engineer. See your build, approval, deployment and incident flow on Kubernetes, based on how your team works."
+};
+---
+
+<Base {...seo} section="" id="demo">
+<section class="stage form" data-f="line">
+  <div class="two">
+    <div>
+      <h1>Book a Devtron demo</h1><p class="lead">Thirty minutes, shaped around how you run Kubernetes today.</p>
+      <div class="rows">
+        <div class="row" style="grid-template-columns:1fr">
+          <h2>You’ll see</h2><p>An app set up from a repository, a production approval, and an incident that Atlas traces and fixes.</p>
+        </div>
+        <div class="row" style="grid-template-columns:1fr">
+          <h2>You’ll leave with</h2><p>A view of what fits your setup, what doesn’t, and what it would cost.</p>
+        </div>
+      </div>
+      <figure class="mini">
+        <blockquote>“Our dev teams are now self-sufficient, letting DevOps focus on bigger challenges.”</blockquote><figcaption>Ravi Ranjan Kumar, DevOps Lead, BharatPe</figcaption>
+      </figure>
+    </div>
+    <form data-astro-reload data-form="demo">
+      <label for="dm-n">Name<input id="dm-n" name="name" autocomplete="name" required></label><label for="dm-e">Work email<input id="dm-e" name="email" type="email" autocomplete="email" required></label><label for="dm-c">Company<input id="dm-c" name="company" autocomplete="organization" required></label><label for="dm-k">Clusters you run<select id="dm-k" name="clusters"><option>1</option><option>2–5</option><option>6–10</option><option>11–25</option><option>More than 25</option></select></label><label class="full" for="dm-m">What would you like to see? (optional)<textarea id="dm-m" name="message"></textarea></label><label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="full act">
+        <button class="btn" type="submit">Book a demo</button>
+      </div>
+      <p class="full" data-sent role="status" hidden></p><small class="full">By sending this, you agree to our <a href="/privacy-policy">privacy policy</a>.</small>
+    </form>
+  </div>
+</section>
+<section class="band w">
+  <h2>Prefer to look around alone?</h2><p class="lead">Freemium covers one cluster with Atlas included.</p>
+  <div style="margin-top:32px">
+    <div class="act"><a class="btn" href="https://license.devtron.ai/dashboard" rel="noopener">Start free</a><a class="btn alt" href="/open-source">Install open source</a></div>
+  </div>
+  <ul class="logos" aria-label="Teams running production Kubernetes on Devtron">
+    <li>
+      <img src="/logos/delhivery.svg" alt="Delhivery">
+    </li>
+    <li>
+      <img src="/logos/tata-1mg.svg" alt="Tata 1mg">
+    </li>
+    <li>
+      <img src="/logos/bharatpe.svg" alt="BharatPe">
+    </li>
+    <li>
+      <img src="/logos/cars24.svg" alt="Cars24">
+    </li>
+    <li>
+      <img src="/logos/zupee.svg" alt="Zupee">
+    </li>
+    <li>
+      <img src="/logos/xoxoday.svg" alt="Xoxoday">
+    </li>
+    <li>
+      <img src="/logos/atlan.svg" alt="Atlan">
+    </li>
+    <li>
+      <img src="/logos/6sense.svg" alt="6sense">
+    </li>
+    <li>
+      <img src="/logos/dmi-finance.svg" alt="DMI Finance">
+    </li>
+    <li>
+      <img src="/logos/lemnisk.svg" alt="Lemnisk">
+    </li>
+    <li>
+      <img src="/logos/emt-madrid.svg" alt="EMT Madrid">
+    </li>
+    <li>
+      <img src="/logos/texas-tech.svg" alt="Texas Tech">
+    </li>
+  </ul>
+</section>
+</Base>

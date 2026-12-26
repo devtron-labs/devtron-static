@@ -1,0 +1,256 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const seo = {
+  "title": "Devtron integrations for Kubernetes and DevOps tools",
+  "description": "Connect Devtron to Git, CI, Argo CD, Flux, registries, scanners, monitoring, chat and SSO. Find the tools you use and keep them."
+};
+---
+
+<Base {...seo} section="solutions" id="integrations">
+<section class="stage" data-f="hub">
+  <div class="txt">
+    <h1>Connect Devtron to your DevOps tools</h1><p>Keep your Git, CI, registry, scanner and chat. Devtron works with more than 100 tools.</p>
+  </div>
+</section>
+<section class="band slim">
+  <label for="find" class="findl">Find a tool<input class="find" id="find" type="search" placeholder="Try Argo CD or Slack"></label>
+  <div class="pick picks" data-filter="tool" role="group" aria-label="Filter by type">
+    <button type="button" aria-pressed="true" data-v="all">All</button><button type="button" aria-pressed="false" data-v="0">Source code</button><button type="button" aria-pressed="false" data-v="1">CI</button><button type="button" aria-pressed="false" data-v="2">Build</button><button type="button" aria-pressed="false" data-v="3">GitOps and Helm</button><button type="button" aria-pressed="false" data-v="4">Kubernetes</button><button type="button" aria-pressed="false" data-v="5">Registries</button><button type="button" aria-pressed="false" data-v="6">Security</button><button type="button" aria-pressed="false" data-v="7">Monitoring</button><button type="button" aria-pressed="false" data-v="8">Notifications</button><button type="button" aria-pressed="false" data-v="9">Sign-in</button>
+  </div>
+  <ul class="tools">
+    <li data-tool="0">
+      <img src="/tools/github.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>GitHub</b>Source code</div>
+    </li>
+    <li data-tool="0">
+      <img src="/tools/gitlab.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>GitLab</b>Source code</div>
+    </li>
+    <li data-tool="0">
+      <img src="/tools/bitbucket.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Bitbucket</b>Source code</div>
+    </li>
+    <li data-tool="1">
+      <img src="/tools/jenkins.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Jenkins</b>CI</div>
+    </li>
+    <li data-tool="1">
+      <img src="/tools/github-actions.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>GitHub Actions</b>CI</div>
+    </li>
+    <li data-tool="1">
+      <img src="/tools/gitlab-ci.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>GitLab CI</b>CI</div>
+    </li>
+    <li data-tool="1">
+      <img src="/tools/circleci.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>CircleCI</b>CI</div>
+    </li>
+    <li data-tool="1">
+      <img src="/tools/azure-pipelines.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Azure Pipelines</b>CI</div>
+    </li>
+    <li data-tool="1">
+      <img src="/tools/bamboo.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Bamboo</b>CI</div>
+    </li>
+    <li data-tool="1">
+      <img src="/tools/tekton.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Tekton</b>CI</div>
+    </li>
+    <li data-tool="1">
+      <img src="/tools/travis-ci.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Travis CI</b>CI</div>
+    </li>
+    <li data-tool="2">
+      <img src="/tools/docker.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Docker</b>Build</div>
+    </li>
+    <li data-tool="2">
+      <img src="/tools/buildpacks.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Buildpacks</b>Build</div>
+    </li>
+    <li data-tool="3">
+      <img src="/tools/argo-cd.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Argo CD</b>GitOps and Helm</div>
+    </li>
+    <li data-tool="3">
+      <img src="/tools/flux-cd.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Flux CD</b>GitOps and Helm</div>
+    </li>
+    <li data-tool="3">
+      <img src="/tools/helm.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Helm</b>GitOps and Helm</div>
+    </li>
+    <li data-tool="4">
+      <img src="/tools/amazon-eks.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Amazon EKS</b>Kubernetes</div>
+    </li>
+    <li data-tool="4">
+      <img src="/tools/google-gke.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Google GKE</b>Kubernetes</div>
+    </li>
+    <li data-tool="4">
+      <img src="/tools/azure-aks.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Azure AKS</b>Kubernetes</div>
+    </li>
+    <li data-tool="4">
+      <img src="/tools/rke2.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>RKE2</b>Kubernetes</div>
+    </li>
+    <li data-tool="4">
+      <img src="/tools/k3s.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>K3s</b>Kubernetes</div>
+    </li>
+    <li data-tool="4">
+      <img src="/tools/on-prem-clusters.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>On-prem clusters</b>Kubernetes</div>
+    </li>
+    <li data-tool="5">
+      <img src="/tools/amazon-ecr.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Amazon ECR</b>Registries</div>
+    </li>
+    <li data-tool="5">
+      <img src="/tools/azure-acr.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Azure ACR</b>Registries</div>
+    </li>
+    <li data-tool="5">
+      <img src="/tools/google-gcr.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Google GCR</b>Registries</div>
+    </li>
+    <li data-tool="5">
+      <img src="/tools/docker-hub.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Docker Hub</b>Registries</div>
+    </li>
+    <li data-tool="5">
+      <img src="/tools/harbor.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Harbor</b>Registries</div>
+    </li>
+    <li data-tool="6">
+      <img src="/tools/trivy.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Trivy</b>Security</div>
+    </li>
+    <li data-tool="6">
+      <img src="/tools/snyk.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Snyk</b>Security</div>
+    </li>
+    <li data-tool="6">
+      <img src="/tools/clair.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Clair</b>Security</div>
+    </li>
+    <li data-tool="6">
+      <img src="/tools/sonarqube.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>SonarQube</b>Security</div>
+    </li>
+    <li data-tool="6">
+      <img src="/tools/docker-scout.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Docker Scout</b>Security</div>
+    </li>
+    <li data-tool="6">
+      <img src="/tools/aws-inspector.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>AWS Inspector</b>Security</div>
+    </li>
+    <li data-tool="7">
+      <img src="/tools/prometheus.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Prometheus</b>Monitoring</div>
+    </li>
+    <li data-tool="7">
+      <img src="/tools/grafana.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Grafana</b>Monitoring</div>
+    </li>
+    <li data-tool="8">
+      <img src="/tools/slack.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Slack</b>Notifications</div>
+    </li>
+    <li data-tool="8">
+      <img src="/tools/microsoft-teams.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Microsoft Teams</b>Notifications</div>
+    </li>
+    <li data-tool="8">
+      <img src="/tools/email.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Email</b>Notifications</div>
+    </li>
+    <li data-tool="8">
+      <img src="/tools/webhook.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Webhook</b>Notifications</div>
+    </li>
+    <li data-tool="9">
+      <img src="/tools/google.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Google</b>Sign-in</div>
+    </li>
+    <li data-tool="9">
+      <img src="/tools/github-sso.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>GitHub SSO</b>Sign-in</div>
+    </li>
+    <li data-tool="9">
+      <img src="/tools/gitlab-sso.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>GitLab SSO</b>Sign-in</div>
+    </li>
+    <li data-tool="9">
+      <img src="/tools/microsoft.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Microsoft</b>Sign-in</div>
+    </li>
+    <li data-tool="9">
+      <img src="/tools/keycloak.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>Keycloak</b>Sign-in</div>
+    </li>
+    <li data-tool="9">
+      <img src="/tools/ldap.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>LDAP</b>Sign-in</div>
+    </li>
+    <li data-tool="9">
+      <img src="/tools/oidc.webp" alt="" width="44" height="44" loading="lazy">
+      <div><b>OIDC</b>Sign-in</div>
+    </li>
+  </ul>
+  <p class="lead" data-none hidden>We don’t list that one here. <a href="/contact-us">Ask us about it</a>, since webhooks and APIs cover many others.</p>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Three common setups</h2>
+  </div>
+  <div class="rows" data-lay="wide">
+    <div class="row">
+      <h3>You already have CI</h3>
+      <div>
+        <p>Keep Jenkins, GitHub Actions or GitLab CI. Send finished images to Devtron for scanning, approval and deployment.</p>
+        <ul class="trow">
+          <li><span class="tk"><img src="/tools/jenkins.webp" alt="" width="24" height="24" loading="lazy">Jenkins</span></li>
+          <li><span class="tk"><img src="/tools/github-actions.webp" alt="" width="24" height="24" loading="lazy">GitHub Actions</span></li>
+          <li><span class="tk"><img src="/tools/gitlab-ci.webp" alt="" width="24" height="24" loading="lazy">GitLab CI</span></li>
+          <li><span class="tk"><img src="/tools/circleci.webp" alt="" width="24" height="24" loading="lazy">CircleCI</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <h3>You already have Argo CD</h3>
+      <div>
+        <p>Connect your instances to see every application and its drift in one place.</p>
+        <ul class="trow">
+          <li><span class="tk"><img src="/tools/argo-cd.webp" alt="" width="24" height="24" loading="lazy">Argo CD</span></li>
+          <li><span class="tk"><img src="/tools/flux-cd.webp" alt="" width="24" height="24" loading="lazy">Flux CD</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <h3>You’re starting fresh</h3>
+      <div>
+        <p>Connect Git, a registry and a cluster. Use Devtron for the rest.</p>
+        <ul class="trow">
+          <li><span class="tk"><img src="/tools/github.webp" alt="" width="24" height="24" loading="lazy">GitHub</span></li>
+          <li><span class="tk"><img src="/tools/harbor.webp" alt="" width="24" height="24" loading="lazy">Harbor</span></li>
+          <li><span class="tk"><img src="/tools/kubernetes.webp" alt="" width="24" height="24" loading="lazy">Kubernetes</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!--/rows-->
+</section>
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Bring your tool list to a demo</h2><p>We’ll show you how each piece fits, and what you could retire.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="https://docs.devtron.ai/" rel="noopener">Read the docs</a></div>
+  </div>
+</section>
+</Base>

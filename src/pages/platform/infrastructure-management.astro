@@ -1,0 +1,148 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "Multi-cluster Kubernetes management | Devtron",
+  "description": "Manage EKS, GKE, AKS and on-prem Kubernetes clusters from one console. See workloads, drift, Helm releases and incidents, with access by role."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Which Kubernetes distributions work with Devtron?",
+    "a": "Amazon EKS, Google GKE, Azure AKS, OpenShift, Rancher RKE2, K3s, VMware Tanzu and self-managed Kubernetes on-prem."
+  },
+  {
+    "q": "Is this a Kubernetes dashboard?",
+    "a": "It includes one, for all your clusters. It also handles deployment, access, cost and incident response, so you can act on what you see."
+  },
+  {
+    "q": "Can we connect our existing Argo CD instances?",
+    "a": "Yes. Connect them and see their applications, status and drift in one place without moving anything first."
+  },
+  {
+    "q": "Does it support ARM nodes?",
+    "a": "Yes. Devtron runs on ARM, AMD and mixed clusters, and can build images for both."
+  }
+];
+---
+
+<Base {...seo} section="platform" id="infrastructure" parent={{"name": "Platform", "url": "/platform"}}>
+<section class="stage" data-f="clusters">
+  <div class="txt">
+    <h1>Manage every Kubernetes cluster in one place</h1><p>See clusters, nodes, workloads and Helm releases together. Open logs, events and a terminal in a click, with access limited by role.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a></div>
+  </div>
+  <div class="dock" role="group" aria-label="Animation controls">
+    <p class="cap" data-say="pick" aria-live="polite">All four clusters.</p>
+    <div class="keys">
+      <div class="set" data-pick role="group" aria-label="Look at a cluster">
+        <button type="button" aria-pressed="true" data-n="-1" aria-label="All clusters"><svg class="ic" aria-hidden="true"><use href="#ic-all"/></svg></button><button type="button" aria-pressed="false" data-n="0" aria-label="EKS"><img src="/tools/amazon-eks.webp" alt="" width="24" height="24"></button><button type="button" aria-pressed="false" data-n="1" aria-label="GKE"><img src="/tools/google-gke.webp" alt="" width="24" height="24"></button><button type="button" aria-pressed="false" data-n="2" aria-label="AKS"><img src="/tools/azure-aks.webp" alt="" width="24" height="24"></button><button type="button" aria-pressed="false" data-n="3" aria-label="On-prem"><img src="/tools/kubernetes.webp" alt="" width="24" height="24"></button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Less time finding out what’s wrong</h2><p>A slow app and an unhealthy node are often the same problem seen in two tools. Devtron shows them side by side.</p>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk2-0" aria-controls="pk2-0p" aria-selected="true">See apps and infrastructure together</button><button type="button" role="tab" id="pk2-1" aria-controls="pk2-1p" aria-selected="false" tabindex=-1>Catch drift</button><button type="button" role="tab" id="pk2-2" aria-controls="pk2-2p" aria-selected="false" tabindex=-1>Track Helm releases</button><button type="button" role="tab" id="pk2-3" aria-controls="pk2-3p" aria-selected="false" tabindex=-1>Act without handing out kubectl</button><button type="button" role="tab" id="pk2-4" aria-controls="pk2-4p" aria-selected="false" tabindex=-1>Prepare for upgrades</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk2-0p" aria-labelledby="pk2-0">
+        <h3>See apps and infrastructure together</h3>
+        <div class="pt"><p>Go from a failing service to its pods, its node and its last deployment without changing screens.</p></div>
+        <figure class="shot">
+          <img src="/img/browser.webp" alt="Devtron resource browser showing pods and a live manifest" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk2-1p" aria-labelledby="pk2-1" data-off>
+        <h3>Catch drift</h3>
+        <div class="pt"><p>Compare what’s running with what Git says should be running, across every Argo CD and Flux instance.</p></div>
+        <figure class="ui ">
+          <figcaption>GitOps / Drift</figcaption>
+          <div class="uib">
+            <div class="ul "><span>checkout</span><span>production</span><span><i class="pl ok">In sync</i></span></div>
+            <div class="ul "><span>search</span><span>production</span><span><i class="pl hot">Drifted</i></span></div>
+            <div class="ul "><span>ledger</span><span>staging</span><span><i class="pl ok">In sync</i></span></div>
+            <pre class="cd"><del>- replicas: 4   Git</del>&#10;<ins>+ replicas: 7   live</ins></pre>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk2-2p" aria-labelledby="pk2-2" data-off>
+        <h3>Track Helm releases</h3>
+        <div class="pt"><p>See each chart’s version and history, compare changes and roll back.</p></div>
+        <figure class="shot">
+          <img src="/img/helm.webp" alt="Helm application details in Devtron" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk2-3p" aria-labelledby="pk2-3" data-off>
+        <h3>Act without handing out kubectl</h3>
+        <div class="pt"><p>Restart a pod or open a terminal from the console. Each action follows your access rules and is logged.</p></div>
+        <figure class="shot">
+          <img src="/img/analysis.webp" alt="Devtron application details with an AI analysis of a failing pod" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk2-4p" aria-labelledby="pk2-4" data-off>
+        <h3>Prepare for upgrades</h3>
+        <div class="pt"><p>Find deprecated APIs and risky workloads before you move a cluster to a new Kubernetes version.</p></div>
+        <figure class="ui ">
+          <figcaption>Cluster / Upgrade readiness</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Kubernetes 1.33 to 1.34</span><span></span><span><i class="pl hot">2 to fix</i></span></div>
+            <div class="ul "><span>Deprecated API</span><span>ingress in legacy-web</span><span><i class="pl no">Fix</i></span></div>
+            <div class="ul "><span>Add-ons</span><span>6 compatible</span><span><i class="pl ok">Ready</i></span></div>
+            <div class="ul "><span>Workloads</span><span>212 compatible</span><span><i class="pl ok">Ready</i></span></div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band s">
+  <div class="head">
+    <h2>Agents on watch in every cluster</h2><p>Atlas follows signals around the clock, links them to recent changes and brings you a proposed fix. Runbooks you’ve approved can run on their own.</p>
+  </div>
+  <div class="man">
+    <header>Last night<span>Example</span></header>
+    <div class="ln ">
+      <b>02:14</b>
+      <div>payments worker running out of memory in GKE Singapore</div>
+      <div>Found by Atlas</div>
+    </div>
+    <div class="ln ">
+      <b>02:15</b>
+      <div>Matched to a traffic increase, no recent deployment</div>
+      <div>Diagnosed</div>
+    </div>
+    <div class="ln hot">
+      <b>02:15</b>
+      <div>Raise memory limit from 1 GB to 1.5 GB</div>
+      <div>Standing approval</div>
+    </div>
+    <div class="ln ">
+      <b>02:19</b>
+      <div>Pod stable, no more restarts</div>
+      <div>Verified</div>
+    </div>
+  </div>
+  <p class="src"><a class="go" href="/atlas">How Atlas investigates</a></p>
+</section>
+<section class="band say">
+  <blockquote>“Our dev teams are now <span style="white-space:nowrap">self-sufficient,</span> letting DevOps focus on bigger challenges.”</blockquote>
+  <div class="by">
+    <p><strong>Ravi Ranjan Kumar</strong><br>DevOps Lead, BharatPe</p><p>BharatPe runs more than 400 million transactions a month and reached Kubernetes maturity in three weeks. <a class="go" href="/blog/how-bharatpe-handles-400m-transactions-a-month-with-devtron/">Read the story</a></p>
+  </div>
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Connect your first cluster</h2><p>Freemium covers one cluster of up to 50 vCPUs, with every enterprise feature switched on.</p>
+    <div class="act"><a class="btn" href="https://license.devtron.ai/dashboard" rel="noopener">Start free</a><a class="btn alt" href="/demo">Book a demo</a></div>
+  </div>
+</section>
+</Base>

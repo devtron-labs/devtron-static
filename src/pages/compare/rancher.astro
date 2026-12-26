@@ -1,0 +1,81 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "Devtron vs Rancher: clusters or applications?",
+  "description": "Rancher provisions and manages Kubernetes clusters. Devtron delivers and operates the applications on them. See how they differ and work together."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Is Devtron a Rancher alternative?",
+    "a": "It depends on why you use Rancher. For building and maintaining clusters on your own hardware, Rancher goes further than Devtron. For deploying and running applications on those clusters, Devtron covers far more."
+  },
+  {
+    "q": "Can Devtron deploy to RKE2 and K3s?",
+    "a": "Yes. Add the cluster to Devtron and deploy to it like any other, including clusters that Rancher manages."
+  },
+  {
+    "q": "Does Devtron create clusters?",
+    "a": "Yes, on Amazon EKS. For other providers, connect the clusters you have. If you build and maintain your own Kubernetes distributions, Rancher goes further."
+  }
+];
+---
+
+<Base {...seo} section="solutions" id="devtron-vs-rancher" parent={{"name": "Compare", "url": "/compare"}}>
+<section class="stage" data-f="pair">
+  <div class="txt">
+    <h1>Devtron and Rancher, compared</h1><p>Rancher is strongest at creating and managing clusters. Devtron is strongest at getting applications onto them and keeping them healthy.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/platform/infrastructure-management">See cluster management</a></div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>The main differences</h2>
+  </div>
+  <table class="cmp stack">
+    <thead>
+      <tr><td></td><th><span class="tk"><img src="/tools/rancher.webp" alt="" width="24" height="24" loading="lazy">Rancher</span></th><th class="us">Devtron</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Main job</th><td data-l="Rancher">Provision and manage Kubernetes clusters, and virtual machines through SUSE Virtualization</td><td class="us" data-l="Devtron">Build, release and operate applications across clusters</td></tr>
+      <tr><th scope="row">Creating clusters</th><td data-l="Rancher">A core strength, with its own Kubernetes distributions</td><td class="us" data-l="Devtron">Creates EKS clusters, and connects to clusters you already have on any cloud or on-prem</td></tr>
+      <tr><th scope="row">CI</th><td data-l="Rancher">Bring your own</td><td class="us" data-l="Devtron">Built in, or bring your own</td></tr>
+      <tr><th scope="row">GitOps</th><td data-l="Rancher">Fleet</td><td class="us" data-l="Devtron">Argo CD and Flux</td></tr>
+      <tr><th scope="row">Promotion and approvals</th><td data-l="Rancher">Handled in other tools</td><td class="us" data-l="Devtron">Built into every pipeline</td></tr>
+      <tr><th scope="row">AI</th><td data-l="Rancher">Liz and a crew of specialized agents in Rancher Prime, centred on infrastructure</td><td class="us" data-l="Devtron">Atlas, which links incidents to the application change behind them</td></tr>
+    </tbody>
+  </table>
+  <p class="src">Checked December 2026 against <a href="https://www.suse.com/news/suse-solidifies-position-as-platform-for-ai-workloads/" rel="noopener">SUSE’s announcements</a>.</p>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Which one to choose</h2>
+  </div>
+  <div class="rows" data-lay="wide">
+    <div class="row">
+      <h3>Choose Rancher if</h3>
+      <div><p>your main problem is creating and maintaining clusters, or running virtual machines beside them.</p></div>
+    </div>
+    <div class="row">
+      <h3>Choose Devtron if</h3>
+      <div><p>you have clusters and need developers to ship to them safely, quickly and without tickets.</p></div>
+    </div>
+    <div class="row">
+      <h3>Use both if</h3>
+      <div><p>you run RKE2 or K3s. Devtron deploys to clusters that Rancher manages.</p></div>
+    </div>
+  </div>
+  <!--/rows-->
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Connect a Rancher cluster</h2><p>See your existing workloads in Devtron before you change anything.</p>
+    <div class="act"><a class="btn" href="https://license.devtron.ai/dashboard" rel="noopener">Start free</a><a class="btn alt" href="/demo">Book a demo</a></div>
+  </div>
+</section>
+</Base>

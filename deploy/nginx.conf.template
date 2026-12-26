@@ -1,0 +1,50 @@
+# New pages come from this container. Any address it does not have goes to the current site or the blog, so no page is lost.
+map $sent_http_content_type $cache {
+  default                  "no-cache";
+  ~image/                  "public, max-age=86400";
+}
+server {
+  listen 8080;
+  server_name _;
+  root /usr/share/nginx/html;
+  absolute_redirect off;
+  resolver ${NGINX_RESOLVER} valid=60s ipv6=off;
+  gzip on;
+  gzip_vary on;
+  gzip_types text/css application/javascript text/javascript application/json image/svg+xml application/xml text/plain application/manifest+json;
+
+  add_header Cache-Control $cache;
+  add_header X-Content-Type-Options nosniff;
+  add_header Referrer-Policy strict-origin-when-cross-origin;
+  add_header X-Frame-Options SAMEORIGIN;
+
+  location = /healthz { access_log off; return 200 "ok"; }
+
+  # Fingerprinted files never change.
+  location /_astro/ { add_header Cache-Control "public, max-age=31536000, immutable"; add_header X-Content-Type-Options nosniff; try_files $uri =404; }
+
+  # Old addresses
+  location = /ai-operations/ai-sre { return 301 /atlas$is_args$args; }
+  location = /oss-plus { return 301 /open-source$is_args$args; }
+  location = /start-up { return 301 /pricing$is_args$args; }
+  location = /contact-sales { return 301 /demo$is_args$args; }
+  location = /contact { return 301 /contact-us$is_args$args; }
+  location = /jobs { return 301 /career$is_args$args; }
+  location = /product { return 301 /platform$is_args$args; }
+  location = /leadership { return 301 /about$is_args$args; }
+  location = /team.html { return 301 /about$is_args$args; }
+  location = /platform/nfrastructure-management { return 301 /platform/infrastructure-management$is_args$args; }
+
+  # One address per page: no trailing slash, no .html
+  location = /index.html { return 301 /; }
+  location ~ ^/(?<page>.+?)/$ { if (-f $document_root/$page.html) { return 301 /$page$is_args$args; } try_files /dev/null @legacy; }
+  location ~ ^/(?<page>.+)\.html$ { if (-f $request_filename) { return 301 /$page$is_args$args; } try_files /dev/null @legacy; }
+
+  # The blog
+  location ^~ /blog { set $up ${BLOG_ORIGIN}; proxy_pass $up; include /etc/nginx/conf.d/proxy_legacy.inc; }
+
+  location / { try_files $uri $uri.html @legacy; }
+  location = / { try_files /index.html =404; }
+
+  location @legacy { set $up ${LEGACY_ORIGIN}; proxy_pass $up; include /etc/nginx/conf.d/proxy_legacy.inc; }
+}

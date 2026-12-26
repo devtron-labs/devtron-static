@@ -1,0 +1,192 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const seo = {
+  "title": "About Devtron: agents run production, people decide",
+  "description": "Devtron is building a trusted path to production for AI agents and the people in charge of them. Read our vision, our story and meet the team."
+};
+---
+
+<Base {...seo} section="about" id="about">
+<section class="stage" data-f="wheel">
+  <div class="txt">
+    <h1>We want production to run itself, with people in charge</h1><p>Devtron is building the platform where AI agents do the daily work of DevOps, and engineers decide what’s allowed.</p>
+  </div>
+</section>
+<section class="band w">
+  <h2>Why we’re doing this</h2>
+  <div class="essay">
+    <p class="big">Writing software used to be the slow part. Coding agents are changing that. A team can now produce more changes in a day than it used to review in a week.</p><p class="big">Everything after the code still runs at human speed. Someone has to build it, check it, release it, watch it and wake up when it breaks.</p><p class="big">Hiring more people to click approve won’t fix that. Letting agents loose on production won’t either. The answer is a system both can trust.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>What we believe</h2>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk10-0" aria-controls="pk10-0p" aria-selected="true">Agents should do the work</button><button type="button" role="tab" id="pk10-1" aria-controls="pk10-1p" aria-selected="false" tabindex=-1>People should make the decisions</button><button type="button" role="tab" id="pk10-2" aria-controls="pk10-2p" aria-selected="false" tabindex=-1>Trust is earned one job at a time</button><button type="button" role="tab" id="pk10-3" aria-controls="pk10-3p" aria-selected="false" tabindex=-1>One set of rules for everyone</button><button type="button" role="tab" id="pk10-4" aria-controls="pk10-4p" aria-selected="false" tabindex=-1>Your platform should stay yours</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk10-0p" aria-labelledby="pk10-0">
+        <h3>Agents should do the work</h3>
+        <div class="pt"><p>Setting up pipelines, reading logs, resizing workloads and rolling back releases are jobs software can do well, at any hour.</p></div>
+        <figure class="ui ">
+          <figcaption>Atlas / Runbook</figcaption>
+          <div class="uib">
+            <div class="ul "><span>1. Roll back</span><span>payments-api to v2.40.3</span><span><i class="pl ok">Done</i></span></div>
+            <div class="ul "><span>2. Wait</span><span>12 healthy pods</span><span><i class="pl ok">Done</i></span></div>
+            <div class="ul "><span>3. Check</span><span>Errors stay under 1%</span><span><i class="pl hot">Watching</i></span></div>
+            <div class="ul "><span>4. Report</span><span>Write the timeline</span><span><i class="pl ">Next</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk10-1p" aria-labelledby="pk10-1" data-off>
+        <h3>People should make the decisions</h3>
+        <div class="pt"><p>What ships, what it costs and how much risk to take are choices for the people who answer for them.</p></div>
+        <figure class="ui talk">
+          <figcaption>Slack / #payments-oncall</figcaption>
+          <div class="uib">
+            <div class="bb"><b>Atlas</b><br>Roll back payments-api in production? Errors began seven minutes after v2.41.0.<p class="bt"><i>Approve</i><i>Reject</i></p></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk10-2p" aria-labelledby="pk10-2" data-off>
+        <h3>Trust is earned one job at a time</h3>
+        <div class="pt"><p>Teams should be able to start with suggestions and widen an agent’s role as it proves itself.</p></div>
+        <figure class="ui ">
+          <figcaption>Agents / Permissions</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Clusters</span><span>staging, prod-in-1</span><span></span></div>
+            <div class="ul "><span>Namespaces</span><span>payments, search</span><span></span></div>
+            <div class="ul "><span>Runbooks</span><span>Restart, scale, roll back</span><span></span></div>
+            <div class="ul "><span>Until</span><span>31 January</span><span></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk10-3p" aria-labelledby="pk10-3" data-off>
+        <h3>One set of rules for everyone</h3>
+        <div class="pt"><p>A change from an agent should meet the same checks as a change from a senior engineer.</p></div>
+        <figure class="ui ">
+          <figcaption>Audit log</figcaption>
+          <div class="uib">
+            <div class="ul "><span>14:20</span><span>Service owner approved payments-api v2.41.0</span><span></span></div>
+            <div class="ul "><span>14:21</span><span>Deployed to production, EKS</span><span></span></div>
+            <div class="ul "><span>14:31</span><span>Atlas rolled back to v2.40.3</span><span></span></div>
+            <div class="ul "><span>14:31</span><span>Approved by the on-call engineer in Slack</span><span></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk10-4p" aria-labelledby="pk10-4" data-off>
+        <h3>Your platform should stay yours</h3>
+        <div class="pt"><p>Devtron runs in your own clusters, and its core is open source.</p></div>
+        <figure class="shot">
+          <img src="/img/cluster.webp" alt="Creating a Kubernetes cluster in Devtron" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Where we’re headed</h2><p>This is our direction. It isn’t a release schedule.</p>
+  </div>
+  <div class="rows" data-lay="wide">
+    <div class="row">
+      <h3>Today</h3>
+      <div><p>Devtron delivers and runs applications on Kubernetes. Atlas investigates, proposes and acts under your approval.</p></div>
+    </div>
+    <div class="row">
+      <h3>Next</h3>
+      <div><p>Any agent can ask. Your own coding and operations agents request a deployment through Devtron and meet the same policies, approvals and audit trail as everyone else.</p></div>
+    </div>
+    <div class="row">
+      <h3>Then</h3>
+      <div><p>Anything can ship. Models, prebuilt images, charts and agents themselves take the same trusted path to production as your services.</p></div>
+    </div>
+  </div>
+  <!--/rows-->
+</section>
+<section class="band">
+  <div class="head">
+    <h2>How we got here</h2>
+  </div>
+  <div class="rows" data-lay="wide">
+    <div class="row">
+      <h3>2019</h3>
+      <div><p>Devtron is founded to make Kubernetes usable for every engineering team, starting with delivery.</p></div>
+    </div>
+    <div class="row">
+      <h3>2022</h3>
+      <div><p>We raise $12 million led by Insight Partners, with Leo Capital taking part.</p></div>
+    </div>
+    <div class="row">
+      <h3>Now</h3>
+      <div><p>More than 15,000 active installations. We’re rebuilding the platform around agents, with the approvals and records they need.</p></div>
+    </div>
+  </div>
+  <!--/rows-->
+</section>
+<section class="band y">
+  <h2>Who’s building it</h2>
+  <ul class="team">
+    <li>
+      <img src="/team/rajesh-razdan.webp" alt="Rajesh Razdan" width="480" height="480" loading="lazy"><h3>Rajesh Razdan</h3><p><strong>Co-founder and CEO</strong></p><p>Sets where Devtron is headed, then checks it’s still the right heading.</p>
+    </li>
+    <li>
+      <img src="/team/abhibhaw-kumar-asthana.webp" alt="Abhibhaw Kumar Asthana" width="480" height="480" loading="lazy"><h3>Abhibhaw Kumar Asthana</h3><p><strong>Product Head</strong></p><p>Says no to good ideas so the great ones ship.</p>
+    </li>
+    <li>
+      <img src="/team/manish-varma.webp" alt="Manish Varma" width="480" height="480" loading="lazy"><h3>Manish Varma</h3><p><strong>COO</strong></p><p>If it isn’t engineering, it’s probably on his desk.</p>
+    </li>
+    <li>
+      <img src="/team/viveka-nand-pandey.webp" alt="Viveka Nand Pandey" width="480" height="480" loading="lazy"><h3>Viveka Nand Pandey</h3><p><strong>Engineering Lead</strong></p><p>Holds the bar, calmly and consistently.</p>
+    </li>
+    <li>
+      <img src="/team/gaurav-malhotra.webp" alt="Gaurav Malhotra" width="480" height="480" loading="lazy"><h3>Gaurav Malhotra</h3><p><strong>Field CTO</strong></p><p>Speaks fluent Kubernetes, and fluent customer.</p>
+    </li>
+    <li>
+      <img src="/team/asutosh-das.webp" alt="Asutosh Das" width="480" height="480" loading="lazy"><h3>Asutosh Das</h3><p><strong>Backend</strong></p><p>Customers never see his work. That’s the review he’s after.</p>
+    </li>
+    <li>
+      <img src="/team/prakash-kumar.webp" alt="Prakash Kumar" width="480" height="480" loading="lazy"><h3>Prakash Kumar</h3><p><strong>Backend</strong></p><p>Hard infrastructure problems go in. Features come out.</p>
+    </li>
+    <li>
+      <img src="/team/shivam-nagar.webp" alt="Shivam Nagar" width="480" height="480" loading="lazy"><h3>Shivam Nagar</h3><p><strong>Backend</strong></p><p>Where “it should work” becomes “it works”.</p>
+    </li>
+    <li>
+      <img src="/team/arun-jain.webp" alt="Arun Jain" width="480" height="480" loading="lazy"><h3>Arun Jain</h3><p><strong>Backend</strong></p><p>Keeps the core fast, and notices when it isn’t.</p>
+    </li>
+    <li>
+      <img src="/team/satya-prakash-sasini.webp" alt="Satya Prakash Sasini" width="480" height="480" loading="lazy"><h3>Satya Prakash Sasini</h3><p><strong>Backend</strong></p><p>Builds what everything else leans on.</p>
+    </li>
+    <li>
+      <img src="/team/mayank-raj.webp" alt="Mayank Raj" width="480" height="480" loading="lazy"><h3>Mayank Raj</h3><p><strong>QA</strong></p><p>Paid to find the customer’s worst day, early.</p>
+    </li>
+    <li>
+      <img src="/team/pawan-kumar.webp" alt="Pawan Kumar" width="480" height="480" loading="lazy"><h3>Pawan Kumar</h3><p><strong>DevOps</strong></p><p>Release days are quiet because of him.</p>
+    </li>
+    <li>
+      <img src="/team/rishabh-tayal.webp" alt="Rishabh Tayal" width="480" height="480" loading="lazy"><h3>Rishabh Tayal</h3><p><strong>DevOps</strong></p><p>Owns the road between merged and live.</p>
+    </li>
+    <li>
+      <img src="/team/yashasvi-pareta.webp" alt="Yashasvi Pareta" width="480" height="480" loading="lazy"><h3>Yashasvi Pareta</h3><p><strong>DevOps</strong></p><p>Notices at 3 am so nobody else has to.</p>
+    </li>
+    <li>
+      <img src="/team/aanchal-ratra.webp" alt="Aanchal Ratra" width="480" height="480" loading="lazy"><h3>Aanchal Ratra</h3><p><strong>Founder’s Office</strong></p><p>Hires the people, then keeps the paperwork out of their way.</p>
+    </li>
+    <li>
+      <img src="/team/isha-bhardwaj.webp" alt="Isha Bhardwaj" width="480" height="480" loading="lazy"><h3>Isha Bhardwaj</h3><p><strong>Operations</strong></p><p>Makes the complicated parts of the company look simple.</p>
+    </li>
+    <li>
+      <img src="/team/sujeet-kumar-verma.webp" alt="Sujeet Kumar Verma" width="480" height="480" loading="lazy"><h3>Sujeet Kumar Verma</h3><p><strong>Admin ops</strong></p><p>Looks after travel, the office and IT, and has lately started building agents.</p>
+    </li>
+  </ul>
+</section>
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Work on this with us</h2><p>We’re a small team with hard problems in infrastructure, agents and design.</p>
+    <div class="act"><a class="btn" href="/career">See careers</a><a class="btn alt" href="/contact-us">Contact us</a></div>
+  </div>
+</section>
+</Base>

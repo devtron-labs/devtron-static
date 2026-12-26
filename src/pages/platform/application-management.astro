@@ -1,0 +1,219 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "Kubernetes CI/CD and GitOps platform | Devtron",
+  "description": "Build, test, promote and release Kubernetes apps with CI/CD and GitOps in one place. Agents set up pipelines and you approve what ships."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Can we keep Jenkins or GitHub Actions for builds?",
+    "a": "Yes. Send the finished image to Devtron from your existing CI, and use Devtron for scanning, promotion, approvals and deployment."
+  },
+  {
+    "q": "Does Devtron replace Argo CD?",
+    "a": "It uses Argo CD and Flux for GitOps, and adds the parts around them: builds, promotion between environments, approvals, access control and a single view of every app."
+  },
+  {
+    "q": "Do developers need to know Kubernetes?",
+    "a": "No. They deploy, read logs and roll back from the console. The platform team controls the templates and what each role can change."
+  },
+  {
+    "q": "Can agents create pipelines?",
+    "a": "Atlas can scaffold a pipeline from a repository and a plain-language request, using your templates. You review the setup before it’s applied."
+  }
+];
+---
+
+<Base {...seo} section="platform" id="applications" parent={{"name": "Platform", "url": "/platform"}}>
+<section class="stage" data-f="pipeline">
+  <div class="txt">
+    <h1>Kubernetes CI/CD, set up by agents</h1><p>Build, test and deploy every app with pipelines that follow your templates. Developers ship without writing YAML, and nothing skips a check.</p>
+    <div class="act"><a class="btn alt" href="/demo">Book a demo</a></div>
+  </div>
+  <div class="dock" role="group" aria-label="Animation control">
+    <p class="cap" data-say="push" aria-live="polite">Add an app and watch it go through.</p>
+    <div class="keys">
+      <button type="button" data-do="push" aria-label="Set up an app"><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg></button>
+    </div>
+  </div>
+</section>
+<section class="band w">
+  <div class="head">
+    <h2>From commit to production, on one record</h2><p>The image you tested is the image you release. Devtron moves the same build through each environment and keeps the history with it.</p>
+  </div>
+  <div class="man">
+    <header>catalog-api<span>Example pipeline</span></header>
+    <div class="ln ">
+      <b>Build</b>
+      <div>x86 and ARM from the same pipeline, skipping unchanged work</div>
+      <div>4 min</div>
+    </div>
+    <div class="ln ">
+      <b>Scan</b>
+      <div>Block critical vulnerabilities before anything deploys</div>
+      <div>Passed</div>
+    </div>
+    <div class="ln ">
+      <b>Staging</b>
+      <div>Deployed with Argo CD, then health checks</div>
+      <div>Healthy</div>
+    </div>
+    <div class="ln hot">
+      <b>Production</b>
+      <div>Canary to 10% of traffic after the owner approves</div>
+      <div>Waiting for approval</div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>What you can do with it</h2>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk1-0" aria-controls="pk1-0p" aria-selected="true">Start from a template</button><button type="button" role="tab" id="pk1-1" aria-controls="pk1-1p" aria-selected="false" tabindex=-1>Release gradually</button><button type="button" role="tab" id="pk1-2" aria-controls="pk1-2p" aria-selected="false" tabindex=-1>Use GitOps without managing it</button><button type="button" role="tab" id="pk1-3" aria-controls="pk1-3p" aria-selected="false" tabindex=-1>Ship many services together</button><button type="button" role="tab" id="pk1-4" aria-controls="pk1-4p" aria-selected="false" tabindex=-1>Deploy more than your own code</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk1-0p" aria-labelledby="pk1-0">
+        <h3>Start from a template</h3>
+        <div class="pt"><p>Set the standard once for Java, Node, Python, Go or your own stack. New services inherit the build, the environments and the policies.</p></div>
+        <figure class="ui ">
+          <figcaption>Build & Deploy / Templates</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Java service</span><span>Build, scan, 3 environments</span><span>24 apps</span></div>
+            <div class="ul "><span>Node API</span><span>Build, test, 2 environments</span><span>31 apps</span></div>
+            <div class="ul "><span>Python worker</span><span>Build, scan, 2 environments</span><span>12 apps</span></div>
+            <div class="ul "><span>Cron job</span><span>Build, schedule</span><span>9 apps</span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk1-1p" aria-labelledby="pk1-1" data-off>
+        <h3>Release gradually</h3>
+        <div class="pt"><p>Use canary, blue-green or rolling deployments. Go back to the last good version in one click.</p></div>
+        <figure class="ui ">
+          <figcaption>Deployment / Canary</figcaption>
+          <div class="uib">
+            <div class="br"><span>v2.40.3</span><b class="dim" style="width:82%"></b><em>90%</em></div>
+            <div class="br"><span>v2.41.0</span><b class="" style="width:12%"></b><em>10%</em></div>
+            <div class="ul "><span>Error rate</span><span>0.6%</span><span><i class="pl ok">Healthy</i></span></div>
+            <div class="ul "><span>Next step</span><span>25% in 5 min</span><span></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk1-2p" aria-labelledby="pk1-2" data-off>
+        <h3>Use GitOps without managing it</h3>
+        <div class="pt"><p>Devtron works with Argo CD and Flux. Every environment’s desired state lives in Git, and drift shows up in the console.</p></div>
+        <figure class="ui ">
+          <figcaption>GitOps / Drift</figcaption>
+          <div class="uib">
+            <div class="ul "><span>checkout</span><span>production</span><span><i class="pl ok">In sync</i></span></div>
+            <div class="ul "><span>search</span><span>production</span><span><i class="pl hot">Drifted</i></span></div>
+            <div class="ul "><span>ledger</span><span>staging</span><span><i class="pl ok">In sync</i></span></div>
+            <pre class="cd"><del>- replicas: 4   Git</del>&#10;<ins>+ replicas: 7   live</ins></pre>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk1-3p" aria-labelledby="pk1-3" data-off>
+        <h3>Ship many services together</h3>
+        <div class="pt"><p>Group services into one release, coordinate it across environments and tenants, and see which version is where.</p></div>
+        <figure class="shot">
+          <img src="/img/releases.webp" alt="Devtron release hub with release tracks and their status" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk1-4p" aria-labelledby="pk1-4" data-off>
+        <h3>Deploy more than your own code</h3>
+        <div class="pt"><p>Manage Helm charts and prebuilt images with the same history, access and approvals.</p></div>
+        <figure class="shot">
+          <img src="/img/helm.webp" alt="Helm application details in Devtron" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="duo">
+    <div class="head">
+      <h2>Checks built into the pipeline</h2><p>Nine kinds of policy apply before anything deploys, from release windows to mandatory scans.</p><a class="go" href="/platform/security-compliance#policies-security">See every policy</a>
+    </div>
+    <figure class="ui ">
+      <figcaption>Policies / Deployment window</figcaption>
+      <div class="uib">
+        <div class="wk">
+          <div>
+            <span>Mon</span>
+            <div><i class="no" style="top:37.5%;height:50.0%"></i></div>
+          </div>
+          <div>
+            <span>Tue</span>
+            <div><i class="no" style="top:37.5%;height:50.0%"></i></div>
+          </div>
+          <div>
+            <span>Wed</span>
+            <div><i class="no" style="top:37.5%;height:50.0%"></i></div>
+          </div>
+          <div>
+            <span>Thu</span>
+            <div><i class="no" style="top:37.5%;height:50.0%"></i></div>
+          </div>
+          <div>
+            <span>Fri</span>
+            <div><i class="no" style="top:37.5%;height:62.5%"></i></div>
+          </div>
+          <div>
+            <span>Sat</span>
+            <div><i class="no" style="top:0.0%;height:25.0%"></i><i class="ok" style="top:41.66666666666667%;height:25.0%"></i></div>
+          </div>
+          <div>
+            <span>Sun</span>
+            <div><i class="ok" style="top:8.333333333333332%;height:25.0%"></i></div>
+          </div>
+        </div>
+        <p class="lg"><i class="no"></i>No deployments <i class="ok"></i>Maintenance slot</p>
+      </div>
+    </figure>
+  </div>
+</section>
+<section class="band w">
+  <h2>Faster releases at Ather and Xoxoday</h2>
+  <article class="case">
+    <div><h3>Ather Energy</h3><p>One deployment. A single SRE and a developer can now run it.</p><a class="go" href="/blog/how-ather-energy-reduced-deployment-time-by-90-and-achieved-4x-faster-builds-with-devtron/">Read the Ather story</a></div>
+    <div>
+      <div class="line was">
+        <div class="load" style="--n:8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <b>1–2 hours</b>
+      </div>
+      <div class="line now">
+        <div class="load" style="--n:8"><i></i></div>
+        <b>10–15 min</b>
+      </div>
+      <p class="key">Each container is 15 minutes, drawn at the longest time in each range.</p>
+    </div>
+  </article>
+  <article class="case">
+    <div><h3>Xoxoday</h3><p>One sprint cycle, with 80% of production releases automated.</p><a class="go" href="/blog/how-giift-xoxoday-streamlined-multi-cluster-deployments/">Read the Xoxoday story</a></div>
+    <div>
+      <div class="line was">
+        <div class="load" style="--n:4"><i></i><i></i><i></i><i></i></div>
+        <b>A month</b>
+      </div>
+      <div class="line now">
+        <div class="load" style="--n:4"><i></i><i></i></div>
+        <b>2 weeks</b>
+      </div>
+      <p class="key">Each container is a week.</p>
+    </div>
+  </article>
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Put one service on Devtron</h2><p>Pick a real app. We’ll take it from repository to a production approval in a working session.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/jenkins-migration">Moving from Jenkins?</a></div>
+  </div>
+</section>
+</Base>

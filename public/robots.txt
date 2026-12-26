@@ -1,0 +1,121 @@
+User-agent: *
+Allow: /
+
+# Disallow specific URLs related to the "blog" and "learn" section
+Disallow: /wp-admin/  
+Disallow: /login/
+Disallow: /learn/tag/*
+Disallow: /page/*
+Disallow: /pages/*
+Disallow: /learn/?p=
+Disallow: /learn/*/?q=
+Disallow: /learn/*/?nonamp=
+Disallow: /blog/?p=
+Disallow: /blog/*/?q=
+Disallow: /blog/*/?nonamp=
+Disallow: /plugins*
+Disallow: /learn/*/feed/
+Disallow: /blog/*/feed/
+Disallow: /learnv2/*
+Disallow: /blogv2/*
+Disallow: /blog/devtron-2-0-introduces-agentic-sre-to-unify-kubernetes-operations/
+
+# disallow rules for website
+Disallow: /auth/*
+Disallow: /devtron-utility/*
+
+# Other specific disallow rules
+# Add other specific disallow rules 
+Disallow: /.json
+Disallow: /news*
+Disallow: /*.pdf$
+Disallow: /GSP/*
+Disallow: /landing/
+Disallow: /whitelabel/
+Disallow: /SiteUnderMaintaince.htm
+Disallow: /*com_comment*
+Disallow: /cache/
+Disallow: /cli/
+Disallow: /components/
+Disallow: /includes/
+Disallow: /installation/
+Disallow: /language/
+Disallow: /libraries/
+Disallow: /logs/
+Disallow: /media/
+Disallow: /modules/
+Disallow: /chat/
+
+
+# Specific rules for certain user-agents
+User-agent: Teleport
+Disallow: /
+
+User-agent: TeleportPro
+Disallow: /
+
+User-agent: EmailCollector
+Disallow: /
+
+User-agent: EmailSiphon
+Disallow: /
+
+User-agent: WebBandit
+Disallow: /
+
+User-agent: WebZIP
+Disallow: /
+
+User-agent: WebReaper
+Disallow: /
+
+User-agent: WebStripper
+Disallow: /
+
+User-agent: Web Downloader
+Disallow: /
+
+User-agent: WebCopier
+Disallow: /
+
+User-agent: Offline Explorer Pro
+Disallow: /
+
+User-agent: HTTrack Website Copier
+Disallow: /
+
+User-agent: Offline Commander
+Disallow: /
+
+User-agent: Leech
+Disallow: /
+
+User-agent: WebSnake
+Disallow: /
+
+User-agent: BlackWidow
+Disallow: /
+
+User-agent: HTTP Weazel
+Disallow: /
+
+Disallow: /archived/*
+Disallow: /amp/*
+
+User-agent: Sogou web spider
+Disallow: /
+User-agent: Sogou inst spider
+Disallow: /
+User-agent: Sogou spider2
+Disallow: /
+User-agent: GermCrawler
+Disallow: /
+User-agent: Sogou
+Disallow: /
+
+# Sitemap locations
+Sitemap: https://devtron.ai/sitemap.xml
+Sitemap:https://devtron.ai/blog/sitemap-pages.xml
+Sitemap:https://devtron.ai/blog/sitemap-posts.xml
+Sitemap:https://devtron.ai/blog/sitemap-authors.xml
+Sitemap:https://devtron.ai/blog/sitemap-tags.xml

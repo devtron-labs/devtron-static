@@ -1,0 +1,58 @@
+---
+// The same tools as the current site. They load after the page, so they don't slow it down.
+// Off unless PUBLIC_SITE_ENV=production, so staging visits never reach your reports.
+import { IS_PRODUCTION } from '@/config';
+const e = import.meta.env;
+const ids = {
+  gtm: e.PUBLIC_GTM_ID,
+  hubspot: e.PUBLIC_HUBSPOT_PORTAL_ID,
+  linkedin: e.PUBLIC_LINKEDIN_PARTNER_ID,
+  clarity: e.PUBLIC_CLARITY_ID,
+  ahrefs: e.PUBLIC_AHREFS_KEY,
+};
+---
+
+{IS_PRODUCTION && <script is:inline define:vars={{ ids }}>
+  if (!window.__dt) {
+    window.__dt = 1;
+    window.dataLayer = window.dataLayer || [];
+    const add = (src, attr = {}) => {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = src;
+      for (const k in attr) s.setAttribute(k, attr[k]);
+      document.head.append(s);
+    };
+    const go = () => {
+      if (ids.gtm) {
+        dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        add('https://www.googletagmanager.com/gtm.js?id=' + ids.gtm);
+      }
+      if (ids.linkedin) {
+        window._linkedin_partner_id = ids.linkedin;
+        (window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || []).push(ids.linkedin);
+        add('https://snap.licdn.com/li.lms-analytics/insight.min.js');
+      }
+      if (ids.clarity) {
+        window.clarity =
+          window.clarity ||
+          function () {
+            (window.clarity.q = window.clarity.q || []).push(arguments);
+          };
+        add('https://www.clarity.ms/tag/' + ids.clarity);
+      }
+      if (ids.hubspot) add('https://js.hs-scripts.com/' + ids.hubspot + '.js');
+      if (ids.ahrefs) add('https://analytics.ahrefs.com/analytics.js', { 'data-key': ids.ahrefs });
+    };
+    document.readyState === 'complete' ? go() : addEventListener('load', go);
+    let first = true;
+    document.addEventListener('astro:page-load', () => {
+      if (first) {
+        first = false;
+        return;
+      }
+      dataLayer.push({ event: 'virtual_page_view', page_path: location.pathname, page_title: document.title });
+      (window._hsq = window._hsq || []).push(['setPath', location.pathname], ['trackPageView']);
+    });
+  }
+</script>}

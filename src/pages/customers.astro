@@ -1,0 +1,136 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const seo = {
+  "title": "Devtron customer stories: Kubernetes in production",
+  "description": "See how BharatPe, Ather Energy, Xoxoday, IndiaMART and others cut release times, cloud cost and DevOps workload with Devtron on Kubernetes."
+};
+---
+
+<Base {...seo} section="customers" id="customers">
+<section class="stage" data-f="minutes">
+  <div class="txt">
+    <h1>How teams ship faster with Devtron</h1><p>A deployment at Ather Energy took one to two hours. Now it takes 10 to 15 minutes. Here, each container is one minute.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/customers#results">See all results</a></div>
+  </div>
+</section>
+<section class="band slim">
+  <ul class="logos" aria-label="Teams running production Kubernetes on Devtron">
+    <li>
+      <img src="/logos/delhivery.svg" alt="Delhivery">
+    </li>
+    <li>
+      <img src="/logos/tata-1mg.svg" alt="Tata 1mg">
+    </li>
+    <li>
+      <img src="/logos/bharatpe.svg" alt="BharatPe">
+    </li>
+    <li>
+      <img src="/logos/cars24.svg" alt="Cars24">
+    </li>
+    <li>
+      <img src="/logos/zupee.svg" alt="Zupee">
+    </li>
+    <li>
+      <img src="/logos/xoxoday.svg" alt="Xoxoday">
+    </li>
+    <li>
+      <img src="/logos/atlan.svg" alt="Atlan">
+    </li>
+    <li>
+      <img src="/logos/6sense.svg" alt="6sense">
+    </li>
+    <li>
+      <img src="/logos/dmi-finance.svg" alt="DMI Finance">
+    </li>
+    <li>
+      <img src="/logos/lemnisk.svg" alt="Lemnisk">
+    </li>
+    <li>
+      <img src="/logos/emt-madrid.svg" alt="EMT Madrid">
+    </li>
+    <li>
+      <img src="/logos/texas-tech.svg" alt="Texas Tech">
+    </li>
+  </ul>
+</section>
+<section class="band stories" id="results">
+  <h2>Results by goal</h2>
+  <div class="pick picks" data-filter="story" role="group" aria-label="Filter stories">
+    <button type="button" aria-pressed="true" data-v="all">All</button><button type="button" aria-pressed="false" data-v="speed">Release faster</button><button type="button" aria-pressed="false" data-v="cost">Cut cost</button><button type="button" aria-pressed="false" data-v="customer">Ship to customers</button><button type="button" aria-pressed="false" data-v="team">Free up developers</button>
+  </div>
+  <article class="case" data-story="speed">
+    <div>
+      <img class="cl" src="/logos/bharatpe.svg" alt="" loading="lazy"><h3>BharatPe</h3><p class="what">Financial services</p><a class="go" href="/blog/how-bharatpe-handles-400m-transactions-a-month-with-devtron/">Read the story</a>
+    </div>
+    <div><p class="n">90 min</p><p>From code change to production at BharatPe. It used to take days, and incidents are now fixed in under an hour.</p></div>
+  </article>
+  <article class="case" data-story="speed">
+    <div>
+      <img class="cl" src="/logos/ather.svg" alt="" loading="lazy"><h3>Ather Energy</h3><p class="what">Electric vehicles</p><a class="go" href="/blog/how-ather-energy-reduced-deployment-time-by-90-and-achieved-4x-faster-builds-with-devtron/">Read the story</a>
+    </div>
+    <div><p class="n">10–15 min</p><p>For a deployment at Ather Energy that used to take one to two hours, with builds up to four times faster.</p></div>
+  </article>
+  <article class="case" data-story="speed">
+    <div>
+      <img class="cl" src="/logos/xoxoday.svg" alt="" loading="lazy"><h3>Xoxoday</h3><p class="what">Software</p><a class="go" href="/blog/how-giift-xoxoday-streamlined-multi-cluster-deployments/">Read the story</a>
+    </div>
+    <div><p class="n">80%</p><p>Of production releases automated at Xoxoday, with sprints down from a month to two weeks.</p></div>
+  </article>
+  <article class="case" data-story="cost">
+    <div>
+      <img class="cl" src="/logos/spinny.svg" alt="" loading="lazy"><h3>Spinny</h3><p class="what">Used cars</p><a class="go" href="/blog/how-indias-largest-used-car-retail-platform-saved-30-cost-migrating-from-amd-to-arm-using-devtron/">Read the story</a>
+    </div>
+    <div><p class="n">30%</p><p>Lower infrastructure cost after moving from AMD to ARM, with key workloads running 25% faster.</p></div>
+  </article>
+  <article class="case" data-story="customer">
+    <div>
+      <img class="cl" src="/logos/apica.svg" alt="" loading="lazy"><h3>Apica</h3><p class="what">Data management</p><a class="go" href="/blog/accelerate-customer-environment-deployment-with-devtron/">Read the story</a>
+    </div>
+    <div><p class="n">90%</p><p>Less time to deploy into customer environments at Apica.</p></div>
+  </article>
+  <article class="case" data-story="customer">
+    <div>
+      <img class="cl" src="/logos/strings73.svg" alt="" loading="lazy"><h3>73 Strings</h3><p class="what">Financial software</p><a class="go" href="/blog/how-73-strings-a-global-fintech-automates-software-distribution-into-their-customers-air-gapped-environment/">Read the story</a>
+    </div>
+    <div><p class="n">70%</p><p>Of manual release steps automated at 73 Strings, which ships into customers’ air-gapped environments.</p></div>
+  </article>
+  <article class="case" data-story="team">
+    <div>
+      <img class="cl" src="/logos/indiamart.svg" alt="" loading="lazy"><h3>IndiaMART</h3><p class="what">B2B marketplace</p><a class="go" href="/blog/how-indiamart-a-global-b2b-online-marketplace-increased-40-developer-productivity-with-devtron/">Read the story</a>
+    </div>
+    <div><p class="n">40%</p><p>Higher developer productivity at IndiaMART, with new applications onboarded to Kubernetes four times faster.</p></div>
+  </article>
+  <article class="case" data-story="team">
+    <div>
+      <img class="cl" src="/logos/travclan.svg" alt="" loading="lazy"><h3>TravClan</h3><p class="what">Travel</p><a class="go" href="/blog/how-a-b2b-travel-tech-company-increased-developer-productivity-by-70-using-devtron-platform/">Read the story</a>
+    </div>
+    <div><p class="n">70%</p><p>Higher developer productivity at TravClan.</p></div>
+  </article>
+  <article class="case" data-story="team">
+    <div>
+      <img class="cl" src="/logos/cookr.svg" alt="" loading="lazy"><h3>Cookr</h3><p class="what">Food marketplace</p><a class="go" href="/blog/cookr-achieved-seamless-k8s-management-with-reduced-build-time/">Read the story</a>
+    </div>
+    <div><p class="n">70%</p><p>Shorter builds at Cookr, run by a small team.</p></div>
+  </article>
+</section>
+<section class="band say">
+  <blockquote>“Our dev teams are now <span style="white-space:nowrap">self-sufficient,</span> letting DevOps focus on bigger challenges.”</blockquote>
+  <div class="by"><p><strong>Ravi Ranjan Kumar</strong><br>DevOps Lead, BharatPe</p><p>More than 400 million transactions a month run on this platform.</p></div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>More from people who use it</h2>
+  </div>
+  <ul class="index">
+    <li><a href="/reviews"><span class="tt"><b>Reviews</b><span>What engineers say on G2, Gartner and in the community.</span></span></a></li>
+    <li><a href="https://github.com/devtron-labs/devtron" rel="noopener"><span class="tt"><b>GitHub</b><span>Follow the project and see who’s contributing.</span></span></a></li>
+  </ul>
+</section>
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>See what would change for you</h2><p>Tell us your current release time and we’ll look at what’s slowing it down.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="https://license.devtron.ai/dashboard" rel="noopener">Start free</a></div>
+  </div>
+</section>
+</Base>

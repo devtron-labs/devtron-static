@@ -1,0 +1,49 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const seo = {
+  "title": "Kubernetes solutions by migration, industry and need | Devtron",
+  "description": "Move from Jenkins or Tanzu, ship into customer environments, meet financial or telecom requirements, or release AI-written code with Devtron."
+};
+---
+
+<Base {...seo} section="solutions" id="solutions">
+<section class="stage" data-f="islands">
+  <div class="txt">
+    <h1>What are you trying to do with Kubernetes?</h1><p>Start with your situation. Each page covers how Devtron handles it.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Move off something</h2>
+  </div>
+  <ul class="index">
+    <li><a href="/jenkins-migration"><span class="tt"><b><img class="ti" src="/tools/jenkins.webp" alt="" width="40" height="40">Leave Jenkins</b><span>Turn scripts and plugins into Kubernetes pipelines, one service at a time.</span></span></a></li>
+    <li><a href="/solutions/vmware-tanzu-migration"><span class="tt"><b><img class="ti" src="/tools/vmware-tanzu.webp" alt="" width="40" height="40">Leave VMware Tanzu</b><span>Move applications to the Kubernetes you choose.</span></span></a></li>
+  </ul>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Deliver somewhere hard</h2>
+  </div>
+  <ul class="index">
+    <li><a href="/solutions/ai-code-delivery"><span class="tt"><b>Ship AI-written code</b><span>Check and release many more changes without lowering the bar.</span></span></a></li>
+    <li><a href="/solutions/customer-end-deployment"><span class="tt"><b>Ship into customer environments</b><span>Release to on-prem, private cloud and air-gapped sites.</span></span></a></li>
+  </ul>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Work in a regulated industry</h2>
+  </div>
+  <ul class="index">
+    <li><a href="/industries/financial-services"><span class="tt"><b>Financial services</b><span>Approvals, separation of duties and evidence for audits.</span></span></a></li>
+    <li><a href="/solutions/telco"><span class="tt"><b>Telecom</b><span>Network and IT workloads across hybrid clusters.</span></span></a></li>
+  </ul>
+</section>
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Something else?</h2><p>Tell us what you’re dealing with. If Devtron isn’t the right fit, we’ll say so.</p>
+    <div class="act"><a class="btn" href="/contact-us">Contact us</a><a class="btn alt" href="/demo">Book a demo</a></div>
+  </div>
+</section>
+</Base>

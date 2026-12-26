@@ -1,0 +1,36 @@
+{
+  "name": "devtron-website",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "format": "prettier --write .",
+    "check:format": "prettier --check .",
+    "check:links": "node scripts/check-links.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "test:quick": "playwright test behavior",
+    "test:layout": "playwright test layout",
+    "test:a11y": "playwright test accessibility",
+    "test": "playwright test",
+    "check": "npm run check:format && npm run build && npm run check:links && npm run check:seo && npm run test:quick"
+  },
+  "dependencies": {
+    "@fontsource-variable/funnel-display": "6.0.0",
+    "@fontsource-variable/funnel-sans": "6.0.0",
+    "astro": "7.5.3",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "axe-core": "^4.14.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "sharp": "^0.35.6"
+  }
+}

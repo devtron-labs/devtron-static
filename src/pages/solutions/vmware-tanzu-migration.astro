@@ -1,0 +1,95 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "VMware Tanzu alternative for Kubernetes | Devtron",
+  "description": "Move applications off VMware Tanzu to the Kubernetes you choose, with pipelines, GitOps, access and monitoring already in place in Devtron."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Which Kubernetes can we move to?",
+    "a": "EKS, GKE, AKS, OpenShift, Rancher, K3s or self-managed Kubernetes, in the cloud or on-prem."
+  },
+  {
+    "q": "How long does it take?",
+    "a": "It depends on how many applications you have and how they’re packaged. We’ll estimate it from your inventory."
+  }
+];
+---
+
+<Base {...seo} section="solutions" id="tanzu-migration" parent={{"name": "Solutions", "url": "/solutions"}}>
+<section class="stage" data-f="sort">
+  <div class="txt">
+    <h1>Move your applications off VMware Tanzu</h1><p>Choose where your Kubernetes runs next. Devtron manages delivery on Tanzu and on the new clusters while you move.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/platform/infrastructure-management">See cluster management</a></div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Plan the move around your applications</h2>
+  </div>
+  <ol class="track">
+    <li style="--k:20%">
+      <i class="box"></i>
+      <div><h3>Connect both sides</h3><p>Add your Tanzu clusters and the new ones to Devtron. See every workload in one console.</p></div>
+    </li>
+    <li style="--k:40%">
+      <i class="box"></i>
+      <div><h3>Capture how each app is deployed</h3><p>Bring charts, settings and secrets into templates that don’t depend on the platform below.</p></div>
+    </li>
+    <li style="--k:60%">
+      <i class="box"></i>
+      <div><h3>Deploy to both</h3><p>Run the same version in the new cluster and compare it with the original.</p></div>
+    </li>
+    <li style="--k:80%">
+      <i class="box"></i>
+      <div><h3>Switch traffic</h3><p>Move when the app is healthy, with the old one ready if you need it.</p></div>
+    </li>
+    <li style="--k:100%">
+      <i class="box"></i>
+      <div><h3>Retire Tanzu</h3><p>Remove clusters as they empty.</p></div>
+    </li>
+  </ol>
+</section>
+<section class="band">
+  <div class="duo">
+    <div class="head">
+      <h2>Every cluster in one console</h2><p>Add your Tanzu clusters beside the new ones, and create new ones on the major clouds.</p>
+    </div>
+    <figure class="shot">
+      <img src="/img/cluster.webp" alt="Creating a Kubernetes cluster in Devtron" loading="lazy" decoding="async">
+    </figure>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>What stays the same for developers</h2>
+  </div>
+  <div class="rows" data-lay="wide">
+    <div class="row">
+      <h3>Their pipelines</h3>
+      <div><p>The same steps, in the same screen, whatever cluster is underneath.</p></div>
+    </div>
+    <div class="row">
+      <h3>Their access</h3>
+      <div><p>Roles come from your identity provider and carry across clusters.</p></div>
+    </div>
+    <div class="row">
+      <h3>Their logs and rollbacks</h3>
+      <div><p>Found in the same place before, during and after the move.</p></div>
+    </div>
+  </div>
+  <!--/rows-->
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Map your Tanzu estate with us</h2><p>Bring a list of clusters and applications to a working session.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/contact-us">Ask a question</a></div>
+  </div>
+</section>
+</Base>

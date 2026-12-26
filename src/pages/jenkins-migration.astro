@@ -1,0 +1,114 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "Jenkins to Kubernetes CI/CD migration | Devtron",
+  "description": "Move from Jenkins to Kubernetes CI/CD one service at a time. Keep Jenkins builds while Devtron takes over scanning, approvals and deployment."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Do we have to rewrite every Jenkinsfile?",
+    "a": "No. Start by keeping your builds and moving deployment. When you convert builds, templates cover most services."
+  },
+  {
+    "q": "Will releases stop while we migrate?",
+    "a": "No. Both systems can run side by side, and you move services one by one."
+  },
+  {
+    "q": "Can Devtron run non-Kubernetes jobs?",
+    "a": "Devtron focuses on Kubernetes. Keep Jenkins or another tool for jobs that have nothing to do with it."
+  }
+];
+---
+
+<Base {...seo} section="solutions" id="jenkins-migration">
+<section class="stage" data-f="sort">
+  <div class="txt">
+    <h1>Move from Jenkins to Kubernetes CI/CD</h1><p>Leave the Groovy scripts and plugin upgrades behind without stopping releases. Move one service at a time, with our engineers helping.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/integrations">Keep Jenkins for builds</a></div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Jenkins and Devtron on Kubernetes</h2><p>Jenkins is good at running almost any job. Kubernetes delivery needs more around it.</p>
+  </div>
+  <table class="cmp stack">
+    <thead>
+      <tr><td></td><th><span class="tk"><img src="/tools/jenkins.webp" alt="" width="24" height="24" loading="lazy">Jenkins</span></th><th class="us">Devtron</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">What it is</th><td data-l="Jenkins">A general automation server you extend with plugins</td><td class="us" data-l="Devtron">A delivery and operations platform built for Kubernetes</td></tr>
+      <tr><th scope="row">Pipelines</th><td data-l="Jenkins">Jenkinsfiles and shared libraries you maintain</td><td class="us" data-l="Devtron">Templates your teams reuse, set up from the console</td></tr>
+      <tr><th scope="row">Deployment</th><td data-l="Jenkins">Plugins or scripts call kubectl, Helm or a GitOps tool</td><td class="us" data-l="Devtron">GitOps, canary, blue-green and rollback included</td></tr>
+      <tr><th scope="row">Running builds on Kubernetes</th><td data-l="Jenkins">A plugin creates build agents as pods. You run the controller and the cluster.</td><td class="us" data-l="Devtron">Builds run in your cluster, managed by Devtron</td></tr>
+      <tr><th scope="row">After release</th><td data-l="Jenkins">Other tools</td><td class="us" data-l="Devtron">Clusters, cost and incidents in the same place</td></tr>
+    </tbody>
+  </table>
+  <p class="src">Jenkins details from the project’s own <a href="https://www.jenkins.io/blog/2026/10/18/plugin_month_october/" rel="noopener">Kubernetes plugin overview</a>, October 2026.</p>
+</section>
+<section class="band">
+  <div class="duo">
+    <div class="head">
+      <h2>Your pipelines, without the Jenkinsfile</h2><p>See each service from commit to production, with its scans, approvals and history in one view.</p>
+    </div>
+    <figure class="shot">
+      <img src="/img/workflow.webp" alt="Devtron build and deploy workflows with deployment metrics" loading="lazy" decoding="async">
+    </figure>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>How the move works</h2>
+  </div>
+  <ol class="track">
+    <li style="--k:20%">
+      <i class="box"></i>
+      <div><h3>List what you have</h3><p>Sort jobs into build, deploy, scheduled and unused. The last group is usually bigger than expected.</p></div>
+    </li>
+    <li style="--k:40%">
+      <i class="box"></i>
+      <div><h3>Let Jenkins keep building</h3><p>Send its images to Devtron. Scanning, approvals and deployment move first, where the risk is.</p></div>
+    </li>
+    <li style="--k:60%">
+      <i class="box"></i>
+      <div><h3>Turn common jobs into templates</h3><p>Most services share a handful of patterns. Convert the patterns, then the services.</p></div>
+    </li>
+    <li style="--k:80%">
+      <i class="box"></i>
+      <div><h3>Move builds</h3><p>Switch each service’s build to Devtron when its team is ready.</p></div>
+    </li>
+    <li style="--k:100%">
+      <i class="box"></i>
+      <div><h3>Switch Jenkins off</h3><p>Or keep it for the odd jobs it still does well.</p></div>
+    </li>
+  </ol>
+</section>
+<section class="band w">
+  <h2>What a faster path looks like</h2>
+  <article class="case">
+    <div><h3>Ather Energy</h3><p>One deployment. A single SRE and a developer can now run it.</p><a class="go" href="/blog/how-ather-energy-reduced-deployment-time-by-90-and-achieved-4x-faster-builds-with-devtron/">Read the Ather story</a></div>
+    <div>
+      <div class="line was">
+        <div class="load" style="--n:8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <b>1–2 hours</b>
+      </div>
+      <div class="line now">
+        <div class="load" style="--n:8"><i></i></div>
+        <b>10–15 min</b>
+      </div>
+      <p class="key">Each container is 15 minutes, drawn at the longest time in each range.</p>
+    </div>
+  </article>
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Get a migration plan</h2><p>Send us a rough count of jobs and services. We’ll come back with an order to move them in.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="https://license.devtron.ai/dashboard" rel="noopener">Start free</a></div>
+  </div>
+</section>
+</Base>

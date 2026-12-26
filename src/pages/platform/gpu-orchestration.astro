@@ -1,0 +1,145 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "GPU orchestration for Kubernetes | Devtron",
+  "description": "Share, schedule and track GPUs on Kubernetes. Run training and inference with quotas, fractional GPUs, queues and cost by workload."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Which GPUs are supported?",
+    "a": "NVIDIA GPUs on any Kubernetes cluster, in the cloud or on-prem."
+  },
+  {
+    "q": "Do we need a separate platform for models?",
+    "a": "No. Models use the same pipelines, environments and approvals as your other applications."
+  },
+  {
+    "q": "Can teams have their own limits?",
+    "a": "Yes. Set quotas for each team, with fair sharing when capacity is free and preemption for urgent work."
+  }
+];
+---
+
+<Base {...seo} section="platform" id="gpu" parent={{"name": "Platform", "url": "/platform"}}>
+<section class="stage" data-f="gpu">
+  <div class="txt">
+    <h1>GPU orchestration for training and inference on Kubernetes</h1><p>Share GPUs across teams, queue jobs fairly and see what each model costs. In this example each tower is a GPU at work, and the low blank ones are idle.</p>
+    <div class="act"><a class="btn alt" href="/demo">Book a demo</a></div>
+  </div>
+  <div class="dock" role="group" aria-label="Animation control">
+    <p class="cap" data-say="gpu" aria-live="polite"></p>
+    <div class="keys">
+      <button type="button" data-do="gpu" aria-label="Pack the jobs"><svg class="ic" aria-hidden="true"><use href="#ic-pack"/></svg></button>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>More work from the GPUs you have</h2>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk6-0" aria-controls="pk6-0p" aria-selected="true">Share a GPU</button><button type="button" role="tab" id="pk6-1" aria-controls="pk6-1p" aria-selected="false" tabindex=-1>Queue by priority</button><button type="button" role="tab" id="pk6-2" aria-controls="pk6-2p" aria-selected="false" tabindex=-1>Start training from a template</button><button type="button" role="tab" id="pk6-3" aria-controls="pk6-3p" aria-selected="false" tabindex=-1>Serve models like apps</button><button type="button" role="tab" id="pk6-4" aria-controls="pk6-4p" aria-selected="false" tabindex=-1>Track datasets and checkpoints</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk6-0p" aria-labelledby="pk6-0">
+        <h3>Share a GPU</h3>
+        <div class="pt"><p>Split cards with MIG or time-slicing so small jobs don’t hold a whole one.</p></div>
+        <figure class="ui ">
+          <figcaption>GPU / Shared card</figcaption>
+          <div class="uib">
+            <div class="mg"><i style="flex:3">training<small>3g.40gb</small></i><i style="flex:2" class="b">inference<small>2g.20gb</small></i><i style="flex:1" class="c">notebook<small>1g.10gb</small></i><i style="flex:1" class="d">free</i></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk6-1p" aria-labelledby="pk6-1" data-off>
+        <h3>Queue by priority</h3>
+        <div class="pt"><p>Give each team a quota, let them borrow spare capacity and move urgent training to the front.</p></div>
+        <figure class="ui ">
+          <figcaption>GPU / Queue</figcaption>
+          <div class="uib">
+            <div class="ul "><span>fraud-model</span><span>Priority: high, 8 GPUs</span><span><i class="pl ok">Running</i></span></div>
+            <div class="ul "><span>ranking-v4</span><span>Priority: normal, 4 GPUs</span><span><i class="pl ok">Running</i></span></div>
+            <div class="ul "><span>vision-test</span><span>Priority: low, 2 GPUs</span><span><i class="pl hot">Waiting</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk6-2p" aria-labelledby="pk6-2" data-off>
+        <h3>Start training from a template</h3>
+        <div class="pt"><p>Launch single-node or distributed jobs with storage, images and limits already set.</p></div>
+        <figure class="ui ">
+          <figcaption>GPU / New training job</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Template</span><span>PyTorch, distributed</span><span></span></div>
+            <div class="ul "><span>GPUs</span><span>4 nodes, 32 GPUs</span><span></span></div>
+            <div class="ul "><span>Storage</span><span>datasets-v7, mounted</span><span><i class="pl ok">Ready</i></span></div>
+            <div class="ul "><span>Limit</span><span>Stop after 12 hours</span><span></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk6-3p" aria-labelledby="pk6-3" data-off>
+        <h3>Serve models like apps</h3>
+        <div class="pt"><p>Deploy inference with the same pipelines, approvals and rollbacks, and scale to zero when there’s no traffic.</p></div>
+        <figure class="ui ">
+          <figcaption>GPU / Inference scale</figcaption>
+          <div class="uib">
+            <svg viewBox="0 0 400 140" class="ch " aria-hidden="true"><polygon points="0,140 0,125 36,125 73,106 109,63 145,34 182,29 218,46 255,82 291,108 327,125 364,125 400,125 400,140"/><polyline points="0,125 36,125 73,106 109,63 145,34 182,29 218,46 255,82 291,108 327,125 364,125 400,125"/></svg><p class="lg">Scales with requests, down to zero when nobody is asking.</p>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk6-4p" aria-labelledby="pk6-4" data-off>
+        <h3>Track datasets and checkpoints</h3>
+        <div class="pt"><p>Keep versions together so a training run can be repeated.</p></div>
+        <figure class="ui ">
+          <figcaption>GPU / Runs</figcaption>
+          <div class="uib">
+            <div class="ul "><span>ranking-v4</span><span>datasets-v7, checkpoint 41</span><span><i class="pl ok">Best</i></span></div>
+            <div class="ul "><span>ranking-v3</span><span>datasets-v6, checkpoint 38</span><span></span></div>
+            <div class="ul "><span>ranking-v2</span><span>datasets-v5, checkpoint 22</span><span></span></div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band p">
+  <div class="head">
+    <h2>Know who’s using what</h2><p>Utilization, memory, health and cost for each GPU, job and team.</p>
+  </div>
+  <div class="man">
+    <header>GPU fleet<span>Example, 32 GPUs</span></header>
+    <div class="ln ">
+      <b>Recommendations</b>
+      <div>Distributed training, 16 GPUs</div>
+      <div>94% busy</div>
+    </div>
+    <div class="ln ">
+      <b>Search</b>
+      <div>Inference, 6 GPUs, scales with traffic</div>
+      <div>71% busy</div>
+    </div>
+    <div class="ln ">
+      <b>Vision</b>
+      <div>Notebooks sharing 4 GPUs</div>
+      <div>58% busy</div>
+    </div>
+    <div class="ln hot">
+      <b>Unassigned</b>
+      <div>No jobs for nine days, 6 GPUs</div>
+      <div>Release these</div>
+    </div>
+  </div>
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Talk through your GPU setup</h2><p>Tell us your cluster size and what you’re training or serving.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/platform/finops-cloud-cost-management">See cost management</a></div>
+  </div>
+</section>
+</Base>

@@ -1,0 +1,9 @@
+dist
+.astro
+node_modules
+public
+package-lock.json
+src/scripts/mark.json
+# Page markup is laid out by hand: spaces between inline elements are visible on the page.
+src/pages/**/*.astro
+src/components/Icons.astro

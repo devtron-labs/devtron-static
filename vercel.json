@@ -1,0 +1,73 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/ai-operations/ai-sre",
+      "destination": "/atlas",
+      "permanent": true
+    },
+    {
+      "source": "/oss-plus",
+      "destination": "/open-source",
+      "permanent": true
+    },
+    {
+      "source": "/start-up",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/contact-sales",
+      "destination": "/demo",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact-us",
+      "permanent": true
+    },
+    {
+      "source": "/jobs",
+      "destination": "/career",
+      "permanent": true
+    },
+    {
+      "source": "/product",
+      "destination": "/platform",
+      "permanent": true
+    },
+    {
+      "source": "/leadership",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/team.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/platform/nfrastructure-management",
+      "destination": "/platform/infrastructure-management",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "destination": "https://devtron.ai/:path*"
+    }
+  ]
+}

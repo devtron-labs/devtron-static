@@ -1,0 +1,81 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "Devtron vs Argo CD: what each one does",
+  "description": "Argo CD syncs Git to Kubernetes. Devtron uses Argo CD and adds CI, promotion, approvals, access and incident response. See when you need each."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Is Devtron an Argo CD alternative?",
+    "a": "Not exactly. Devtron uses Argo CD to sync clusters with Git. If you’re looking for an alternative because promotion, approvals or access are hard to manage around Argo CD, that’s the part Devtron adds."
+  },
+  {
+    "q": "Can we keep our existing Argo CD applications?",
+    "a": "Yes. You can connect Argo CD instances you already run and see their applications in Devtron, alongside the ones Devtron deploys."
+  },
+  {
+    "q": "Do developers need to write Argo CD manifests?",
+    "a": "No. They set up the app from a template, and Devtron keeps the desired state in Git for them."
+  },
+  {
+    "q": "Is GitOps included in the open source edition?",
+    "a": "Yes. CI/CD, GitOps and Helm management are open source under Apache 2.0, on as many clusters as you like."
+  }
+];
+---
+
+<Base {...seo} section="solutions" id="devtron-vs-argocd" parent={{"name": "Compare", "url": "/compare"}}>
+<section class="stage" data-f="onTop">
+  <div class="txt">
+    <h1>Devtron and Argo CD, compared</h1><p>You don’t have to pick. Devtron runs on Argo CD and adds the parts teams usually build around it.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/platform/application-management">See delivery</a></div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>What each one covers</h2>
+  </div>
+  <table class="cmp stack">
+    <thead>
+      <tr><td></td><th><span class="tk"><img src="/tools/argo-cd.webp" alt="" width="24" height="24" loading="lazy">Argo CD on its own</span></th><th class="us">Devtron</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Keeping clusters in sync with Git</th><td data-l="Argo CD on its own">Yes, and it does it very well</td><td class="us" data-l="Devtron">Yes, using Argo CD or Flux</td></tr>
+      <tr><th scope="row">Building images</th><td data-l="Argo CD on its own">Needs a CI tool</td><td class="us" data-l="Devtron">Built in, or bring your own CI</td></tr>
+      <tr><th scope="row">Promoting between environments</th><td data-l="Argo CD on its own">Scripts, manual edits or a tool such as Kargo</td><td class="us" data-l="Devtron">Built into the pipeline</td></tr>
+      <tr><th scope="row">Approvals before production</th><td data-l="Argo CD on its own">Handled in Git or another tool</td><td class="us" data-l="Devtron">In the pipeline, the console or Slack</td></tr>
+      <tr><th scope="row">Several Argo CD instances</th><td data-l="Argo CD on its own">A separate view for each instance</td><td class="us" data-l="Devtron">One view across all of them</td></tr>
+      <tr><th scope="row">After deployment</th><td data-l="Argo CD on its own">Application health and sync status</td><td class="us" data-l="Devtron">Logs, cost, incidents and fixes too</td></tr>
+    </tbody>
+  </table>
+  <p class="src">In the 2026 Argo CD user survey, 52% of respondents promoted releases with CI scripts and 35% with manual edits, as <a href="https://dzone.com/articles/gitops-continuous-promotion-cicd" rel="noopener">reported by DZone</a>.</p>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Which one to choose</h2>
+  </div>
+  <div class="rows" data-lay="wide">
+    <div class="row">
+      <h3>Argo CD is enough if</h3>
+      <div><p>you have a few applications, a CI tool you like and a team comfortable working in Git and YAML.</p></div>
+    </div>
+    <div class="row">
+      <h3>Add Devtron if</h3>
+      <div><p>services and environments are multiplying, promotion lives in scripts, or developers wait on DevOps to deploy.</p></div>
+    </div>
+  </div>
+  <!--/rows-->
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Connect the Argo CD you have</h2><p>Your applications keep running as they are. Devtron shows them in one place.</p>
+    <div class="act"><a class="btn" href="https://license.devtron.ai/dashboard" rel="noopener">Start free</a><a class="btn alt" href="/open-source">Use the open source</a></div>
+  </div>
+</section>
+</Base>

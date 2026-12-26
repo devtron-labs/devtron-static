@@ -1,0 +1,178 @@
+---
+import { FREE_URL } from '@/config';
+const { section } = Astro.props;
+const here = (s) => (s === section ? { 'aria-current': 'true' } : {});
+---
+
+<header class="top" id="top">
+  <a class="logo" href="/" aria-label="Devtron home"></a>
+  <nav aria-label="Main">
+    <button type="button" data-panel="plat" aria-expanded="false" {...here('platform')}>
+      Platform
+    </button>
+    <button type="button" data-panel="sol" aria-expanded="false" {...here('solutions')}>
+      Solutions
+    </button>
+    <a href="/customers" {...here('customers')}>
+      Customers
+    </a>
+    <a href="/pricing" {...here('pricing')}>
+      Pricing
+    </a>
+    <a href="/open-source" {...here('open-source')}>
+      Open source
+    </a>
+    <a href="/about" {...here('about')}>
+      About
+    </a>
+  </nav>
+  <a class="btn alt" href={FREE_URL} rel="noopener">
+    Start free
+  </a>
+  <a class="btn" href="/demo">
+    Book a demo
+  </a>
+  <button id="mbtn" type="button" data-panel="all" aria-expanded="false">
+    Menu
+  </button>
+</header>
+<div class="panel" id="panel-plat" hidden>
+  <div class="wide">
+    <h2>Platform</h2>
+    <a href="/platform">
+      <b>Overview</b>How it all fits together
+    </a>
+    <a href="/platform/application-management">
+      <b>Applications</b>CI/CD, GitOps and releases
+    </a>
+    <a href="/platform/infrastructure-management">
+      <b>Infrastructure</b>Every cluster in one place
+    </a>
+    <a href="/platform/security-compliance">
+      <b>Security</b>Scans, policy and approvals
+    </a>
+    <a href="/platform/finops-cloud-cost-management">
+      <b>Cost</b>Find and cut idle spend
+    </a>
+    <a href="/platform/gpu-orchestration">
+      <b>GPUs</b>Training and inference
+    </a>
+  </div>
+  <div>
+    <h2>AI agents</h2>
+    <a href="/atlas">
+      <b>Atlas</b>The AI SRE for Kubernetes
+    </a>
+    <a href="/platform/agent-control">
+      <b>Agent control</b>Permissions, approvals, audit
+    </a>
+  </div>
+  <div>
+    <h2>Connect</h2>
+    <a href="/integrations">
+      <b>Integrations</b>More than 100 tools
+    </a>
+    <a href="https://docs.devtron.ai/" rel="noopener">
+      <b>Docs</b>Install and configure
+    </a>
+  </div>
+</div>
+<div class="panel" id="panel-sol" hidden>
+  <div>
+    <h2>Migrate</h2>
+    <a href="/jenkins-migration">
+      <b>From Jenkins</b>
+    </a>
+    <a href="/solutions/vmware-tanzu-migration">
+      <b>From VMware Tanzu</b>
+    </a>
+  </div>
+  <div>
+    <h2>Deliver</h2>
+    <a href="/solutions/ai-code-delivery">
+      <b>AI-written code</b>
+    </a>
+    <a href="/solutions/customer-end-deployment">
+      <b>Customer environments</b>
+    </a>
+  </div>
+  <div>
+    <h2>Industries</h2>
+    <a href="/industries/financial-services">
+      <b>Financial services</b>
+    </a>
+    <a href="/solutions/telco">
+      <b>Telecom</b>
+    </a>
+  </div>
+  <div>
+    <h2>Decide</h2>
+    <a href="/agentic-devops">
+      <b>What is agentic DevOps?</b>
+    </a>
+    <a href="/compare">
+      <b>Compare Devtron</b>
+    </a>
+    <a href="/solutions">
+      <b>All solutions</b>
+    </a>
+  </div>
+</div>
+<div class="panel" id="panel-all" hidden>
+  <div>
+    <h2>Platform</h2>
+    <a href="/platform">
+      <b>Overview</b>
+    </a>
+    <a href="/platform/application-management">
+      <b>Applications</b>
+    </a>
+    <a href="/platform/infrastructure-management">
+      <b>Infrastructure</b>
+    </a>
+    <a href="/platform/security-compliance">
+      <b>Security</b>
+    </a>
+    <a href="/platform/finops-cloud-cost-management">
+      <b>Cost</b>
+    </a>
+    <a href="/platform/gpu-orchestration">
+      <b>GPUs</b>
+    </a>
+    <a href="/atlas">
+      <b>Atlas</b>
+    </a>
+    <a href="/platform/agent-control">
+      <b>Agent control</b>
+    </a>
+  </div>
+  <div>
+    <h2>More</h2>
+    <a href="/solutions">
+      <b>Solutions</b>
+    </a>
+    <a href="/customers">
+      <b>Customers</b>
+    </a>
+    <a href="/pricing">
+      <b>Pricing</b>
+    </a>
+    <a href="/open-source">
+      <b>Open source</b>
+    </a>
+    <a href="/integrations">
+      <b>Integrations</b>
+    </a>
+    <a href="https://docs.devtron.ai/" rel="noopener">
+      <b>Docs</b>
+    </a>
+    <a href="/about">
+      <b>About</b>
+    </a>
+  </div>
+  <div>
+    <a class="btn" href="https://license.devtron.ai/dashboard" rel="noopener">
+      Start free
+    </a>
+  </div>
+</div>

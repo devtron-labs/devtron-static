@@ -1,0 +1,288 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "Kubernetes security, policy and approvals | Devtron",
+  "description": "Scan images, enforce policy, control access and require approvals on every Kubernetes deployment, with one audit trail for people and AI agents."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Can we use the scanners we already have?",
+    "a": "Yes. Devtron works with Trivy, Clair, Snyk, SonarQube, Docker Scout and AWS Inspector."
+  },
+  {
+    "q": "Does Devtron help with PCI DSS, SOC 2 or SOX audits?",
+    "a": "It enforces controls and keeps a traceable record from build to deployment, which gives auditors evidence. Your own audit still decides whether you comply."
+  },
+  {
+    "q": "Does it work without internet access?",
+    "a": "Yes. Devtron can run in air-gapped environments and ship releases into them."
+  },
+  {
+    "q": "How detailed can permissions get?",
+    "a": "You can grant access by project, environment, application and action, assign it to SSO groups and set it to expire."
+  }
+];
+---
+
+<Base {...seo} section="platform" id="security" parent={{"name": "Platform", "url": "/platform"}}>
+<section class="stage" data-f="front">
+  <div class="txt">
+    <h1>Kubernetes security, built into every release</h1><p>Nine kinds of policy, image scanning and time-limited access protect every deployment. Pick an icon beside the animation to see what each policy stops.</p>
+    <div class="act"><a class="btn alt" href="/demo">Book a demo</a></div>
+  </div>
+  <div class="dock" role="group" aria-label="Animation controls">
+    <p class="cap" data-say="approve" aria-live="polite">The queue is waiting for you.</p>
+    <div class="keys">
+      <div class="set" data-pols role="group" aria-label="See a policy at the gate">
+        <button type="button" aria-pressed="false" data-p="0" aria-label="Vulnerability"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg></button><button type="button" aria-pressed="false" data-p="1" aria-label="Deployment window"><svg class="ic" aria-hidden="true"><use href="#ic-date"/></svg></button><button type="button" aria-pressed="false" data-p="2" aria-label="Filter condition"><svg class="ic" aria-hidden="true"><use href="#ic-filter"/></svg></button><button type="button" aria-pressed="false" data-p="3" aria-label="Tags"><svg class="ic" aria-hidden="true"><use href="#ic-tag"/></svg></button><button type="button" aria-pressed="false" data-p="4" aria-label="Approval"><svg class="ic" aria-hidden="true"><use href="#ic-person"/></svg></button>
+      </div>
+      <button type="button" data-do="approve" aria-label="Approve for production"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg></button>
+    </div>
+  </div>
+</section>
+<section class="band" id="policies-security">
+  <div class="head">
+    <h2>Nine policies guard the gate</h2><p>Set each one for the whole organization, a cluster, an environment or a single app. Devtron checks them on every deployment.</p>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk3-0" aria-controls="pk3-0p" aria-selected="true">Deployment window</button><button type="button" role="tab" id="pk3-1" aria-controls="pk3-1p" aria-selected="false" tabindex=-1>Approval</button><button type="button" role="tab" id="pk3-2" aria-controls="pk3-2p" aria-selected="false" tabindex=-1>Vulnerability</button><button type="button" role="tab" id="pk3-3" aria-controls="pk3-3p" aria-selected="false" tabindex=-1>Image promotion</button><button type="button" role="tab" id="pk3-4" aria-controls="pk3-4p" aria-selected="false" tabindex=-1>Filter condition</button><button type="button" role="tab" id="pk3-5" aria-controls="pk3-5p" aria-selected="false" tabindex=-1>Lock configuration</button><button type="button" role="tab" id="pk3-6" aria-controls="pk3-6p" aria-selected="false" tabindex=-1>Plugin</button><button type="button" role="tab" id="pk3-7" aria-controls="pk3-7p" aria-selected="false" tabindex=-1>Tags</button><button type="button" role="tab" id="pk3-8" aria-controls="pk3-8p" aria-selected="false" tabindex=-1>Image digest</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk3-0p" aria-labelledby="pk3-0">
+        <h3>Deployment window</h3>
+        <div class="pt"><p>Stop deployments, rollbacks and restarts during peak hours, or allow them only in a maintenance slot. Chosen people can still act in an emergency.</p></div>
+        <figure class="ui ">
+          <figcaption>Policies / Deployment window</figcaption>
+          <div class="uib">
+            <div class="wk">
+              <div>
+                <span>Mon</span>
+                <div><i class="no" style="top:37.5%;height:50.0%"></i></div>
+              </div>
+              <div>
+                <span>Tue</span>
+                <div><i class="no" style="top:37.5%;height:50.0%"></i></div>
+              </div>
+              <div>
+                <span>Wed</span>
+                <div><i class="no" style="top:37.5%;height:50.0%"></i></div>
+              </div>
+              <div>
+                <span>Thu</span>
+                <div><i class="no" style="top:37.5%;height:50.0%"></i></div>
+              </div>
+              <div>
+                <span>Fri</span>
+                <div><i class="no" style="top:37.5%;height:62.5%"></i></div>
+              </div>
+              <div>
+                <span>Sat</span>
+                <div><i class="no" style="top:0.0%;height:25.0%"></i><i class="ok" style="top:41.66666666666667%;height:25.0%"></i></div>
+              </div>
+              <div>
+                <span>Sun</span>
+                <div><i class="ok" style="top:8.333333333333332%;height:25.0%"></i></div>
+              </div>
+            </div>
+            <p class="lg"><i class="no"></i>No deployments <i class="ok"></i>Maintenance slot</p>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk3-1p" aria-labelledby="pk3-1" data-off>
+        <h3>Approval</h3>
+        <div class="pt"><p>Ask the right people before a deployment, or before anyone changes a template, ConfigMap or Secret.</p></div>
+        <figure class="ui ">
+          <figcaption>Policies / Approval policy</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Deploy to production</span><span>2 of 2 approvers</span><span><i class="pl ok">Approved</i></span></div>
+            <div class="ul "><span>Change a Secret</span><span>1 of 2 approvers</span><span><i class="pl hot">Waiting</i></span></div>
+            <div class="ul "><span>Change a ConfigMap</span><span>Payments team</span><span><i class="pl hot">Waiting</i></span></div>
+            <div class="ul "><span>Edit deployment template</span><span>Platform team</span><span><i class="pl ok">Approved</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk3-2p" aria-labelledby="pk3-2" data-off>
+        <h3>Vulnerability</h3>
+        <div class="pt"><p>Block images by severity or by CVE, for everything or for one cluster, environment or app. Allow an exception when you need one.</p></div>
+        <figure class="ui ">
+          <figcaption>Security / Vulnerability policy</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Critical</span><span>Every environment</span><span><i class="pl no">Block</i></span></div>
+            <div class="ul "><span>High, fix available</span><span>Production</span><span><i class="pl no">Block</i></span></div>
+            <div class="ul "><span>High, no fix yet</span><span>Production</span><span><i class="pl ">Allow</i></span></div>
+            <div class="ul "><span>CVE-2024-6387</span><span>One app, 7 days</span><span><i class="pl hot">Exception</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk3-3p" aria-labelledby="pk3-3" data-off>
+        <h3>Image promotion</h3>
+        <div class="pt"><p>Move a verified image straight to production, with its own conditions and approvals, and skip the stages it doesn’t need.</p></div>
+        <figure class="ui ">
+          <figcaption>Policies / Image promotion</figcaption>
+          <div class="uib">
+            <div class="nd"><b>build<small>payments:9f2c</small></b><b class="off">dev<small>skipped</small></b><b class="off">staging<small>skipped</small></b><b class="on">production<small>promoted</small></b></div>
+            <div class="ul "><span>Condition</span><span>Image is tagged “verified”</span><span><i class="pl ok">Met</i></span></div>
+            <div class="ul "><span>Approvals</span><span>1 of 1</span><span><i class="pl ok">Met</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk3-4p" aria-labelledby="pk3-4" data-off>
+        <h3>Filter condition</h3>
+        <div class="pt"><p>Let an environment accept only the images that match your rule, such as a release tag from the main branch.</p></div>
+        <figure class="ui ">
+          <figcaption>Policies / Filter condition</figcaption>
+          <div class="uib">
+            <pre class="cd">containerImageTag.startsWith("release-")&#10;&amp;&amp; gitBranch == "main"</pre>
+            <div class="ul "><span>release-2.41</span><span>main</span><span><i class="pl ok">Can deploy</i></span></div>
+            <div class="ul "><span>hotfix-test</span><span>feature/cart</span><span><i class="pl no">Not eligible</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk3-5p" aria-labelledby="pk3-5" data-off>
+        <h3>Lock configuration</h3>
+        <div class="pt"><p>Freeze the settings that shouldn’t change, such as scaling limits or hostnames. The rest stays editable.</p></div>
+        <figure class="ui ">
+          <figcaption>Policies / Lock deployment configuration</figcaption>
+          <div class="uib">
+            <pre class="cd">replicaCount: 4&#10;<mark>autoscaling.maxReplicas: 12      locked</mark>&#10;<mark>ingress.host: pay.example.com    locked</mark>&#10;image.pullPolicy: IfNotPresent</pre><p class="lg">Only super-admins can change locked keys.</p>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk3-6p" aria-labelledby="pk3-6" data-off>
+        <h3>Plugin</h3>
+        <div class="pt"><p>Make a scan, a test or any other step mandatory. Pipelines without it are blocked, or flagged.</p></div>
+        <figure class="ui ">
+          <figcaption>Policies / Plugin policy</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Pre-build</span><span>Secret scan</span><span><i class="pl ok">Present</i></span></div>
+            <div class="ul "><span>Post-build</span><span>Trivy image scan</span><span><i class="pl ok">Present</i></span></div>
+            <div class="ul "><span>Pre-deploy</span><span>Load test with k6</span><span><i class="pl no">Missing</i></span></div>
+            <p class="lg">Action if missing: block the pipeline.</p>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk3-7p" aria-labelledby="pk3-7" data-off>
+        <h3>Tags</h3>
+        <div class="pt"><p>Require an owner, a cost center or any other tag before an app is created or deployed.</p></div>
+        <figure class="ui ">
+          <figcaption>Policies / Tags policy</figcaption>
+          <div class="uib">
+            <div class="ul "><span>owner</span><span>payments</span><span><i class="pl ok">Set</i></span></div>
+            <div class="ul "><span>cost-center</span><span>cc-1042</span><span><i class="pl ok">Set</i></span></div>
+            <div class="ul "><span>data-class</span><span>required</span><span><i class="pl no">Missing</i></span></div>
+            <p class="lg">Checked before an app is created or deployed.</p>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk3-8p" aria-labelledby="pk3-8" data-off>
+        <h3>Image digest</h3>
+        <div class="pt"><p>Deploy the exact image you tested by its digest, so a reused tag can’t change what runs.</p></div>
+        <figure class="ui ">
+          <figcaption>Policies / Pull image digest</figcaption>
+          <div class="uib">
+            <pre class="cd"><s>payments:v2.41</s>&#10;<mark>payments@sha256:9f2c81d0a4…</mark></pre><p class="lg">The exact image you tested is the one that runs, even if a tag is reused.</p>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>What works around them</h2>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk4-0" aria-controls="pk4-0p" aria-selected="true">Image and code scanning</button><button type="button" role="tab" id="pk4-1" aria-controls="pk4-1p" aria-selected="false" tabindex=-1>Access by role</button><button type="button" role="tab" id="pk4-2" aria-controls="pk4-2p" aria-selected="false" tabindex=-1>Audit trail</button><button type="button" role="tab" id="pk4-3" aria-controls="pk4-3p" aria-selected="false" tabindex=-1>Isolation</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk4-0p" aria-labelledby="pk4-0">
+        <h3>Image and code scanning</h3>
+        <div class="pt">
+          <p>Use the scanner you prefer and see results where developers already work.</p>
+          <ul class="trow">
+            <li><span class="tk"><img src="/tools/trivy.webp" alt="" width="24" height="24" loading="lazy">Trivy</span></li>
+            <li><span class="tk"><img src="/tools/clair.webp" alt="" width="24" height="24" loading="lazy">Clair</span></li>
+            <li><span class="tk"><img src="/tools/snyk.webp" alt="" width="24" height="24" loading="lazy">Snyk</span></li>
+            <li><span class="tk"><img src="/tools/sonarqube.webp" alt="" width="24" height="24" loading="lazy">SonarQube</span></li>
+            <li><span class="tk"><img src="/tools/aws-inspector.webp" alt="" width="24" height="24" loading="lazy">AWS Inspector</span></li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <img src="/img/scan.webp" alt="Image and code scan results in Devtron" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk4-1p" aria-labelledby="pk4-1" data-off>
+        <h3>Access by role</h3>
+        <div class="pt"><p>Map your SSO groups to roles, down to a single app and environment. Grant extra access for a limited time and let it expire.</p></div>
+        <figure class="ui ">
+          <figcaption>Authorization / Permissions</figcaption>
+          <div class="uib">
+            <div class="ul "><span>payments-developers</span><span>Deploy, staging only</span><span></span></div>
+            <div class="ul "><span>payments-leads</span><span>Deploy and approve, production</span><span></span></div>
+            <div class="ul "><span>Priya (on call)</span><span>Admin, production</span><span><i class="pl hot">Expires in 2 h</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk4-2p" aria-labelledby="pk4-2" data-off>
+        <h3>Audit trail</h3>
+        <div class="pt"><p>See who or what built, approved, deployed and changed each release, with the time and the result.</p></div>
+        <figure class="ui ">
+          <figcaption>Audit log</figcaption>
+          <div class="uib">
+            <div class="ul "><span>14:20</span><span>Service owner approved payments-api v2.41.0</span><span></span></div>
+            <div class="ul "><span>14:21</span><span>Deployed to production, EKS</span><span></span></div>
+            <div class="ul "><span>14:31</span><span>Atlas rolled back to v2.40.3</span><span></span></div>
+            <div class="ul "><span>14:31</span><span>Approved by the on-call engineer in Slack</span><span></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk4-3p" aria-labelledby="pk4-3" data-off>
+        <h3>Isolation</h3>
+        <div class="pt"><p>Separate teams, tenants and customers so that nobody can reach what isn’t theirs.</p></div>
+        <figure class="ui ">
+          <figcaption>Release hub / Tenants</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Northwind Bank</span><span>v0.42.1, air-gapped</span><span><i class="pl ok">Up to date</i></span></div>
+            <div class="ul "><span>Contoso Health</span><span>v0.42.0, on-prem</span><span><i class="pl hot">Update ready</i></span></div>
+            <div class="ul "><span>Fabrikam</span><span>v0.41.3, private cloud</span><span><i class="pl hot">Update ready</i></span></div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Agents follow the same rules</h2><p>More of your changes will come from software. Devtron doesn’t give it a shortcut.</p>
+  </div>
+  <div class="rows" data-lay="wide">
+    <div class="row">
+      <h3>No borrowed admin rights</h3>
+      <div><p>An agent works with the permissions you scope for it.</p></div>
+    </div>
+    <div class="row">
+      <h3>No silent changes</h3>
+      <div><p>Proposals show the reason, the change and what it affects before anyone approves.</p></div>
+    </div>
+    <div class="row">
+      <h3>No gaps in the record</h3>
+      <div><p>Agent actions appear in the same audit trail as human ones.</p></div>
+    </div>
+  </div>
+  <!--/rows--><p class="src"><a class="go" href="/platform/agent-control">Read about agent control</a></p>
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Bring your release checklist</h2><p>Show us the sign-offs you do by hand today, and we’ll map them to policies in a demo.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/industries/financial-services">For financial services</a></div>
+  </div>
+</section>
+</Base>

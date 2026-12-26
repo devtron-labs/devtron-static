@@ -1,0 +1,98 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "Kubernetes platform for telecom | Devtron",
+  "description": "Deploy and manage telecom workloads on Kubernetes across on-prem, private cloud and public cloud, with one release process and access model."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Does Devtron work with CNFs?",
+    "a": "Yes. It deploys container network functions packaged for Kubernetes, and can fit alongside vendor orchestrators."
+  },
+  {
+    "q": "Can it run on bare metal?",
+    "a": "Yes, on Kubernetes running on bare metal, private cloud or public cloud."
+  }
+];
+---
+
+<Base {...seo} section="solutions" id="telco" parent={{"name": "Solutions", "url": "/solutions"}}>
+<section class="stage" data-f="clusters">
+  <div class="txt">
+    <h1>Kubernetes for telecom networks and IT</h1><p>Deploy and run network functions and business systems across hybrid clusters, with one process for all of them.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/platform/infrastructure-management">See cluster management</a></div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Where it helps</h2>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk18-0" aria-controls="pk18-0p" aria-selected="true">Hybrid clusters</button><button type="button" role="tab" id="pk18-1" aria-controls="pk18-1p" aria-selected="false" tabindex=-1>Workloads from many vendors</button><button type="button" role="tab" id="pk18-2" aria-controls="pk18-2p" aria-selected="false" tabindex=-1>Lifecycle operations</button><button type="button" role="tab" id="pk18-3" aria-controls="pk18-3p" aria-selected="false" tabindex=-1>Consistent configuration</button><button type="button" role="tab" id="pk18-4" aria-controls="pk18-4p" aria-selected="false" tabindex=-1>Restricted sites</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk18-0p" aria-labelledby="pk18-0">
+        <h3>Hybrid clusters</h3>
+        <div class="pt"><p>Manage OpenShift, Tanzu, bare metal and public cloud from one console.</p></div>
+        <figure class="shot">
+          <img src="/img/cluster.webp" alt="Creating a Kubernetes cluster in Devtron" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk18-1p" aria-labelledby="pk18-1" data-off>
+        <h3>Workloads from many vendors</h3>
+        <div class="pt"><p>Onboard vendor charts and images through the same checks as your own software.</p></div>
+        <figure class="shot">
+          <img src="/img/helm.webp" alt="Helm application details in Devtron" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk18-2p" aria-labelledby="pk18-2" data-off>
+        <h3>Lifecycle operations</h3>
+        <div class="pt"><p>Upgrade, scale and retire workloads with approvals and a record.</p></div>
+        <figure class="ui ">
+          <figcaption>Cluster / Upgrade readiness</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Kubernetes 1.33 to 1.34</span><span></span><span><i class="pl hot">2 to fix</i></span></div>
+            <div class="ul "><span>Deprecated API</span><span>ingress in legacy-web</span><span><i class="pl no">Fix</i></span></div>
+            <div class="ul "><span>Add-ons</span><span>6 compatible</span><span><i class="pl ok">Ready</i></span></div>
+            <div class="ul "><span>Workloads</span><span>212 compatible</span><span><i class="pl ok">Ready</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk18-3p" aria-labelledby="pk18-3" data-off>
+        <h3>Consistent configuration</h3>
+        <div class="pt"><p>Keep settings aligned across sites and catch drift.</p></div>
+        <figure class="ui ">
+          <figcaption>App details / Compare configuration</figcaption>
+          <div class="uib"><pre class="cd">  resources.limits.memory&#10;<del>- 1Gi     staging</del>&#10;<ins>+ 1536Mi  production</ins>&#10;  replicaCount&#10;<del>- 2       staging</del>&#10;<ins>+ 6       production</ins></pre></div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk18-4p" aria-labelledby="pk18-4" data-off>
+        <h3>Restricted sites</h3>
+        <div class="pt"><p>Deliver to locations with limited or no connectivity.</p></div>
+        <figure class="ui ">
+          <figcaption>Release hub / Offline package</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Images</span><span>14</span><span></span></div>
+            <div class="ul "><span>Helm charts</span><span>6</span><span></span></div>
+            <div class="ul "><span>Release notes</span><span>v0.42.1</span><span></span></div>
+            <div class="ul "><span>Checks</span><span>Signed and scanned</span><span><i class="pl ok">Ready</i></span></div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Talk to an engineer about your sites</h2><p>Tell us how many clusters you run and where.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/contact-us">Contact us</a></div>
+  </div>
+</section>
+</Base>

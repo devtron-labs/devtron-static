@@ -1,0 +1,59 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const seo = {
+  "title": "Careers at Devtron",
+  "description": "Join a small team building the platform where AI agents run Kubernetes operations and people stay in charge. Tell us what you’d like to build."
+};
+---
+
+<Base {...seo} section="about" id="careers">
+<section class="stage" data-f="wheel">
+  <div class="txt">
+    <h1>Build the platform where agents run production</h1><p>We’re a small team working on infrastructure, AI agents and the design problem of trusting them.</p>
+    <div class="act"><a class="btn" href="/career#apply">Tell us about you</a><a class="btn alt" href="/about">Read our vision</a></div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>What the work is like</h2>
+  </div>
+  <div class="picker ">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk19-0" aria-controls="pk19-0p" aria-selected="true">The problems are hard and real</button><button type="button" role="tab" id="pk19-1" aria-controls="pk19-1p" aria-selected="false" tabindex=-1>You own things</button><button type="button" role="tab" id="pk19-2" aria-controls="pk19-2p" aria-selected="false" tabindex=-1>We fix things properly once</button><button type="button" role="tab" id="pk19-3" aria-controls="pk19-3p" aria-selected="false" tabindex=-1>A lot of it is in the open</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk19-0p" aria-labelledby="pk19-0">
+        <h3>The problems are hard and real</h3>
+        <div class="pt"><p>Other companies’ production runs on what we ship. That’s a good reason to care about retries, timeouts and clear screens.</p></div>
+      </div>
+      <div role="tabpanel" id="pk19-1p" aria-labelledby="pk19-1" data-off>
+        <h3>You own things</h3>
+        <div class="pt"><p>Teams are small. You’ll take a problem from a customer’s complaint to the release that fixes it.</p></div>
+      </div>
+      <div role="tabpanel" id="pk19-2p" aria-labelledby="pk19-2" data-off>
+        <h3>We fix things properly once</h3>
+        <div class="pt"><p>We’d rather spend a day on the cause than an hour on the same symptom every week.</p></div>
+      </div>
+      <div role="tabpanel" id="pk19-3p" aria-labelledby="pk19-3" data-off>
+        <h3>A lot of it is in the open</h3>
+        <div class="pt"><p>Our core is open source, so you can read our code before you talk to us.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band p" id="apply">
+  <div class="two">
+    <div>
+      <h2>Start a conversation</h2><p class="lead">Tell us what you’re good at and what you want to build next. We read every application.</p>
+    </div>
+    <form data-astro-reload data-form="careers">
+      <label for="cr-n">Name<input id="cr-n" name="name" autocomplete="name" required></label><label for="cr-e">Email<input id="cr-e" name="email" type="email" autocomplete="email" required></label><label for="cr-c">Current location<input id="cr-c" name="location"></label><label for="cr-k">Kind of work<select id="cr-k" name="topic"><option>Engineering</option><option>DevOps and SRE</option><option>Product and design</option><option>Sales and marketing</option><option>Something else</option></select></label><label class="full" for="cr-l">LinkedIn, GitHub or portfolio<input id="cr-l" name="link"></label><label class="full" for="cr-m">What should we know about you?<textarea id="cr-m" name="message" required></textarea></label><label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="full act">
+        <button class="btn" type="submit">Send</button>
+      </div>
+      <p class="full" data-sent role="status" hidden></p><small class="full">By sending this, you agree to our <a href="/privacy-policy">privacy policy</a>.</small>
+    </form>
+  </div>
+</section>
+</Base>

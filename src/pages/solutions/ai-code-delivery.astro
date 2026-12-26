@@ -1,0 +1,109 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "Ship AI-written code to production safely | Devtron",
+  "description": "Coding agents open more pull requests than teams can release by hand. Devtron checks, approves, deploys and watches every change on Kubernetes."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Does it matter which coding agent we use?",
+    "a": "No. Devtron works from your Git repository or container image, so any tool that commits code will do."
+  },
+  {
+    "q": "Can we treat AI-written changes differently?",
+    "a": "You can require extra approval by branch, repository or environment. Many teams use one strict standard for everyone."
+  }
+];
+---
+
+<Base {...seo} section="solutions" id="ai-code-delivery" parent={{"name": "Solutions", "url": "/solutions"}}>
+<section class="stage" data-f="held">
+  <div class="txt">
+    <h1>Get AI-written code into production safely</h1><p>Coding agents have multiplied the number of changes. Devtron gives each one the same checks, approvals and way back, however many arrive.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="https://license.devtron.ai/dashboard" rel="noopener">Start free</a></div>
+  </div>
+</section>
+<section class="band w">
+  <h2>The queue moved downstream</h2>
+  <div class="essay"><p class="big">When ten pull requests a day become a hundred, review and release become the slow part.</p><p class="big">Teams end up skipping checks to keep pace, or holding finished work in a queue. Both cost you.</p></div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>How Devtron keeps up</h2>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk13-0" aria-controls="pk13-0p" aria-selected="true">Every change gets an environment</button><button type="button" role="tab" id="pk13-1" aria-controls="pk13-1p" aria-selected="false" tabindex=-1>Checks run by themselves</button><button type="button" role="tab" id="pk13-2" aria-controls="pk13-2p" aria-selected="false" tabindex=-1>People see only the decisions</button><button type="button" role="tab" id="pk13-3" aria-controls="pk13-3p" aria-selected="false" tabindex=-1>Releases go out gradually</button><button type="button" role="tab" id="pk13-4" aria-controls="pk13-4p" aria-selected="false" tabindex=-1>Bad changes come back quickly</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk13-0p" aria-labelledby="pk13-0">
+        <h3>Every change gets an environment</h3>
+        <div class="pt"><p>Test it running, next to the services it depends on, before anyone reviews it.</p></div>
+        <figure class="ui ">
+          <figcaption>Environments / Pull requests</figcaption>
+          <div class="uib">
+            <div class="ul "><span>#482 retry logic</span><span>Opened by a coding agent</span><span><i class="pl ok">Running</i></span></div>
+            <div class="ul "><span>#483 new cart</span><span>Opened by a coding agent</span><span><i class="pl ok">Running</i></span></div>
+            <div class="ul "><span>#484 bump deps</span><span>Opened by a coding agent</span><span><i class="pl hot">Starting</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk13-1p" aria-labelledby="pk13-1" data-off>
+        <h3>Checks run by themselves</h3>
+        <div class="pt"><p>Builds, scans and policies finish before a person is asked for anything.</p></div>
+        <figure class="ui ">
+          <figcaption>Security / Vulnerability policy</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Critical</span><span>Every environment</span><span><i class="pl no">Block</i></span></div>
+            <div class="ul "><span>High, fix available</span><span>Production</span><span><i class="pl no">Block</i></span></div>
+            <div class="ul "><span>High, no fix yet</span><span>Production</span><span><i class="pl ">Allow</i></span></div>
+            <div class="ul "><span>CVE-2024-6387</span><span>One app, 7 days</span><span><i class="pl hot">Exception</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk13-2p" aria-labelledby="pk13-2" data-off>
+        <h3>People see only the decisions</h3>
+        <div class="pt"><p>Low-risk changes can pass on policy. The rest go to the owner with the evidence attached.</p></div>
+        <figure class="ui talk">
+          <figcaption>Slack / #payments-oncall</figcaption>
+          <div class="uib">
+            <div class="bb"><b>Atlas</b><br>Roll back payments-api in production? Errors began seven minutes after v2.41.0.<p class="bt"><i>Approve</i><i>Reject</i></p></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk13-3p" aria-labelledby="pk13-3" data-off>
+        <h3>Releases go out gradually</h3>
+        <div class="pt"><p>Send a small share of traffic first, then widen it when the numbers hold.</p></div>
+        <figure class="ui ">
+          <figcaption>Deployment / Canary</figcaption>
+          <div class="uib">
+            <div class="br"><span>v2.40.3</span><b class="dim" style="width:82%"></b><em>90%</em></div>
+            <div class="br"><span>v2.41.0</span><b class="" style="width:12%"></b><em>10%</em></div>
+            <div class="ul "><span>Error rate</span><span>0.6%</span><span><i class="pl ok">Healthy</i></span></div>
+            <div class="ul "><span>Next step</span><span>25% in 5 min</span><span></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk13-4p" aria-labelledby="pk13-4" data-off>
+        <h3>Bad changes come back quickly</h3>
+        <div class="pt"><p>Atlas links errors to the change that caused them and prepares the rollback.</p></div>
+        <figure class="shot">
+          <img src="/img/remedy.webp" alt="An automatic rollback summary in Devtron" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Bring your busiest repository</h2><p>We’ll show you what the path to production looks like at ten times the changes.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/agentic-devops">What is agentic DevOps?</a></div>
+  </div>
+</section>
+</Base>

@@ -1,0 +1,257 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "What is agentic DevOps? A practical guide | Devtron",
+  "description": "Agentic DevOps uses AI agents to build, deploy, run and fix software under human control. Learn how it works, where to start and what to look for."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Is agentic DevOps the same as AIOps?",
+    "a": "No. AIOps mostly analyses signals and groups alerts. Agentic DevOps also takes action, across delivery as well as operations."
+  },
+  {
+    "q": "Will agents replace DevOps engineers?",
+    "a": "They take over repeated tasks. Engineers still design the platform, set the rules, handle unusual failures and answer for the outcome."
+  },
+  {
+    "q": "Is it safe to use in production?",
+    "a": "It can be, with limited access, approvals, policy checks and a way to roll back. Without those, start outside production."
+  },
+  {
+    "q": "Do we need Kubernetes?",
+    "a": "The idea works anywhere. Devtron applies it to applications on Kubernetes."
+  }
+];
+---
+
+<Base {...seo} section="solutions" id="agentic-devops">
+<section class="stage" data-f="levels">
+  <div class="txt">
+    <h1>What is agentic DevOps?</h1><p>Agentic DevOps is a way of running software where AI agents carry out delivery and operations work, and people set the rules and approve the changes that matter.</p>
+    <div class="act"><a class="btn" href="/platform">See an agentic platform</a><a class="btn alt" href="/demo">Book a demo</a></div>
+  </div>
+</section>
+<section class="band w">
+  <h2>How it differs from automation</h2>
+  <table class="cmp stack" style="margin-top:56px">
+    <thead>
+      <tr><td></td><th>Automation</th><th class="us">Agentic DevOps</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Starts when</th><td data-l="Automation">A trigger someone defined fires</td><td class="us" data-l="Agentic DevOps">A person states a goal, or an agent notices a problem</td></tr>
+      <tr><th scope="row">Decides by</th><td data-l="Automation">Following fixed steps</td><td class="us" data-l="Agentic DevOps">Reading logs, changes and metrics, then choosing a step</td></tr>
+      <tr><th scope="row">Handles surprises by</th><td data-l="Automation">Failing and alerting someone</td><td class="us" data-l="Agentic DevOps">Investigating and proposing what to do</td></tr>
+      <tr><th scope="row">People spend time on</th><td data-l="Automation">Writing and repairing scripts</td><td class="us" data-l="Agentic DevOps">Setting limits and making decisions</td></tr>
+      <tr><th scope="row">Main risk</th><td data-l="Automation">Breaks when conditions change</td><td class="us" data-l="Agentic DevOps">Acts wrongly if its access and checks are too loose</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>What agents can do today</h2>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk11-0" aria-controls="pk11-0p" aria-selected="true">Set up delivery</button><button type="button" role="tab" id="pk11-1" aria-controls="pk11-1p" aria-selected="false" tabindex=-1>Check changes</button><button type="button" role="tab" id="pk11-2" aria-controls="pk11-2p" aria-selected="false" tabindex=-1>Investigate incidents</button><button type="button" role="tab" id="pk11-3" aria-controls="pk11-3p" aria-selected="false" tabindex=-1>Carry out routine fixes</button><button type="button" role="tab" id="pk11-4" aria-controls="pk11-4p" aria-selected="false" tabindex=-1>Control cost</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk11-0p" aria-labelledby="pk11-0">
+        <h3>Set up delivery</h3>
+        <div class="pt"><p>Read a repository and scaffold its build, environments and deployment settings.</p></div>
+        <figure class="ui ">
+          <figcaption>Build & Deploy / catalog-api</figcaption>
+          <div class="uib">
+            <div class="nd"><b class="on">Build<small>4 min</small></b><b class="on">Scan<small>passed</small></b><b class="on">Staging<small>healthy</small></b><b class="hot">Production<small>needs approval</small></b></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk11-1p" aria-labelledby="pk11-1" data-off>
+        <h3>Check changes</h3>
+        <div class="pt"><p>Spot risky configuration, explain failed builds and suggest a fix.</p></div>
+        <figure class="shot">
+          <img src="/img/scan.webp" alt="Image and code scan results in Devtron" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk11-2p" aria-labelledby="pk11-2" data-off>
+        <h3>Investigate incidents</h3>
+        <div class="pt"><p>Link an error to the deployment or resource problem behind it.</p></div>
+        <figure class="ui talk">
+          <figcaption>Atlas</figcaption>
+          <div class="uib">
+            <div class="bb me">Why are checkout responses slow?</div>
+            <div class="bb">payments-api v2.41.0 raised memory use. Two pods restarted at 14:28, seven minutes after the deployment.</div>
+            <div class="bb">
+              I can roll back to v2.40.3.<p class="bt"><i>Approve</i><i>Not now</i></p>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk11-3p" aria-labelledby="pk11-3" data-off>
+        <h3>Carry out routine fixes</h3>
+        <div class="pt"><p>Restart, scale, roll back or patch from an approved runbook.</p></div>
+        <figure class="ui ">
+          <figcaption>Atlas / Runbook</figcaption>
+          <div class="uib">
+            <div class="ul "><span>1. Roll back</span><span>payments-api to v2.40.3</span><span><i class="pl ok">Done</i></span></div>
+            <div class="ul "><span>2. Wait</span><span>12 healthy pods</span><span><i class="pl ok">Done</i></span></div>
+            <div class="ul "><span>3. Check</span><span>Errors stay under 1%</span><span><i class="pl hot">Watching</i></span></div>
+            <div class="ul "><span>4. Report</span><span>Write the timeline</span><span><i class="pl ">Next</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk11-4p" aria-labelledby="pk11-4" data-off>
+        <h3>Control cost</h3>
+        <div class="pt"><p>Find idle workloads and propose a smaller size or a schedule.</p></div>
+        <figure class="ui ">
+          <figcaption>Atlas / What can we switch off?</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Staging overnight</span><span>41 workloads</span><span>$2,380</span></div>
+            <div class="ul "><span>search-api</span><span>Too large</span><span>$1,140</span></div>
+            <div class="ul "><span>Two idle GPUs</span><span>9 days</span><span>$790</span></div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Four levels of autonomy</h2><p>You don’t choose one level for the whole company. You choose one for each job.</p>
+  </div>
+  <ol class="track">
+    <li style="--k:25%">
+      <i class="box"></i>
+      <div><h3>Explain</h3><p>The agent answers questions and changes nothing.</p></div>
+    </li>
+    <li style="--k:50%">
+      <i class="box"></i>
+      <div><h3>Suggest</h3><p>It recommends a change, and a person makes it.</p></div>
+    </li>
+    <li style="--k:75%">
+      <i class="box"></i>
+      <div><h3>Act with approval</h3><p>It prepares the change, waits for a yes, then does it. Most teams start production here.</p></div>
+    </li>
+    <li style="--k:100%">
+      <i class="box"></i>
+      <div><h3>Act within limits</h3><p>It handles agreed jobs alone, inside set clusters, times and actions, and logs each one.</p></div>
+    </li>
+  </ol>
+  <p class="src">Most teams want it this way. Of 510 engineers in Pulumi’s 2026 survey, 62% let agents change production only with approval, and 19% let them act alone. <a href="https://www.pulumi.com/state-of-agentic-infrastructure/" rel="noopener">See the survey</a></p>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>What to look for in a platform</h2>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk12-0" aria-controls="pk12-0p" aria-selected="true">Shared context</button><button type="button" role="tab" id="pk12-1" aria-controls="pk12-1p" aria-selected="false" tabindex=-1>Scoped access</button><button type="button" role="tab" id="pk12-2" aria-controls="pk12-2p" aria-selected="false" tabindex=-1>Approvals people will use</button><button type="button" role="tab" id="pk12-3" aria-controls="pk12-3p" aria-selected="false" tabindex=-1>A complete record</button><button type="button" role="tab" id="pk12-4" aria-controls="pk12-4p" aria-selected="false" tabindex=-1>A way back</button><button type="button" role="tab" id="pk12-5" aria-controls="pk12-5p" aria-selected="false" tabindex=-1>Control of your data</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk12-0p" aria-labelledby="pk12-0">
+        <h3>Shared context</h3>
+        <div class="pt"><p>Can an agent see builds, deployments, clusters and cost together, or only one of them?</p></div>
+        <figure class="ui ">
+          <figcaption>Atlas / Evidence</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Deployments</span><span>v2.41.0, 7 minutes before errors</span><span><i class="pl hot">Points here</i></span></div>
+            <div class="ul "><span>Logs</span><span>OOMKilled in two pods</span><span><i class="pl hot">Points here</i></span></div>
+            <div class="ul "><span>Memory</span><span>512 MiB limit reached</span><span><i class="pl hot">Points here</i></span></div>
+            <div class="ul "><span>Other services</span><span>No change nearby</span><span><i class="pl ">Ruled out</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk12-1p" aria-labelledby="pk12-1" data-off>
+        <h3>Scoped access</h3>
+        <div class="pt"><p>Does each agent have its own limited role?</p></div>
+        <figure class="ui ">
+          <figcaption>Agents / Permissions</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Clusters</span><span>staging, prod-in-1</span><span></span></div>
+            <div class="ul "><span>Namespaces</span><span>payments, search</span><span></span></div>
+            <div class="ul "><span>Runbooks</span><span>Restart, scale, roll back</span><span></span></div>
+            <div class="ul "><span>Until</span><span>31 January</span><span></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk12-2p" aria-labelledby="pk12-2" data-off>
+        <h3>Approvals people will use</h3>
+        <div class="pt"><p>Can the right person approve from where they already work, with the reason in front of them?</p></div>
+        <figure class="ui talk">
+          <figcaption>Slack / #payments-oncall</figcaption>
+          <div class="uib">
+            <div class="bb"><b>Atlas</b><br>Roll back payments-api in production? Errors began seven minutes after v2.41.0.<p class="bt"><i>Approve</i><i>Reject</i></p></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk12-3p" aria-labelledby="pk12-3" data-off>
+        <h3>A complete record</h3>
+        <div class="pt"><p>Can you trace a change from request to result, whoever or whatever made it?</p></div>
+        <figure class="ui ">
+          <figcaption>Audit log</figcaption>
+          <div class="uib">
+            <div class="ul "><span>14:20</span><span>Service owner approved payments-api v2.41.0</span><span></span></div>
+            <div class="ul "><span>14:21</span><span>Deployed to production, EKS</span><span></span></div>
+            <div class="ul "><span>14:31</span><span>Atlas rolled back to v2.40.3</span><span></span></div>
+            <div class="ul "><span>14:31</span><span>Approved by the on-call engineer in Slack</span><span></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk12-4p" aria-labelledby="pk12-4" data-off>
+        <h3>A way back</h3>
+        <div class="pt"><p>Does the agent check its own work and undo it if it didn’t help?</p></div>
+        <figure class="ui ">
+          <figcaption>Atlas / Runbook</figcaption>
+          <div class="uib">
+            <div class="ul "><span>1. Roll back</span><span>payments-api to v2.40.3</span><span><i class="pl ok">Done</i></span></div>
+            <div class="ul "><span>2. Wait</span><span>12 healthy pods</span><span><i class="pl ok">Done</i></span></div>
+            <div class="ul "><span>3. Check</span><span>Errors stay under 1%</span><span><i class="pl hot">Watching</i></span></div>
+            <div class="ul "><span>4. Report</span><span>Write the timeline</span><span><i class="pl ">Next</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk12-5p" aria-labelledby="pk12-5" data-off>
+        <h3>Control of your data</h3>
+        <div class="pt"><p>Can you run it in your own clusters?</p></div>
+        <figure class="shot">
+          <img src="/img/cluster.webp" alt="Creating a Kubernetes cluster in Devtron" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>A sensible first month</h2>
+  </div>
+  <ol class="track">
+    <li style="--k:25%">
+      <i class="box"></i>
+      <div><h3>Pick one service</h3><p>Choose something real that won’t wake the whole company if it fails.</p></div>
+    </li>
+    <li style="--k:50%">
+      <i class="box"></i>
+      <div><h3>Let an agent investigate</h3><p>Compare its findings with your team’s on the next few issues.</p></div>
+    </li>
+    <li style="--k:75%">
+      <i class="box"></i>
+      <div><h3>Approve its fixes</h3><p>Begin with restarts and rollbacks, which are easy to undo.</p></div>
+    </li>
+    <li style="--k:100%">
+      <i class="box"></i>
+      <div><h3>Widen its role</h3><p>Give a standing yes to the jobs it keeps getting right.</p></div>
+    </li>
+  </ol>
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Try agentic DevOps on one cluster</h2><p>Freemium includes Atlas, approvals and the audit trail.</p>
+    <div class="act"><a class="btn" href="https://license.devtron.ai/dashboard" rel="noopener">Start free</a><a class="btn alt" href="/platform/agent-control">See agent control</a></div>
+  </div>
+</section>
+</Base>

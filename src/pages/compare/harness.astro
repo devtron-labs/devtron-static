@@ -1,0 +1,58 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const seo = {
+  "title": "Devtron vs Harness for Kubernetes teams",
+  "description": "Compare Devtron and Harness on Kubernetes focus, pricing, self-hosting, open source and AI agents, with guidance on when to choose each."
+};
+---
+
+<Base {...seo} section="solutions" id="devtron-vs-harness" parent={{"name": "Compare", "url": "/compare"}}>
+<section class="stage" data-f="pair">
+  <div class="txt">
+    <h1>Devtron and Harness, compared</h1><p>Harness covers software delivery for many kinds of target. Devtron focuses on Kubernetes and prices it as one platform.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/pricing">See Devtron pricing</a></div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>The main differences</h2>
+  </div>
+  <table class="cmp stack">
+    <thead>
+      <tr><td></td><th>Harness</th><th class="us">Devtron</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Best for</th><td data-l="Harness">Large organizations delivering to many targets, with separate modules for each need</td><td class="us" data-l="Devtron">Teams whose applications run on Kubernetes</td></tr>
+      <tr><th scope="row">How you buy it</th><td data-l="Harness">A free tier, one bundle for up to 500 users, or a modular enterprise plan</td><td class="us" data-l="Devtron">Flat plans by vCPUs, clusters and users, with every enterprise feature included</td></tr>
+      <tr><th scope="row">Published prices</th><td data-l="Harness">Paid plans go through sales</td><td class="us" data-l="Devtron">Listed from $999 a month, with a free plan</td></tr>
+      <tr><th scope="row">Self-hosting</th><td data-l="Harness">Listed as an add-on</td><td class="us" data-l="Devtron">Included in every edition</td></tr>
+      <tr><th scope="row">AI</th><td data-l="Harness">Harness AI is included in every plan. AI SRE uses units for each named user under usage-based pricing.</td><td class="us" data-l="Devtron">Atlas is included in Freemium and Enterprise</td></tr>
+      <tr><th scope="row">Open source</th><td data-l="Harness">A separate open source edition</td><td class="us" data-l="Devtron">The core delivery platform, under Apache 2.0</td></tr>
+    </tbody>
+  </table>
+  <p class="src">Checked December 2026 against <a href="https://www.harness.io/pricing" rel="noopener">Harness pricing</a>. Tell us if something has changed and we’ll fix it.</p>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Which one to choose</h2>
+  </div>
+  <div class="rows" data-lay="wide">
+    <div class="row">
+      <h3>Choose Harness if</h3>
+      <div><p>you deploy to much more than Kubernetes, or want feature flags, chaos testing and infrastructure as code from the same vendor.</p></div>
+    </div>
+    <div class="row">
+      <h3>Choose Devtron if</h3>
+      <div><p>Kubernetes is where your applications live, you want to host the platform yourself and you prefer one price to a set of modules.</p></div>
+    </div>
+  </div>
+  <!--/rows-->
+</section>
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Try both on one service</h2><p>Freemium gives you a cluster with everything switched on.</p>
+    <div class="act"><a class="btn" href="https://license.devtron.ai/dashboard" rel="noopener">Start free</a><a class="btn alt" href="/demo">Book a demo</a></div>
+  </div>
+</section>
+</Base>

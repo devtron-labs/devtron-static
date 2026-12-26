@@ -1,0 +1,52 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "Compare Devtron with Harness, Rancher, Argo CD and Jenkins",
+  "description": "See where Devtron fits next to Harness, Rancher, Argo CD and Jenkins, including when the other tool is the better choice."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Do we have to replace the tools we already have?",
+    "a": "No. Devtron works with your existing CI, registries, scanners and clusters, and it uses Argo CD and Flux for GitOps. Many teams start with one service and keep everything else as it is."
+  },
+  {
+    "q": "What’s the main difference between Devtron and these tools?",
+    "a": "Most of them cover one part of the job: building, syncing from Git or managing clusters. Devtron covers delivery, security policy, operations and cost for applications on Kubernetes, and gives AI agents a governed way to work across all of it."
+  },
+  {
+    "q": "How should we test it?",
+    "a": "Pick one service that people release often. Take it from repository to an approved production release in both tools, then compare the time it took, who could do it and what record it left."
+  }
+];
+---
+
+<Base {...seo} section="solutions" id="compare">
+<section class="stage" data-f="pair">
+  <div class="txt">
+    <h1>How Devtron compares</h1><p>Each of these is a good tool. The right one depends on what you’re trying to run.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Pick a comparison</h2>
+  </div>
+  <ul class="index">
+    <li><a href="/compare/harness"><span class="tt"><b>Devtron and Harness</b><span>Both cover delivery and operations. They differ in focus, pricing and where they run.</span></span></a></li>
+    <li><a href="/compare/rancher"><span class="tt"><b><img class="ti" src="/tools/rancher.webp" alt="" width="40" height="40">Devtron and Rancher</b><span>Rancher creates and manages clusters. Devtron ships and runs the applications in them.</span></span></a></li>
+    <li><a href="/compare/argo-cd"><span class="tt"><b><img class="ti" src="/tools/argo-cd.webp" alt="" width="40" height="40">Devtron and Argo CD</b><span>Devtron uses Argo CD and adds what surrounds it.</span></span></a></li>
+    <li><a href="/jenkins-migration"><span class="tt"><b><img class="ti" src="/tools/jenkins.webp" alt="" width="40" height="40">Devtron and Jenkins</b><span>How Kubernetes delivery works with and without Jenkins.</span></span></a></li>
+  </ul>
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Compare it on your own workload</h2><p>The fairest test is one of your services on each.</p>
+    <div class="act"><a class="btn" href="https://license.devtron.ai/dashboard" rel="noopener">Start free</a><a class="btn alt" href="/demo">Book a demo</a></div>
+  </div>
+</section>
+</Base>

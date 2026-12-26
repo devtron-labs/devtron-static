@@ -1,0 +1,129 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "Open-source Kubernetes CI/CD platform | Devtron",
+  "description": "Self-host Devtron’s open-source platform for Kubernetes CI/CD, GitOps and Helm. Apache 2.0, unlimited clusters, free forever."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Can we use the open source edition commercially?",
+    "a": "Yes. It’s licensed under Apache 2.0."
+  },
+  {
+    "q": "Is there a cluster or user limit?",
+    "a": "No. Self-host on as many clusters and vCPUs as you need."
+  },
+  {
+    "q": "Can we move to a paid edition later?",
+    "a": "Yes. Talk to us and we’ll plan the move with you."
+  }
+];
+---
+
+<Base {...seo} section="open-source" id="open-source">
+<section class="stage" data-f="mark">
+  <div class="txt">
+    <h1>Open-source CI/CD and GitOps for Kubernetes</h1><p class="lead">Self-host Devtron on as many clusters as you like. Apache 2.0, free forever, and 5.7k stars on GitHub.</p>
+    <div class="act" style="max-width:760px">
+      <pre tabindex="0" id="cmd-oss">helm repo add devtron https://helm.devtron.ai&#10;helm install devtron devtron/devtron-operator \&#10;  --create-namespace --namespace devtroncd</pre><button class="btn" type="button" data-copy="cmd-oss">Copy commands</button><a class="btn alt" href="https://github.com/devtron-labs/devtron" rel="noopener">View on GitHub</a>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>What you get</h2>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk14-0" aria-controls="pk14-0p" aria-selected="true">Pipelines</button><button type="button" role="tab" id="pk14-1" aria-controls="pk14-1p" aria-selected="false" tabindex=-1>GitOps</button><button type="button" role="tab" id="pk14-2" aria-controls="pk14-2p" aria-selected="false" tabindex=-1>Helm</button><button type="button" role="tab" id="pk14-3" aria-controls="pk14-3p" aria-selected="false" tabindex=-1>Clusters</button><button type="button" role="tab" id="pk14-4" aria-controls="pk14-4p" aria-selected="false" tabindex=-1>Access</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk14-0p" aria-labelledby="pk14-0">
+        <h3>Pipelines</h3>
+        <div class="pt"><p>Build, test and deploy with templates, hooks and rollbacks.</p></div>
+        <figure class="shot">
+          <img src="/img/workflow.webp" alt="Devtron build and deploy workflows with deployment metrics" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk14-1p" aria-labelledby="pk14-1" data-off>
+        <h3>GitOps</h3>
+        <div class="pt"><p>Deploy through Argo CD or Flux without assembling the pieces yourself.</p></div>
+        <figure class="shot">
+          <img src="/img/argo.webp" alt="Argo CD applications listed in Devtron" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk14-2p" aria-labelledby="pk14-2" data-off>
+        <h3>Helm</h3>
+        <div class="pt"><p>Install, upgrade, compare and roll back charts from the console.</p></div>
+        <figure class="shot">
+          <img src="/img/helm.webp" alt="Helm application details in Devtron" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk14-3p" aria-labelledby="pk14-3" data-off>
+        <h3>Clusters</h3>
+        <div class="pt"><p>See workloads, logs, events and terminals for all your clusters.</p></div>
+        <figure class="shot">
+          <img src="/img/browser.webp" alt="Devtron resource browser showing pods and a live manifest" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk14-4p" aria-labelledby="pk14-4" data-off>
+        <h3>Access</h3>
+        <div class="pt"><p>Sign in with your identity provider and map its groups to roles.</p></div>
+        <figure class="ui ">
+          <figcaption>Authorization / Permissions</figcaption>
+          <div class="uib">
+            <div class="ul "><span>payments-developers</span><span>Deploy, staging only</span><span></span></div>
+            <div class="ul "><span>payments-leads</span><span>Deploy and approve, production</span><span></span></div>
+            <div class="ul "><span>Priya (on call)</span><span>Admin, production</span><span><i class="pl hot">Expires in 2 h</i></span></div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>What’s in the paid editions</h2><p>We’d rather you knew before you install.</p>
+  </div>
+  <div class="rows" data-lay="flow">
+    <div class="row">
+      <h3>Agents</h3>
+      <div><p>Atlas is part of Freemium and Enterprise. Freemium is free for one cluster.</p></div>
+    </div>
+    <div class="row">
+      <h3>Governance</h3>
+      <div><p>Policy, approvals, time-based access and audit logs.</p></div>
+    </div>
+    <div class="row">
+      <h3>Cost</h3>
+      <div><p>Spend tracking, right-sizing and hibernation.</p></div>
+    </div>
+    <div class="row">
+      <h3>Large-scale release</h3>
+      <div><p>Release management, tenants and air-gapped delivery.</p></div>
+    </div>
+  </div>
+  <!--/rows--><p class="src"><a class="go" href="/pricing">Compare every feature</a></p>
+</section>
+<section class="band s">
+  <h2>OSS Plus: the open source, with someone to call</h2><p class="lead">Priority support with an SLA for your self-hosted Devtron. $499 a month, whatever number of clusters you run.</p>
+  <div style="margin-top:32px">
+    <div class="act"><a class="btn" href="/contact-us">Get OSS Plus</a></div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Join in</h2>
+  </div>
+  <ul class="index">
+    <li><a href="https://docs.devtron.ai/" rel="noopener"><span class="tt"><b>Read the docs</b><span>Install guides, configuration and upgrades.</span></span></a></li>
+    <li><a href="https://discord.devtron.ai/" rel="noopener"><span class="tt"><b>Ask on Discord</b><span>Get help from the team and other users.</span></span></a></li>
+    <li><a href="https://github.com/devtron-labs/devtron/issues" rel="noopener"><span class="tt"><b>Report an issue</b><span>Tell us what broke or what’s missing.</span></span></a></li>
+  </ul>
+</section>
+<Faq title="Questions people ask" items={faq} />
+</Base>

@@ -1,0 +1,53 @@
+# Devtron
+
+> The agentic DevOps platform for Kubernetes. AI agents do the work and people approve what matters.
+
+Devtron brings CI/CD, GitOps, security policy, cluster management, cost control and incident response into one platform for Kubernetes. Atlas, its AI SRE, investigates incidents and proposes fixes that people approve. The delivery platform is open source under Apache 2.0. Freemium adds agents and enterprise features for one cluster of up to 50 vCPUs. Enterprise is priced by total vCPUs, from $999 a month.
+
+## Product
+
+- [Devtron](https://devtron.ai/): AI agents that ship and run your Kubernetes apps. One platform for CI/CD, GitOps, security, cost and incidents, with your approval on production.
+- [Kubernetes DevOps platform: build, deploy, run](https://devtron.ai/platform): Devtron joins CI/CD, GitOps, policy, cluster management, cost and AI incident response in one Kubernetes platform. See how the parts work together.
+- [Kubernetes CI/CD and GitOps platform](https://devtron.ai/platform/application-management): Build, test, promote and release Kubernetes apps with CI/CD and GitOps in one place. Agents set up pipelines and you approve what ships.
+- [Multi-cluster Kubernetes management](https://devtron.ai/platform/infrastructure-management): Manage EKS, GKE, AKS and on-prem Kubernetes clusters from one console. See workloads, drift, Helm releases and incidents, with access by role.
+- [Kubernetes security, policy and approvals](https://devtron.ai/platform/security-compliance): Scan images, enforce policy, control access and require approvals on every Kubernetes deployment, with one audit trail for people and AI agents.
+- [Kubernetes cost management and FinOps](https://devtron.ai/platform/finops-cloud-cost-management): See Kubernetes spend by app, team, environment and GPU. Agents find idle resources and propose savings you can approve in one place.
+- [GPU orchestration for Kubernetes](https://devtron.ai/platform/gpu-orchestration): Share, schedule and track GPUs on Kubernetes. Run training and inference with quotas, fractional GPUs, queues and cost by workload.
+- [Human-in-the-loop control for DevOps agents](https://devtron.ai/platform/agent-control): Set what AI agents can do in production. Scope permissions, require approvals, allow safe runbooks and keep a full audit trail with Devtron.
+- [Atlas, the AI SRE for Kubernetes](https://devtron.ai/atlas): Atlas investigates Kubernetes incidents, finds the change that caused them and proposes the fix. You approve, and Atlas checks that it worked.
+- [Devtron integrations for Kubernetes and DevOps tools](https://devtron.ai/integrations): Connect Devtron to Git, CI, Argo CD, Flux, registries, scanners, monitoring, chat and SSO. Find the tools you use and keep them.
+- [Open-source Kubernetes CI/CD platform](https://devtron.ai/open-source): Self-host Devtron’s open-source platform for Kubernetes CI/CD, GitOps and Helm. Apache 2.0, unlimited clusters, free forever.
+- [Devtron pricing: free to start, one paid plan by size](https://devtron.ai/pricing): Start free with open source or Freemium. Enterprise is one plan with a flat monthly price set by platform size, and no fee per build or developer.
+
+## Solutions
+
+- [Kubernetes solutions by migration, industry and need](https://devtron.ai/solutions): Move from Jenkins or Tanzu, ship into customer environments, meet financial or telecom requirements, or release AI-written code with Devtron.
+- [Ship AI-written code to production safely](https://devtron.ai/solutions/ai-code-delivery): Coding agents open more pull requests than teams can release by hand. Devtron checks, approves, deploys and watches every change on Kubernetes.
+- [VMware Tanzu alternative for Kubernetes](https://devtron.ai/solutions/vmware-tanzu-migration): Move applications off VMware Tanzu to the Kubernetes you choose, with pipelines, GitOps, access and monitoring already in place in Devtron.
+- [Deploy software to customer environments](https://devtron.ai/solutions/customer-end-deployment): Release your software into customer clouds, on-prem and air-gapped Kubernetes. Control versions, check readiness and manage drift per customer.
+- [Kubernetes platform for banks and fintech](https://devtron.ai/industries/financial-services): Release faster in financial services with approvals, access control, audit trails and air-gapped delivery on Kubernetes. Used by BharatPe.
+- [Kubernetes platform for telecom](https://devtron.ai/solutions/telco): Deploy and manage telecom workloads on Kubernetes across on-prem, private cloud and public cloud, with one release process and access model.
+- [Jenkins to Kubernetes CI/CD migration](https://devtron.ai/jenkins-migration): Move from Jenkins to Kubernetes CI/CD one service at a time. Keep Jenkins builds while Devtron takes over scanning, approvals and deployment.
+
+## Compare and learn
+
+- [What is agentic DevOps? A practical guide](https://devtron.ai/agentic-devops): Agentic DevOps uses AI agents to build, deploy, run and fix software under human control. Learn how it works, where to start and what to look for.
+- [Compare Devtron with Harness, Rancher, Argo CD and Jenkins](https://devtron.ai/compare): See where Devtron fits next to Harness, Rancher, Argo CD and Jenkins, including when the other tool is the better choice.
+- [Devtron vs Harness for Kubernetes teams](https://devtron.ai/compare/harness): Compare Devtron and Harness on Kubernetes focus, pricing, self-hosting, open source and AI agents, with guidance on when to choose each.
+- [Devtron vs Rancher: clusters or applications?](https://devtron.ai/compare/rancher): Rancher provisions and manages Kubernetes clusters. Devtron delivers and operates the applications on them. See how they differ and work together.
+- [Devtron vs Argo CD: what each one does](https://devtron.ai/compare/argo-cd): Argo CD syncs Git to Kubernetes. Devtron uses Argo CD and adds CI, promotion, approvals, access and incident response. See when you need each.
+
+## Company
+
+- [About Devtron: agents run production, people decide](https://devtron.ai/about): Devtron is building a trusted path to production for AI agents and the people in charge of them. Read our vision, our story and meet the team.
+- [Devtron customer stories: Kubernetes in production](https://devtron.ai/customers): See how BharatPe, Ather Energy, Xoxoday, IndiaMART and others cut release times, cloud cost and DevOps workload with Devtron on Kubernetes.
+- [Careers at Devtron](https://devtron.ai/career): Join a small team building the platform where AI agents run Kubernetes operations and people stay in charge. Tell us what you’d like to build.
+- [Partner with Devtron](https://devtron.ai/partnerships): Help companies adopt Kubernetes and agentic DevOps with Devtron. For consultancies, system integrators and technology vendors.
+- [Book a Devtron demo](https://devtron.ai/demo): Book 30 minutes with a Devtron engineer. See your build, approval, deployment and incident flow on Kubernetes, based on how your team works.
+- [Contact Devtron: sales, support and partnerships](https://devtron.ai/contact-us): Contact Devtron about pricing, support, partnerships or press. Find our offices in Delaware and Gurugram, or ask the community on Discord.
+
+## Documentation
+
+- [Documentation](https://docs.devtron.ai/): Install, configure and run Devtron.
+- [GitHub](https://github.com/devtron-labs/devtron): Source code and issues.
+- [Blog](https://devtron.ai/blog/): Guides and customer stories.

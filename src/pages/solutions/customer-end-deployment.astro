@@ -1,0 +1,105 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "Deploy software to customer environments | Devtron",
+  "description": "Release your software into customer clouds, on-prem and air-gapped Kubernetes. Control versions, check readiness and manage drift per customer."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Do customers need to run Devtron?",
+    "a": "That depends on the access they allow. We can release from your side or work within theirs, including air-gapped sites."
+  },
+  {
+    "q": "Can each customer have a different version?",
+    "a": "Yes. Devtron tracks versions and settings for every tenant."
+  }
+];
+---
+
+<Base {...seo} section="solutions" id="customer-deployment" parent={{"name": "Solutions", "url": "/solutions"}}>
+<section class="stage" data-f="islands">
+  <div class="txt">
+    <h1>Deploy your software in every customer’s environment</h1><p>Some customers want it in their cloud, some on-prem and some with no internet at all. Manage them all from one release process.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/customers">See customer stories</a></div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>One release, many customers</h2>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk15-0" aria-controls="pk15-0p" aria-selected="true">Know who runs what</button><button type="button" role="tab" id="pk15-1" aria-controls="pk15-1p" aria-selected="false" tabindex=-1>Check before you roll out</button><button type="button" role="tab" id="pk15-2" aria-controls="pk15-2p" aria-selected="false" tabindex=-1>Release in waves</button><button type="button" role="tab" id="pk15-3" aria-controls="pk15-3p" aria-selected="false" tabindex=-1>Handle differences</button><button type="button" role="tab" id="pk15-4" aria-controls="pk15-4p" aria-selected="false" tabindex=-1>Work without a connection</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk15-0p" aria-labelledby="pk15-0">
+        <h3>Know who runs what</h3>
+        <div class="pt"><p>See each customer’s version, settings and health.</p></div>
+        <figure class="ui ">
+          <figcaption>Release hub / Tenants</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Northwind Bank</span><span>v0.42.1, air-gapped</span><span><i class="pl ok">Up to date</i></span></div>
+            <div class="ul "><span>Contoso Health</span><span>v0.42.0, on-prem</span><span><i class="pl hot">Update ready</i></span></div>
+            <div class="ul "><span>Fabrikam</span><span>v0.41.3, private cloud</span><span><i class="pl hot">Update ready</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk15-1p" aria-labelledby="pk15-1" data-off>
+        <h3>Check before you roll out</h3>
+        <div class="pt"><p>Run readiness checks on an environment before you send a new version.</p></div>
+        <figure class="ui ">
+          <figcaption>Release hub / Readiness</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Northwind Bank</span><span>Version, space, access</span><span><i class="pl ok">Ready</i></span></div>
+            <div class="ul "><span>Contoso Health</span><span>Not enough memory</span><span><i class="pl no">Fix first</i></span></div>
+            <div class="ul "><span>Fabrikam</span><span>Version, space, access</span><span><i class="pl ok">Ready</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk15-2p" aria-labelledby="pk15-2" data-off>
+        <h3>Release in waves</h3>
+        <div class="pt"><p>Start with a few customers, then widen when it holds.</p></div>
+        <figure class="shot">
+          <img src="/img/releases.webp" alt="Devtron release hub with release tracks and their status" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk15-3p" aria-labelledby="pk15-3" data-off>
+        <h3>Handle differences</h3>
+        <div class="pt"><p>Keep each customer’s settings separate from the product, and catch drift between them.</p></div>
+        <figure class="ui ">
+          <figcaption>App details / Compare configuration</figcaption>
+          <div class="uib"><pre class="cd">  resources.limits.memory&#10;<del>- 1Gi     staging</del>&#10;<ins>+ 1536Mi  production</ins>&#10;  replicaCount&#10;<del>- 2       staging</del>&#10;<ins>+ 6       production</ins></pre></div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk15-4p" aria-labelledby="pk15-4" data-off>
+        <h3>Work without a connection</h3>
+        <div class="pt"><p>Package releases for air-gapped sites and keep the same record.</p></div>
+        <figure class="ui ">
+          <figcaption>Release hub / Offline package</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Images</span><span>14</span><span></span></div>
+            <div class="ul "><span>Helm charts</span><span>6</span><span></span></div>
+            <div class="ul "><span>Release notes</span><span>v0.42.1</span><span></span></div>
+            <div class="ul "><span>Checks</span><span>Signed and scanned</span><span><i class="pl ok">Ready</i></span></div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band y">
+  <h2>90% less time to deploy at Apica</h2><p class="lead">The data management company cut the time it takes to get its software running in a customer’s environment. <a class="go" href="/blog/accelerate-customer-environment-deployment-with-devtron/">Read the Apica story</a></p><p class="lead">73 Strings automated about 70% of its manual release steps and ships into customers’ closed networks. <a class="go" href="/blog/how-73-strings-a-global-fintech-automates-software-distribution-into-their-customers-air-gapped-environment/">Read the 73 Strings story</a></p>
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Show us your hardest customer install</h2><p>We’ll walk through how it would work in Devtron.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/platform/security-compliance">See isolation and access</a></div>
+  </div>
+</section>
+</Base>

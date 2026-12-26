@@ -1,0 +1,167 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "Kubernetes cost management and FinOps | Devtron",
+  "description": "See Kubernetes spend by app, team, environment and GPU. Agents find idle resources and propose savings you can approve in one place."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Will right-sizing slow our apps down?",
+    "a": "Recommendations use observed peaks plus headroom. You approve each change, and you can roll it back the same way as any release."
+  },
+  {
+    "q": "Does it work with the cost tool we already have?",
+    "a": "Yes. Many teams keep a cloud-wide cost tool for the bill and use Devtron to act on the Kubernetes part."
+  },
+  {
+    "q": "Can we charge costs back to teams?",
+    "a": "Yes. Spend is allocated to apps, teams and environments, which supports both showback and chargeback."
+  },
+  {
+    "q": "Does it include GPU costs?",
+    "a": "Yes. You can see GPU cost for each workload and find GPUs that are idle."
+  }
+];
+---
+
+<Base {...seo} section="platform" id="finops" parent={{"name": "Platform", "url": "/platform"}}>
+<section class="stage" data-f="cost">
+  <div class="txt">
+    <h1>See and cut your Kubernetes costs</h1><p>Know what each app, team and environment costs. Agents find what’s idle and propose the change, and you approve it. Everything in coral is billed and unused.</p><p class="sum" data-sum>$45,050</p><p data-sumsay aria-live="polite">a month, in this example</p>
+    <div class="act"><a class="btn alt" href="/demo">Book a demo</a></div>
+  </div>
+  <div class="dock" role="group" aria-label="Animation control">
+    <p class="cap" data-say="idle">Coral is billed and idle.</p>
+    <div class="keys">
+      <button type="button" data-do="idle" aria-label="Approve the cut"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg></button>
+    </div>
+  </div>
+</section>
+<section class="band w">
+  <div class="head">
+    <h2>Savings you can act on</h2><p>A report tells you there’s waste. Devtron shows the exact change, what it saves and what it could affect.</p>
+  </div>
+  <div class="man">
+    <header>Proposed this week<span>Example, total $6,210 a month</span></header>
+    <div class="ln ">
+      <b>Pause staging overnight</b>
+      <div>No traffic between 9 pm and 7 am on 41 workloads</div>
+      <div>$2,380</div>
+    </div>
+    <div class="ln ">
+      <b>Resize search-api</b>
+      <div>Uses 0.6 of the 4 CPUs it requests at peak</div>
+      <div>$1,140</div>
+    </div>
+    <div class="ln ">
+      <b>Move batch jobs to spot</b>
+      <div>They can restart safely</div>
+      <div>$1,900</div>
+    </div>
+    <div class="ln ">
+      <b>Release two idle GPUs</b>
+      <div>No jobs for nine days</div>
+      <div>$790</div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>What it covers</h2>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk5-0" aria-controls="pk5-0p" aria-selected="true">Cost by owner</button><button type="button" role="tab" id="pk5-1" aria-controls="pk5-1p" aria-selected="false" tabindex=-1>Sudden changes</button><button type="button" role="tab" id="pk5-2" aria-controls="pk5-2p" aria-selected="false" tabindex=-1>Right-sizing</button><button type="button" role="tab" id="pk5-3" aria-controls="pk5-3p" aria-selected="false" tabindex=-1>Hibernation</button><button type="button" role="tab" id="pk5-4" aria-controls="pk5-4p" aria-selected="false" tabindex=-1>Spot and on-demand mix</button><button type="button" role="tab" id="pk5-5" aria-controls="pk5-5p" aria-selected="false" tabindex=-1>Forecasts</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk5-0p" aria-labelledby="pk5-0">
+        <h3>Cost by owner</h3>
+        <div class="pt"><p>Split shared cluster spend by app, team, environment and business unit, for showback or chargeback.</p></div>
+        <figure class="ui ">
+          <figcaption>Cost visibility / This month</figcaption>
+          <div class="uib">
+            <div class="br"><span>payments</span><b class="" style="width:86%"></b><em>$12,400</em></div>
+            <div class="br"><span>search</span><b class="" style="width:61%"></b><em>$8,760</em></div>
+            <div class="br"><span>ml-platform</span><b class="" style="width:48%"></b><em>$6,910</em></div>
+            <div class="br"><span>checkout</span><b class="" style="width:34%"></b><em>$4,880</em></div>
+            <div class="br"><span>idle</span><b class="hot" style="width:22%"></b><em>$3,150</em></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk5-1p" aria-labelledby="pk5-1" data-off>
+        <h3>Sudden changes</h3>
+        <div class="pt"><p>Get an alert when spend jumps, with the deployment that came just before it.</p></div>
+        <figure class="ui ">
+          <figcaption>Cost visibility / Alert</figcaption>
+          <div class="uib">
+            <svg viewBox="0 0 400 140" class="ch hot" aria-hidden="true"><polygon points="0,140 0,94 36,92 73,93 109,90 145,92 182,89 218,90 255,88 291,89 327,56 364,24 400,20 400,140"/><polyline points="0,94 36,92 73,93 109,90 145,92 182,89 218,90 255,88 291,89 327,56 364,24 400,20"/><line x1="291" y1="8" x2="291" y2="140"/></svg><p class="lg">Spend doubled after search-api v1.18 was deployed.</p>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk5-2p" aria-labelledby="pk5-2" data-off>
+        <h3>Right-sizing</h3>
+        <div class="pt"><p>Set CPU and memory requests from real usage, with a safety margin you choose.</p></div>
+        <figure class="ui ">
+          <figcaption>Recommendations / search-api</figcaption>
+          <div class="uib">
+            <div class="br"><span>Requested</span><b class="dim" style="width:92%"></b><em>4 CPU</em></div>
+            <div class="br"><span>Peak use</span><b class="" style="width:16%"></b><em>0.6 CPU</em></div>
+            <div class="br"><span>Suggested</span><b class="hot" style="width:25%"></b><em>1 CPU</em></div>
+            <p class="lg">Saves $1,140 a month. You approve the change.</p>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk5-3p" aria-labelledby="pk5-3" data-off>
+        <h3>Hibernation</h3>
+        <div class="pt"><p>Shut down development and test environments when nobody is using them.</p></div>
+        <figure class="ui ">
+          <figcaption>Hibernation / staging</figcaption>
+          <div class="uib">
+            <div class="dn">
+              <i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i>
+            </div>
+            <p class="lg">Awake from 7 am to 9 pm. Asleep the rest of the time and at weekends.</p>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk5-4p" aria-labelledby="pk5-4" data-off>
+        <h3>Spot and on-demand mix</h3>
+        <div class="pt"><p>Run workloads that tolerate interruption on cheaper capacity.</p></div>
+        <figure class="ui ">
+          <figcaption>Workloads / Capacity mix</figcaption>
+          <div class="uib">
+            <div class="br"><span>Spot</span><b class="" style="width:64%"></b><em>64%</em></div>
+            <div class="br"><span>On-demand</span><b class="dim" style="width:36%"></b><em>36%</em></div>
+            <p class="lg">Only workloads that can restart safely run on spot.</p>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk5-5p" aria-labelledby="pk5-5" data-off>
+        <h3>Forecasts</h3>
+        <div class="pt"><p>Ask Atlas what a festive sale or a new region would do to capacity and cost.</p></div>
+        <figure class="ui ">
+          <figcaption>Atlas / Forecast</figcaption>
+          <div class="uib">
+            <svg viewBox="0 0 400 140" class="ch " aria-hidden="true"><polygon points="0,140 0,108 36,106 73,104 109,101 145,98 182,94 218,87 255,75 291,58 327,36 364,22 400,17 400,140"/><polyline points="0,108 36,106 73,104 109,101 145,98 182,94 218,87 255,75 291,58 327,36 364,22 400,17"/><line x1="0" y1="52" x2="400" y2="52"/></svg><p class="lg">Capacity runs out on Friday at about 6 pm.</p>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band i">
+  <h2>30% lower infrastructure cost</h2><p class="lead">India’s largest used-car platform moved from AMD to ARM with Devtron building and deploying for both. Its key workloads ran 25% faster too. <a class="go" href="/blog/how-indias-largest-used-car-retail-platform-saved-30-cost-migrating-from-amd-to-arm-using-devtron/">Read the story</a></p>
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Find out what’s idle in your clusters</h2><p>Connect one cluster on Freemium and look at the first recommendations.</p>
+    <div class="act"><a class="btn" href="https://license.devtron.ai/dashboard" rel="noopener">Start free</a><a class="btn alt" href="/demo">Book a demo</a></div>
+  </div>
+</section>
+</Base>

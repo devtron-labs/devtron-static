@@ -1,0 +1,154 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "Human-in-the-loop control for DevOps agents | Devtron",
+  "description": "Set what AI agents can do in production. Scope permissions, require approvals, allow safe runbooks and keep a full audit trail with Devtron."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "What does human in the loop mean in DevOps?",
+    "a": "A person approves important actions before an agent carries them out. The agent still does the investigation and the work, so the person spends their time on the decision."
+  },
+  {
+    "q": "Won’t approvals slow us down?",
+    "a": "Approve routine runbooks in advance, and people only see the requests that need judgement."
+  },
+  {
+    "q": "Can we take permission away?",
+    "a": "Yes. Remove a standing approval or narrow an agent’s role at any time."
+  }
+];
+---
+
+<Base {...seo} section="platform" id="agent-control" parent={{"name": "Platform", "url": "/platform"}}>
+<section class="stage ctrl" data-f="control">
+  <div class="txt">
+    <h1>Control what AI agents can do in production</h1><p>Set each job and watch its lanes. Some flow, some wait for you, and some never reach the gate.</p>
+    <div class="rules" data-dials="control">
+    </div>
+    <p class="tally" data-tally="control" aria-live="polite"></p>
+  </div>
+</section>
+<section class="band slim">
+  <p class="lead">This is an illustration of the settings. Most teams want it this way. Of 510 engineers in Pulumi’s 2026 survey, 62% let agents change production only with approval, and 19% let them act alone. <a href="https://www.pulumi.com/state-of-agentic-infrastructure/" rel="noopener">See the survey</a></p>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>What happens before an agent changes anything</h2>
+  </div>
+  <ol class="track">
+    <li style="--k:17%">
+      <i class="box"></i>
+      <div><h3>It checks its access</h3><p>The agent has its own scoped role. If the role doesn’t cover the cluster or the action, it stops.</p></div>
+    </li>
+    <li style="--k:33%">
+      <i class="box"></i>
+      <div><h3>It prepares a proposal</h3><p>You see the reason, the evidence, the exact change and what it affects.</p></div>
+    </li>
+    <li style="--k:50%">
+      <i class="box"></i>
+      <div><h3>It passes your policies</h3><p>Scans, release windows and required approvers apply, just as they do for people.</p></div>
+    </li>
+    <li style="--k:67%">
+      <i class="box"></i>
+      <div><h3>It waits for a person</h3><p>Approvers get the request in Slack or the console. Runbooks you’ve allowed in advance skip this step.</p></div>
+    </li>
+    <li style="--k:83%">
+      <i class="box"></i>
+      <div><h3>It acts and checks</h3><p>The agent makes the change, confirms the result and can roll it back.</p></div>
+    </li>
+    <li style="--k:100%">
+      <i class="box"></i>
+      <div><h3>It writes the record</h3><p>The request, approver, action and outcome go into the audit trail.</p></div>
+    </li>
+  </ol>
+</section>
+<section class="band">
+  <div class="duo">
+    <div class="head">
+      <h2>Approvals reach people where they work</h2><p>The request shows the reason, the evidence and what the change affects. One tap answers it.</p><a class="go" href="/platform/security-compliance#policies-security">See the policies agents follow</a>
+    </div>
+    <figure class="ui talk">
+      <figcaption>Slack / #payments-oncall</figcaption>
+      <div class="uib">
+        <div class="bb"><b>Atlas</b><br>Roll back payments-api in production? Errors began seven minutes after v2.41.0.<p class="bt"><i>Approve</i><i>Reject</i></p></div>
+      </div>
+    </figure>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Limits you can set</h2>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk9-0" aria-controls="pk9-0p" aria-selected="true">Where</button><button type="button" role="tab" id="pk9-1" aria-controls="pk9-1p" aria-selected="false" tabindex=-1>What</button><button type="button" role="tab" id="pk9-2" aria-controls="pk9-2p" aria-selected="false" tabindex=-1>How long</button><button type="button" role="tab" id="pk9-3" aria-controls="pk9-3p" aria-selected="false" tabindex=-1>Who approves</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk9-0p" aria-labelledby="pk9-0">
+        <h3>Where</h3>
+        <div class="pt"><p>Specific clusters, environments and namespaces.</p></div>
+        <figure class="ui ">
+          <figcaption>Agents / Permissions</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Clusters</span><span>staging, prod-in-1</span><span></span></div>
+            <div class="ul "><span>Namespaces</span><span>payments, search</span><span></span></div>
+            <div class="ul "><span>Runbooks</span><span>Restart, scale, roll back</span><span></span></div>
+            <div class="ul "><span>Until</span><span>31 January</span><span></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk9-1p" aria-labelledby="pk9-1" data-off>
+        <h3>What</h3>
+        <div class="pt"><p>Specific runbooks, such as restart, scale, roll back or patch.</p></div>
+        <figure class="ui ">
+          <figcaption>Agents / Runbooks</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Restart a pod</span><span>Any time</span><span><i class="pl ok">Allowed</i></span></div>
+            <div class="ul "><span>Scale a workload</span><span>Up to 12 replicas</span><span><i class="pl ok">Allowed</i></span></div>
+            <div class="ul "><span>Roll back a release</span><span>Production</span><span><i class="pl hot">Ask first</i></span></div>
+            <div class="ul "><span>Delete a namespace</span><span>Everywhere</span><span><i class="pl no">Never</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk9-2p" aria-labelledby="pk9-2" data-off>
+        <h3>How long</h3>
+        <div class="pt"><p>A single use, a time window or until you withdraw it.</p></div>
+        <figure class="ui ">
+          <figcaption>Authorization / Permissions</figcaption>
+          <div class="uib">
+            <div class="ul "><span>payments-developers</span><span>Deploy, staging only</span><span></span></div>
+            <div class="ul "><span>payments-leads</span><span>Deploy and approve, production</span><span></span></div>
+            <div class="ul "><span>Priya (on call)</span><span>Admin, production</span><span><i class="pl hot">Expires in 2 h</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk9-3p" aria-labelledby="pk9-3" data-off>
+        <h3>Who approves</h3>
+        <div class="pt"><p>The team that owns the service, a named role or more than one person.</p></div>
+        <figure class="ui ">
+          <figcaption>Policies / Approval policy</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Deploy to production</span><span>2 of 2 approvers</span><span><i class="pl ok">Approved</i></span></div>
+            <div class="ul "><span>Change a Secret</span><span>1 of 2 approvers</span><span><i class="pl hot">Waiting</i></span></div>
+            <div class="ul "><span>Change a ConfigMap</span><span>Payments team</span><span><i class="pl hot">Waiting</i></span></div>
+            <div class="ul "><span>Edit deployment template</span><span>Platform team</span><span><i class="pl ok">Approved</i></span></div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Set the rules with us</h2><p>Bring a list of what you’d never let an agent do. It’s a good place to start.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/platform/security-compliance">See security and policy</a></div>
+  </div>
+</section>
+</Base>

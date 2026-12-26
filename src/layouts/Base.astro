@@ -1,0 +1,157 @@
+---
+import '@fontsource-variable/funnel-display';
+import '@fontsource-variable/funnel-sans';
+import displayFont from '@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2?url';
+import sansFont from '@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2?url';
+import { ClientRouter } from 'astro:transitions';
+import '@/styles/site.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Analytics from '@/components/Analytics.astro';
+import Icons from '@/components/Icons.astro';
+import { SITE, FREE_URL, PROFILES, IS_PRODUCTION } from '@/config';
+
+interface Props {
+  title: string;
+  description: string;
+  id: string;
+  section?: string;
+  parent?: { name: string; url: string };
+  night?: boolean;
+  noindex?: boolean;
+}
+const { title, description, id, section, parent, night = false, noindex = false } = Astro.props;
+
+const path = Astro.url.pathname.replace(/(index)?(\.html)?\/?$/, '') || '/';
+const canonical = SITE + (path === '/' ? '/' : path);
+const image = `${SITE}/og/${id}.jpg`;
+const name = title.split(/ \| |: /)[0];
+const org = {
+  '@type': 'Organization',
+  '@id': `${SITE}/#org`,
+  name: 'Devtron',
+  legalName: 'Devtron Inc.',
+  url: `${SITE}/`,
+  logo: `${SITE}/icon-512.png`,
+  sameAs: PROFILES,
+};
+const trail = path === '/' ? [] : [{ name: 'Home', url: '/' }, ...(parent ? [parent] : []), { name, url: path }];
+const graph = [
+  org,
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE}/#site`,
+    name: 'Devtron',
+    url: `${SITE}/`,
+    publisher: { '@id': `${SITE}/#org` },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonical}#page`,
+    url: canonical,
+    name: title,
+    description,
+    isPartOf: { '@id': `${SITE}/#site` },
+    primaryImageOfPage: image,
+  },
+  ...(trail.length
+    ? [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: trail.map((t, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: t.name,
+            item: SITE + t.url,
+          })),
+        },
+      ]
+    : []),
+  ...(['home', 'pricing', 'open-source'].includes(id)
+    ? [
+        {
+          '@type': 'SoftwareApplication',
+          name: 'Devtron',
+          applicationCategory: 'DeveloperApplication',
+          operatingSystem: 'Kubernetes',
+          url: `${SITE}/`,
+          publisher: { '@id': `${SITE}/#org` },
+          offers: [
+            { '@type': 'Offer', name: 'Open source', price: '0', priceCurrency: 'USD', url: `${SITE}/open-source` },
+            { '@type': 'Offer', name: 'Freemium', price: '0', priceCurrency: 'USD', url: FREE_URL },
+            {
+              '@type': 'Offer',
+              name: 'Enterprise, up to 500 vCPUs',
+              priceSpecification: {
+                '@type': 'UnitPriceSpecification',
+                price: '999',
+                priceCurrency: 'USD',
+                unitText: 'MONTH',
+              },
+              url: `${SITE}/pricing`,
+            },
+          ],
+        },
+      ]
+    : []),
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta
+      name="robots"
+      content={IS_PRODUCTION && !noindex ? 'index,follow,max-image-preview:large' : 'noindex,nofollow'}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Devtron" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@DevtronL" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon-light.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/png" href="/favicon-dark.png" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={night ? '#130b48' : '#e6eaf3'} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}
+    />
+    <ClientRouter fallback="swap" />
+    <Analytics />
+  </head>
+  <body data-night={night ? '' : undefined}>
+    <Icons />
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <div id="scene" aria-hidden="true" transition:persist="scene" transition:animate="none">
+      <canvas id="fleet"></canvas>
+      <div id="tags"></div>
+    </div>
+    <Header section={section} />
+    <main id="main" data-p={id} transition:animate="fade">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '@/scripts/site.js';
+    </script>
+  </body>
+</html>

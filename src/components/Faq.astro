@@ -1,0 +1,26 @@
+---
+const { title, items } = Astro.props;
+const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((x) => ({
+    '@type': 'Question',
+    name: x.q,
+    acceptedAnswer: { '@type': 'Answer', text: plain(x.a) },
+  })),
+};
+---
+
+<section class="band faq">
+  <h2>{title}</h2>
+  <div>
+    {items.map((x) => (
+      <details name="q">
+        <summary>{x.q}</summary>
+        <p set:html={x.a} />
+      </details>
+    ))}
+  </div>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />
+</section>

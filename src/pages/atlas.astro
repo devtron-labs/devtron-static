@@ -1,0 +1,235 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "Atlas, the AI SRE for Kubernetes | Devtron",
+  "description": "Atlas investigates Kubernetes incidents, finds the change that caused them and proposes the fix. You approve, and Atlas checks that it worked."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "What is an AI SRE?",
+    "a": "An AI SRE is an agent that does parts of a site reliability engineer’s job: watching systems, investigating incidents, finding the cause and carrying out a fix under human control."
+  },
+  {
+    "q": "Does Atlas act without approval?",
+    "a": "Only for actions you’ve approved in advance, for the clusters and the period you choose. Everything else waits for a person."
+  },
+  {
+    "q": "What does Atlas need access to?",
+    "a": "Your Devtron deployments and Kubernetes clusters, plus monitoring such as Prometheus. You decide which clusters and namespaces it can read or change."
+  },
+  {
+    "q": "How is this different from an alerting tool?",
+    "a": "An alert says something is wrong. Atlas also knows what was deployed, so it can link the problem to a change and act on it."
+  },
+  {
+    "q": "Which plans include Atlas?",
+    "a": "Freemium and all Enterprise plans."
+  }
+];
+---
+
+<Base {...seo} section="platform" id="atlas" night>
+<section class="stage" data-f="incident">
+  <div class="txt">
+    <h1>Atlas, the AI SRE for Kubernetes</h1><p>Atlas investigates incidents, finds the likely cause and prepares the fix. You approve it, and Atlas carries it out and checks the result.</p>
+    <div class="act"><a class="btn alt" href="/demo">Book a demo</a></div>
+  </div>
+  <div class="dock" role="group" aria-label="Animation control">
+    <p class="cap" data-say="roll" aria-live="polite">payments-api v2.41.0 is failing.</p>
+    <div class="keys">
+      <button type="button" data-do="roll" aria-label="Approve rollback"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg></button>
+    </div>
+  </div>
+</section>
+<section class="band w">
+  <div class="head">
+    <h2>One incident, start to finish</h2><p>Most of the time in an incident goes on working out what changed. Atlas starts there, because Devtron made the deployment.</p>
+  </div>
+  <div class="man" data-inc>
+    <header>Checkout errors<span>Example, use the check to continue</span></header>
+    <div class="ln ">
+      <b>14:28</b>
+      <div>Error rate in payments-api rises from 0.6% to 7%</div>
+      <div>Detected</div>
+    </div>
+    <div class="ln ">
+      <b>14:28</b>
+      <div>Reads logs, events, metrics and the last ten deployments</div>
+      <div>Investigating</div>
+    </div>
+    <div class="ln ">
+      <b>14:29</b>
+      <div>Errors began seven minutes after v2.41.0. No other change nearby.</div>
+      <div>Likely cause</div>
+    </div>
+    <div class="ln hot">
+      <b>14:29</b>
+      <div>Roll back to v2.40.3. Affects one service in production.</div>
+      <div class="need"><span data-needs>Needs approval</span><button type="button" data-do="inc" aria-label="Approve rollback"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg></button></div>
+    </div>
+    <div class="ln wait">
+      <b>14:31</b>
+      <div>Rollback complete across 12 pods</div>
+      <div>Done</div>
+    </div>
+    <div class="ln wait">
+      <b>14:35</b>
+      <div>Error rate back to 0.6% for four minutes</div>
+      <div>Verified</div>
+    </div>
+    <div class="ln wait">
+      <b>14:36</b>
+      <div>Timeline and cause written up for review</div>
+      <div>Reported</div>
+    </div>
+    <footer>
+      <span data-say="inc" aria-live="polite">Atlas is waiting for you.</span>
+    </footer>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>What you can ask Atlas to do</h2>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk7-0" aria-controls="pk7-0p" aria-selected="true">Investigate</button><button type="button" role="tab" id="pk7-1" aria-controls="pk7-1p" aria-selected="false" tabindex=-1>Fix</button><button type="button" role="tab" id="pk7-2" aria-controls="pk7-2p" aria-selected="false" tabindex=-1>Set up an app</button><button type="button" role="tab" id="pk7-3" aria-controls="pk7-3p" aria-selected="false" tabindex=-1>Predict</button><button type="button" role="tab" id="pk7-4" aria-controls="pk7-4p" aria-selected="false" tabindex=-1>Save</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk7-0p" aria-labelledby="pk7-0">
+        <h3>Investigate</h3>
+        <div class="pt"><p>“Why are checkout responses slow?” Atlas checks deployments, logs, events and metrics, and shows how it reached the answer.</p></div>
+        <figure class="ui talk">
+          <figcaption>Atlas</figcaption>
+          <div class="uib">
+            <div class="bb me">Why are checkout responses slow?</div>
+            <div class="bb">payments-api v2.41.0 raised memory use. Two pods restarted at 14:28, seven minutes after the deployment.</div>
+            <div class="bb">
+              I can roll back to v2.40.3.<p class="bt"><i>Approve</i><i>Not now</i></p>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk7-1p" aria-labelledby="pk7-1" data-off>
+        <h3>Fix</h3>
+        <div class="pt"><p>Run a rollback, restart, scale-up or patch from a runbook you’ve approved.</p></div>
+        <figure class="ui ">
+          <figcaption>Atlas / Runbook</figcaption>
+          <div class="uib">
+            <div class="ul "><span>1. Roll back</span><span>payments-api to v2.40.3</span><span><i class="pl ok">Done</i></span></div>
+            <div class="ul "><span>2. Wait</span><span>12 healthy pods</span><span><i class="pl ok">Done</i></span></div>
+            <div class="ul "><span>3. Check</span><span>Errors stay under 1%</span><span><i class="pl hot">Watching</i></span></div>
+            <div class="ul "><span>4. Report</span><span>Write the timeline</span><span><i class="pl ">Next</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk7-2p" aria-labelledby="pk7-2" data-off>
+        <h3>Set up an app</h3>
+        <div class="pt"><p>“Ship this repository to staging.” Atlas scaffolds the pipeline and environments, and asks before production.</p></div>
+        <figure class="ui ">
+          <figcaption>Build & Deploy / catalog-api</figcaption>
+          <div class="uib">
+            <div class="nd"><b class="on">Build<small>4 min</small></b><b class="on">Scan<small>passed</small></b><b class="on">Staging<small>healthy</small></b><b class="hot">Production<small>needs approval</small></b></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk7-3p" aria-labelledby="pk7-3" data-off>
+        <h3>Predict</h3>
+        <div class="pt"><p>“Can we handle ten times the traffic on Friday?” Get a forecast with the capacity and cost.</p></div>
+        <figure class="ui ">
+          <figcaption>Atlas / Forecast</figcaption>
+          <div class="uib">
+            <svg viewBox="0 0 400 140" class="ch " aria-hidden="true"><polygon points="0,140 0,108 36,106 73,104 109,101 145,98 182,94 218,87 255,75 291,58 327,36 364,22 400,17 400,140"/><polyline points="0,108 36,106 73,104 109,101 145,98 182,94 218,87 255,75 291,58 327,36 364,22 400,17"/><line x1="0" y1="52" x2="400" y2="52"/></svg><p class="lg">Capacity runs out on Friday at about 6 pm.</p>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk7-4p" aria-labelledby="pk7-4" data-off>
+        <h3>Save</h3>
+        <div class="pt"><p>“What can we switch off?” Get a list with the saving beside each item.</p></div>
+        <figure class="ui ">
+          <figcaption>Atlas / What can we switch off?</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Staging overnight</span><span>41 workloads</span><span>$2,380</span></div>
+            <div class="ul "><span>search-api</span><span>Too large</span><span>$1,140</span></div>
+            <div class="ul "><span>Two idle GPUs</span><span>9 days</span><span>$790</span></div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>Built for people who don’t trust agents yet</h2><p>That’s a reasonable place to start.</p>
+  </div>
+  <div class="picker vz">
+    <div role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" id="pk8-0" aria-controls="pk8-0p" aria-selected="true">It shows its reasoning</button><button type="button" role="tab" id="pk8-1" aria-controls="pk8-1p" aria-selected="false" tabindex=-1>It asks</button><button type="button" role="tab" id="pk8-2" aria-controls="pk8-2p" aria-selected="false" tabindex=-1>It stays in its lane</button><button type="button" role="tab" id="pk8-3" aria-controls="pk8-3p" aria-selected="false" tabindex=-1>It leaves a record</button>
+    </div>
+    <div class="pan">
+      <div role="tabpanel" id="pk8-0p" aria-labelledby="pk8-0">
+        <h3>It shows its reasoning</h3>
+        <div class="pt"><p>Every conclusion comes with the evidence Atlas used, so you can disagree with it.</p></div>
+        <figure class="ui ">
+          <figcaption>Atlas / Evidence</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Deployments</span><span>v2.41.0, 7 minutes before errors</span><span><i class="pl hot">Points here</i></span></div>
+            <div class="ul "><span>Logs</span><span>OOMKilled in two pods</span><span><i class="pl hot">Points here</i></span></div>
+            <div class="ul "><span>Memory</span><span>512 MiB limit reached</span><span><i class="pl hot">Points here</i></span></div>
+            <div class="ul "><span>Other services</span><span>No change nearby</span><span><i class="pl ">Ruled out</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk8-1p" aria-labelledby="pk8-1" data-off>
+        <h3>It asks</h3>
+        <div class="pt"><p>Changes wait for approval in Slack or the console unless you’ve allowed them in advance.</p></div>
+        <figure class="ui talk">
+          <figcaption>Slack / #payments-oncall</figcaption>
+          <div class="uib">
+            <div class="bb"><b>Atlas</b><br>Roll back payments-api in production? Errors began seven minutes after v2.41.0.<p class="bt"><i>Approve</i><i>Reject</i></p></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk8-2p" aria-labelledby="pk8-2" data-off>
+        <h3>It stays in its lane</h3>
+        <div class="pt"><p>Atlas can only use the runbooks, clusters and permissions you give it.</p></div>
+        <figure class="ui ">
+          <figcaption>Agents / Runbooks</figcaption>
+          <div class="uib">
+            <div class="ul "><span>Restart a pod</span><span>Any time</span><span><i class="pl ok">Allowed</i></span></div>
+            <div class="ul "><span>Scale a workload</span><span>Up to 12 replicas</span><span><i class="pl ok">Allowed</i></span></div>
+            <div class="ul "><span>Roll back a release</span><span>Production</span><span><i class="pl hot">Ask first</i></span></div>
+            <div class="ul "><span>Delete a namespace</span><span>Everywhere</span><span><i class="pl no">Never</i></span></div>
+          </div>
+        </figure>
+      </div>
+      <div role="tabpanel" id="pk8-3p" aria-labelledby="pk8-3" data-off>
+        <h3>It leaves a record</h3>
+        <div class="pt"><p>See who asked, what was proposed, who approved and what happened.</p></div>
+        <figure class="ui ">
+          <figcaption>Audit log</figcaption>
+          <div class="uib">
+            <div class="ul "><span>14:20</span><span>Service owner approved payments-api v2.41.0</span><span></span></div>
+            <div class="ul "><span>14:21</span><span>Deployed to production, EKS</span><span></span></div>
+            <div class="ul "><span>14:31</span><span>Atlas rolled back to v2.40.3</span><span></span></div>
+            <div class="ul "><span>14:31</span><span>Approved by the on-call engineer in Slack</span><span></span></div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+  <p class="src"><a class="go" href="/platform/agent-control">How agent control works</a></p>
+</section>
+<Faq title="Questions people ask" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Give Atlas one cluster</h2><p>Start with suggestions only. Let it act when you’re ready.</p>
+    <div class="act"><a class="btn" href="https://license.devtron.ai/dashboard" rel="noopener">Start free</a><a class="btn alt" href="/demo">Book a demo</a></div>
+  </div>
+</section>
+</Base>

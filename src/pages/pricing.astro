@@ -1,0 +1,77 @@
+---
+import Base from '@/layouts/Base.astro';
+import Faq from '@/components/Faq.astro';
+
+const seo = {
+  "title": "Devtron pricing: free to start, one paid plan by size",
+  "description": "Start free with open source or Freemium. Enterprise is one plan with a flat monthly price set by platform size, and no fee per build or developer."
+};
+
+// Shown on the page and written into its structured data.
+const faq = [
+  {
+    "q": "Which one includes AI agents?",
+    "a": "Freemium and Enterprise include Atlas. The open source edition doesn’t."
+  },
+  {
+    "q": "Why is the Enterprise price sometimes a range?",
+    "a": "It depends on the support level and SLA you choose. Once you’ve chosen, the price is fixed."
+  },
+  {
+    "q": "What happens when we grow?",
+    "a": "You move to the next size. We don’t add charges for extra builds or deployments."
+  },
+  {
+    "q": "Do you have pricing for startups?",
+    "a": "Yes. The smallest Enterprise size covers up to 500 vCPUs for a flat $999 a month."
+  }
+];
+---
+
+<Base {...seo} section="pricing" id="pricing">
+<section class="stage price" data-f="piles">
+  <div class="top3">
+    <h1>Simple pricing for your Kubernetes platform</h1><p>Two ways to start free, and one paid plan priced by size. You never pay per build, deployment or developer.</p>
+  </div>
+  <div class="plans">
+    <article>
+      <h2>Open source</h2><strong>Free forever</strong><p>Deliver to as many clusters as you like, on your own infrastructure. Agents aren’t included.</p><a class="btn alt" href="/open-source">Install it</a>
+    </article>
+    <article>
+      <h2>Freemium</h2><strong>Free</strong><p>Atlas and every enterprise feature for one cluster, up to 50 vCPUs and 10 users.</p><a class="btn" href="https://license.devtron.ai/dashboard" rel="noopener">Start free</a>
+    </article>
+    <article>
+      <h2>Enterprise</h2><strong data-fit aria-live="polite"></strong><label for="s-v"><span>Your size: <output for="s-v" data-out></output></span><input type="range" id="s-v" min="100" max="5500" value="1500" step="100"></label><p data-size></p><a class="btn" href="/demo" data-size-cta>Talk to us</a>
+    </article>
+  </div>
+</section>
+<section class="band">
+  <div class="head">
+    <h2>What’s in each one</h2>
+  </div>
+  <table class="tick">
+    <thead>
+      <tr><td></td><th>Open source</th><th>Freemium</th><th>Enterprise</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Clusters</th><td>Unlimited</td><td>1</td><td>By size</td></tr>
+      <tr><th scope="row">CI/CD, GitOps and Helm</th><td><i role="img" aria-label="Included"></i></td><td><i role="img" aria-label="Included"></i></td><td><i role="img" aria-label="Included"></i></td></tr>
+      <tr><th scope="row">Atlas and AI agents</th><td><i class="no" role="img" aria-label="Not included"></i></td><td><i role="img" aria-label="Included"></i></td><td><i role="img" aria-label="Included"></i></td></tr>
+      <tr><th scope="row">Policy, approvals and audit logs</th><td><i class="no" role="img" aria-label="Not included"></i></td><td><i role="img" aria-label="Included"></i></td><td><i role="img" aria-label="Included"></i></td></tr>
+      <tr><th scope="row">Cost control</th><td><i class="no" role="img" aria-label="Not included"></i></td><td><i role="img" aria-label="Included"></i></td><td><i role="img" aria-label="Included"></i></td></tr>
+      <tr><th scope="row">Release management and air-gapped delivery</th><td><i class="no" role="img" aria-label="Not included"></i></td><td><i role="img" aria-label="Included"></i></td><td><i role="img" aria-label="Included"></i></td></tr>
+      <tr><th scope="row">Managed SaaS</th><td><i class="no" role="img" aria-label="Not included"></i></td><td>30-day trial</td><td><i role="img" aria-label="Included"></i></td></tr>
+      <tr><th scope="row">Support</th><td>Community</td><td>Community</td><td>SLA, onboarding</td></tr>
+    </tbody>
+  </table>
+  <p class="src">Running open source in production? Add priority support with an SLA for $499 a month, for any number of clusters. <a class="go" href="/contact-us">Get OSS Plus</a></p>
+</section>
+<Faq title="Pricing questions" items={faq} />
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Not sure what size you need?</h2><p>Tell us how many clusters you run. We’ll recommend a plan, and say so if the free one is enough.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/contact-us">Ask a question</a></div>
+  </div>
+</section>
+</Base>
