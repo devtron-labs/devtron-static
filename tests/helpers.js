@@ -1,10 +1,10 @@
 import { readdirSync } from 'node:fs';
 
-/** Every page address, read from src/pages, so a new page is tested without editing a list. */
-export const PAGES = readdirSync('src/pages', { recursive: true })
+/** Every page address, read from the build, so a new page is tested without editing a list. Build first. */
+export const PAGES = readdirSync('dist', { recursive: true })
   .map((f) => f.replaceAll('\\', '/'))
-  .filter((f) => f.endsWith('.astro') && f !== '404.astro')
-  .map((f) => '/' + f.replace(/\.astro$/, '').replace(/^index$/, ''))
+  .filter((f) => f.endsWith('.html') && f !== '404.html')
+  .map((f) => '/' + f.replace(/\.html$/, '').replace(/^index$/, ''))
   .sort();
 
 /** Opens a page with the scene's clock stopped. Tests move time themselves with step(). */

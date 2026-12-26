@@ -1,0 +1,33 @@
+---
+import Base from '@/layouts/Base.astro';
+
+const seo = {
+  "title": "Set up Devtron from AWS Marketplace | Devtron",
+  "description": "Bought Devtron on AWS Marketplace? Sign up here and we’ll help you set up GitOps, CI/CD and security for Amazon EKS with your AWS account."
+};
+---
+
+<Base {...seo} id="aws-marketplace" parent={{ name: 'Pricing', url: '/pricing' }}>
+<section class="stage form" data-f="line">
+  <div class="two">
+    <div>
+      <h1>Set up Devtron from AWS Marketplace</h1><p class="lead">Tell us who you are, and we’ll help you connect your AWS account and get started.</p>
+      <ul class="checks"><li>Kubernetes operations in one console</li><li>Self-service environments for developers</li><li>CI/CD and GitOps on an open-source base</li><li>Lower cost through better use of resources</li><li>Access, policies and audit for security</li></ul>
+    </div>
+    <form data-astro-reload data-form="aws">
+      <label for="wt-n">Name<input id="wt-n" name="name" autocomplete="name" required></label><label for="wt-e">Work email<input id="wt-e" name="email" type="email" autocomplete="email" required></label><label for="wt-c">Company<input id="wt-c" name="company" autocomplete="organization" required></label><label for="wt-j">Job title (optional)<input id="wt-j" name="jobtitle" autocomplete="organization-title"></label><label class="full" for="wt-m">Anything we should know? (optional)<textarea id="wt-m" name="message"></textarea></label><label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="full act">
+        <button class="btn" type="submit">Sign up</button>
+      </div>
+      <p class="full" data-sent role="status" hidden></p><small class="full">By sending this, you agree to our <a href="/privacy-policy">privacy policy</a>.</small>
+    </form>
+  </div>
+</section>
+<section class="band">
+  <h2>Need help?</h2>
+  <div class="rows" data-lay="flow">
+    <div class="row"><h3>Technical support</h3><p>Write to <a href="mailto:support@devtron.ai">support@devtron.ai</a>, or ask the community on <a href="https://discord.devtron.ai/" rel="noopener">Discord</a>.</p></div>
+    <div class="row"><h3>Not a customer yet?</h3><p>See <a href="/pricing">plans and pricing</a>, or the listing on <a href="https://aws.amazon.com/marketplace/pp/prodview-wn2qjzwmhgyru" rel="noopener">AWS Marketplace</a>.</p></div>
+  </div>
+</section>
+</Base>

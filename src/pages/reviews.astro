@@ -1,0 +1,28 @@
+---
+import Base from '@/layouts/Base.astro';
+import Closing from '@/components/Closing.astro';
+import Reviews from '@/components/Reviews.astro';
+import all from '@/data/reviews.json';
+
+const seo = {
+  "title": "Devtron reviews from DevOps and platform engineers",
+  "description": "Read what DevOps engineers, developers and managers say about Devtron on G2, Gartner Peer Insights, LinkedIn, Reddit and X, with links to each post."
+};
+---
+
+<Base {...seo} id="reviews" section="customers" parent={{ name: 'Customers', url: '/customers' }}>
+<section class="stage" data-f="islands">
+  <div class="txt">
+    <h1>What engineers say about Devtron</h1><p>{all.length} reviews and posts from people who use it, in their own words. Each one links to the original.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/customers">Read customer stories</a></div>
+  </div>
+</section>
+<section class="band">
+  <h2>Reviews and posts</h2>
+  <div class="pick picks" data-filter="from" role="group" aria-label="Filter by site">
+    <button type="button" aria-pressed="true" data-v="all">All</button>{['G2', 'Gartner Peer Insights', 'LinkedIn', 'Reddit', 'X'].map((s) => <button type="button" aria-pressed="false" data-v={s}>{s}</button>)}
+  </div>
+  <Reviews />
+</section>
+<Closing />
+</Base>

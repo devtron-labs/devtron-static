@@ -8,5 +8,9 @@
   "/product": "/platform",
   "/leadership": "/about",
   "/team.html": "/about",
-  "/platform/nfrastructure-management": "/platform/infrastructure-management"
+  "/platform/nfrastructure-management": "/platform/infrastructure-management",
+  "/news": "/press-releases-and-news",
+  "/press": "/press-releases-and-news",
+  "/eula": "/end-user-license-agreement-eula",
+  "/cookie-policy": "/privacy-policy"
 }

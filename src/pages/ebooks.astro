@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Closing from '@/components/Closing.astro';
+import { byOrder } from '@/lib/pages';
+
+const seo = {
+  "title": "Free DevOps and Kubernetes ebooks | Devtron",
+  "description": "Free ebooks for platform teams on reaching production with Kubernetes, developer experience, visibility and building the business case."
+};
+const all = (await getCollection('ebooks')).sort(byOrder);
+---
+
+<Base {...seo} id="ebooks" parent={{ name: 'Resources', url: '/resources' }}>
+<section class="stage" data-f="shelf">
+  <div class="txt">
+    <h1>Free ebooks on Kubernetes and developer experience</h1><p>For people who lead platform teams or have to convince someone who does.</p>
+    <div class="act"><a class="btn" href="/ebooks#all">See the ebooks</a><a class="btn alt" href="/webinars">Watch webinars</a></div>
+  </div>
+</section>
+<section class="band" id="all">
+  <h2>Four ebooks</h2>
+  <ul class="shelf">
+    {all.map((e) => (
+      <li>
+        <img src={e.data.cover} alt="" loading="lazy" decoding="async">
+        <div><h3><a href={`/ebooks/${e.id}`}>{e.data.heading}</a></h3><p>{e.data.description}</p></div>
+      </li>
+    ))}
+  </ul>
+</section>
+<Closing />
+</Base>

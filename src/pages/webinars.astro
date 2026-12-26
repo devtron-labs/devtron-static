@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Closing from '@/components/Closing.astro';
+import Library from '@/components/Library.astro';
+import { byOrder } from '@/lib/pages';
+
+const seo = {
+  "title": "On-demand webinars on GitOps and Kubernetes | Devtron",
+  "description": "Watch recorded sessions on Kubernetes, GitOps, CI/CD and platform engineering, with speakers from Google, Diagrid, Sopra Steria and Devtron."
+};
+const all = (await getCollection('webinars')).sort(byOrder);
+const names = (s) => s.map((x) => x.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
+---
+
+<Base {...seo} id="webinars" parent={{ name: 'Resources', url: '/resources' }}>
+<section class="stage" data-f="line">
+  <div class="txt">
+    <h1>Kubernetes webinars you can watch any time</h1><p>Engineers from Google, Diagrid, Sopra Steria and Devtron on what works in production.</p>
+    <div class="act"><a class="btn" href={`/webinars/${all[0].id}`}>Watch the latest</a><a class="btn alt" href="/videos">See short videos</a></div>
+  </div>
+</section>
+<section class="band">
+  <h2>All webinars</h2>
+  <Library level={3} items={all.map((e) => ({ url: `/webinars/${e.id}`, cover: e.data.cover, heading: e.data.heading, note: `With ${names(e.data.speakers)}` }))} />
+</section>
+<Closing />
+</Base>

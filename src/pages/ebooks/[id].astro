@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Closing from '@/components/Closing.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('ebooks')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const x = entry.data;
+---
+
+<Base title={x.title} description={x.description} id="ebooks" parent={{ name: 'Ebooks', url: '/ebooks' }}>
+<article class="read book">
+  <header>
+    <a class="up" href="/ebooks">Ebooks</a>
+    <h1>{x.heading}</h1>
+  </header>
+  <div class="prose"><img class="cover" src={x.cover} alt="" decoding="async"><Content /></div>
+  <form data-astro-reload data-form="ebook">
+    <h2 class="full">Get the ebook by email</h2>
+    <label class="full" for="eb-n">Name<input id="eb-n" name="name" autocomplete="name" required></label><label class="full" for="eb-e">Work email<input id="eb-e" name="email" type="email" autocomplete="email" required></label><label class="full" for="eb-c">Company<input id="eb-c" name="company" autocomplete="organization" required></label><input type="hidden" name="message" value={`Ebook: ${x.heading}`}><label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="full act"><button class="btn" type="submit">Send me the ebook</button></div>
+    <p class="full" data-sent role="status" hidden></p><small class="full">By sending this, you agree to our <a href="/privacy-policy">privacy policy</a>.</small>
+  </form>
+</article>
+<Closing />
+</Base>

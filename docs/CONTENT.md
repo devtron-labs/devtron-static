@@ -30,6 +30,20 @@ Readers are platform and DevOps engineers, their managers, and developers. Write
 
 Customer results come from published stories. Link the story. Do not round up.
 
+## Files you can edit
+
+| To change                          | Edit                             | Good to know                                                                                               |
+| ---------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| A guide, such as "What is GitOps?" | `src/content/learn`              | The file name is the address. Headings start at `##`.                                                      |
+| Privacy policy, terms, license     | `src/content/legal`              | Copied word for word from the previous site. Change only with the approved text, and update `updated`.     |
+| Questions and answers              | `src/content/faq`                | A file per topic. `a` holds HTML.                                                                          |
+| Videos and webinars                | `src/content/videos`, `webinars` | `vimeo` is the number in the Vimeo address. `order` sets the place in the list, 1 comes first.             |
+| Ebooks                             | `src/content/ebooks`             | The visitor asks for it with a form.                                                                       |
+| News                               | `src/data/press.json`            | Newest first. `kind` is `news`, `analysis` or `interview`. Write your own summary, never copy the article. |
+| Reviews                            | `src/data/reviews.json`          | Exact words, with a link to the original. Do not correct or shorten them.                                  |
+
+Images for these files are in `public/library`.
+
 ## Search
 
 Each page answers one search. Its words appear in the title, the H1 and the first paragraph, in a natural sentence. Questions at the end of a page are real questions people ask. Use `<Faq>`, which also writes the structured data.

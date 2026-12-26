@@ -1,0 +1,289 @@
+[
+  {
+    "name": "Rahul A.",
+    "source": "G2",
+    "url": "https://www.g2.com/products/devtron/reviews/devtron-review-10573043",
+    "role": "",
+    "text": "The comprehensive UI of Devtron is quite handy and fits well for developes at all degree in our organisation. Handling all our microservices and associated Kubernetes components like Service, Deployment, Secrets, Ingress is very efficient and has made our deployment and maintenance easy. Customer support and onboarding of devtron is also quite apprecitive. Once onboarded, things became quite easy and integrating new microservices is just easy. Deploying our microservices automatically via pipeline is also very great."
+  },
+  {
+    "name": "Simran R.",
+    "source": "G2",
+    "url": "https://www.g2.com/products/devtron/reviews/devtron-review-9352388",
+    "role": "Cloud Engineer, Information Technology and Services Enterprise",
+    "text": "I have used Devtron for 2 projects where I could use most of its benefits like it is very easy to setup, and integrate with the Google Kubernetes Engine and the features are also good. The readily available helm charts, pipelines and dashboards make life and deployments easier. As per the customer support, they are very helpful and easy to contact and solve the problems. They are friendly too."
+  },
+  {
+    "name": "DevOps Engineer",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5017868",
+    "role": "Industry: Software",
+    "text": "The UI is user-friendly, the documentation provided is quite comprehensive and vast. Deployements are pretty smooth and fast. The support is quite good , the access based control for the different roles also works well."
+  },
+  {
+    "name": "IT Associate",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5193154",
+    "role": "Industry: Manufacturing",
+    "text": "To be frank, It's both. Because the product or platform is so amazing and simple for the dev/ops team's collaborations when comes to App deployments and obserbility. And when any issue arise or technical query needs to be resolved, Always the Support Team ready to help you out. Also when any new requirements comes in, they quickly understand it and provide you the solution ASAP."
+  },
+  {
+    "name": "Software Developer",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5736038",
+    "role": "Industry: IT Services",
+    "text": "Devtron is a production-ready platform and developer friendly platform that helps in automating all the requirements on Kubernetes."
+  },
+  {
+    "name": "DevOps Engineer",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5735772",
+    "role": "Industry: Transportation",
+    "text": "It's good, it helps to easily manage large k8s clusters with ease. The CI/CD feature is very good and helps to create a deployment field for quick deployment."
+  },
+  {
+    "name": "Umang P.",
+    "source": "G2",
+    "url": "https://www.g2.com/products/devtron/reviews/devtron-review-9074477",
+    "role": "",
+    "text": "Simplify complex K8s deployments."
+  },
+  {
+    "name": "DevOps Engineer",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5017674",
+    "role": "Industry: Finance (non-banking)",
+    "text": "Devtron is a good platform for deploying microservices for different environments."
+  },
+  {
+    "name": "CTO",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5023056",
+    "role": "Industry: Software",
+    "text": "As being a saas company, we have a lot of ever growing microservices which we manage on behalf of our client. And our team needs to collaborate on the same. Devtron has changed the way we use to operate, from bunch of scripts to now just a dashboard. As most of our team members are developers, Devtron has truly removed the dependencies of our developers from DevOps peeps."
+  },
+  {
+    "name": "IT Security & Risk Management Associate",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5278040",
+    "role": "Industry: IT Services",
+    "text": "Well done product, been working on it since last 1 year and it's becoming more and more stable everything."
+  },
+  {
+    "name": "DevOps Engineer",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5735814",
+    "role": "Industry: Transportation",
+    "text": "Management for administrators has become too easy as compared to the traditional way of managing."
+  },
+  {
+    "name": "DevOps Engineer",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5311078",
+    "role": "Industry: IT Services",
+    "text": "This product is suitable for CICD for application with minimum effort from dev side easy to operate."
+  },
+  {
+    "name": "Sodyam B.",
+    "source": "G2",
+    "url": "https://www.g2.com/products/devtron/reviews/devtron-review-9076776",
+    "role": "Senior DevOps Engineer",
+    "text": "Deployments at lightening speed and faster release cycles."
+  },
+  {
+    "name": "DevOps Engineer",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5741724",
+    "role": "",
+    "text": "In my daily workflow, I rely on Devtron extensively and have it to significantly streamline Kubernets operations. Its intuitive dashboard simplifies managing Kubernetes , reducing the operational workload and enhancing efficiency. Devtron has effectively become my single interface for all Kubernets-related task offering a comprehensive and user-friendly experience."
+  },
+  {
+    "name": "DevOps",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5193134",
+    "role": "Industry: Finance (non-banking)",
+    "text": "This Devtron is a amazing product. It simplify the deployment of complex k8s application."
+  },
+  {
+    "name": "Senior Software Engineer",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5728036",
+    "role": "Industry: Energy and Utilities",
+    "text": "It's very useful for logs and errors and one of the best tool in the market."
+  },
+  {
+    "name": "IT Associate",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5735776",
+    "role": "Industry: IT Services",
+    "text": "It's a really good app. It is working very smoothly and it doesn't lag. Im a happy & satisfied user."
+  },
+  {
+    "name": "Software Developer",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5750324",
+    "role": "Industry: IT Services",
+    "text": "I really appreciate the clean and intuitive user interface of Devtron. It makes navigating through the features and managing deployments much easier, especially for someone new to Kubernetes"
+  },
+  {
+    "name": "Software Developer 2",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5724036",
+    "role": "Industry: Travel and Hospitality",
+    "text": "It is a comprehensive tool designed to simplify and streamline DevOps processes, particularly around CI/CD pipelines also It’s very simple to use and user-friendly. The UI is pretty good and fast."
+  },
+  {
+    "name": "Engineer",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5741928",
+    "role": "Industry: Consumer Goods",
+    "text": "Devtron is actually a ease of use open source tool. It helps us in the rapid development, with a centralised tooling we could able to manage all CI/CD pipelines in one place. With the realtime monitoring and alerts helps our system reliability. Its is highly scalable and very helpful in the startup environment like ours.Also it helps to save a cost in many aspects."
+  },
+  {
+    "name": "DevOps Engineer",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5741950",
+    "role": "",
+    "text": "Devtron is an excellent for kubernetes management and devops automation. Devtron has transformed the way our team manages the K8s deployments. Its deep integration with Kubernetes and Multi-Cloud environments offers powerful capabilities. It's streamlined our CI/CD process across multiple envirnments. Devtron has an extensive plugin architecture with AWS, Azure and GCP."
+  },
+  {
+    "name": "Arya Soni",
+    "source": "www.linkedin.com",
+    "url": "https://www.linkedin.com/posts/aryasoni_kubernetes-devtron-cloudmigration-activity-7211267018795180034-egPJ",
+    "role": "DevOps Engineer",
+    "text": "We leveraged Devtron Inc. an exceptional tool for continuous delivery. Its developer-friendly interface greatly accelerates Kubernetes adoption, enabling smoother and more efficient project execution."
+  },
+  {
+    "name": "Govardhana Miriyala Kannaiah",
+    "source": "www.linkedin.com",
+    "url": "https://www.linkedin.com/posts/govardhana-miriyala-kannaiah_neuveu-devops-cloudcomputing-activity-7122205026290200577-m2cA",
+    "role": "Founder @NeuVeu",
+    "text": "I’ve recently experienced Devtron Inc. seamless self-service automation for Kubernetes, definitely a worthy platform for every development team."
+  },
+  {
+    "name": "@EnigmaticMallu",
+    "source": "x.com",
+    "url": "https://x.com/EnigmaticMallu/status/1804400560013295870",
+    "role": "x.com",
+    "text": "Had a great time connecting with engineers from Devtron and talking about seemless code delivery to production. #Devtron #KCDHyderabad"
+  },
+  {
+    "name": "Mutha Nagavamsi",
+    "source": "x.com",
+    "url": "https://x.com/MuthaNagavamsi/status/1817041504076202463",
+    "role": "Principal Engineering Manager I",
+    "text": "Shoutout to @DevtronL for simplifying the management of Kubernetes applications for developers and DevOps!"
+  },
+  {
+    "name": "vladoportos",
+    "source": "www.reddit.com",
+    "url": "https://www.reddit.com/r/kubernetes/comments/186uw7d/comment/kbafnr0/",
+    "role": "Reddit",
+    "text": "We are evaluating devtron for some time, and it's almost perfect for us, as a portal for devs to deploy their git branches for demo purposes quickly, and create and delete, short-lived demos. Yes, there are bugs, mostly cosmetic stuff, but the devtron team was super helpful on Discord"
+  },
+  {
+    "name": "DevOps Engineer",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5741728",
+    "role": "Industry: Software",
+    "text": "The best thing about this product is that it automates a lot of kubernetes operation tasks, and provides CI/CD capability to deploy the apps."
+  },
+  {
+    "name": "Engineering Manager",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5749090",
+    "role": "",
+    "text": "Using Devtron's automated deployments has never been a hassle, Deployment metrics also helped us measure our deployments frequencies, Devtron helped in migrating 80% of applications to kubernetes and helped in quick adoption"
+  },
+  {
+    "name": "Jaideep Khandelwal",
+    "source": "www.linkedin.com",
+    "url": "https://www.linkedin.com/posts/jdk2588_met-rajesh-razdan-from-devtron-inc-i-know-activity-7256579965888983040-_LfL/",
+    "role": "Founder and CTO, One2N",
+    "text": "The Devtron team was kind enough to do an internal tech session for One2N Ngineers. As a platform engineer myself, I see how they have streamlined many features to offer an engineering team."
+  },
+  {
+    "name": "Michael Levan",
+    "source": "www.linkedin.com",
+    "url": "https://www.linkedin.com/posts/michaellevan_kubernetes-devops-platformengineering-activity-7148327500056576000-SjY7",
+    "role": "Distinguished Engineer (Product and Engineering)",
+    "text": "Devtron is an interesting tool for 2024. It doesn't give you yet another new way to perform Kubernetes and Platform Engineering tasks. It gives you a central location to plug in tools you're already working with in one location for all of your clusters."
+  },
+  {
+    "name": "Shikha N.",
+    "source": "www.linkedin.com",
+    "url": "https://www.linkedin.com/posts/shikhanautiyal_devtron-launches-cicd-for-k8s-in-aws-marketplace-activity-7165686021223899136-NdGm",
+    "role": "Senior Account Manager",
+    "text": "Are you looking for an efficient way to adopt Kubernetes? AWS customers can now access Devtron’s pre-integrated DevOps and DevSecOps capabilities in AWS Marketplace, helping customers streamline purchasing and managing Devtron within their AWS account."
+  },
+  {
+    "name": "@yukti_x",
+    "source": "x.com",
+    "url": "https://x.com/yukti_x/status/1647232476689969152",
+    "role": "x.com",
+    "text": "@Grafana & @DevtronL Delhi Happy Hour 🍥🔥 PS: Really enjoyed @abhinavd26 's talk about devtron. I think they are building a great product! 😀"
+  },
+  {
+    "name": "joerc200",
+    "source": "www.reddit.com",
+    "url": "https://www.reddit.com/r/kubernetes/comments/10efdmq/comment/j4ut11u/",
+    "role": "Reddit",
+    "text": "You should check out Devtron.ai Helm Apps are natively managed on Devtron and manifests are a thing of the past. It has a wide range of Helm charts to choose from for all your needs for custom requirements. Bring all your Helm apps on the Devtron CICD pipeline , that should be able to give you a full-fledged CI/CD capabilities from pre build to post build features and container testing."
+  },
+  {
+    "name": "Software Developer",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5727696",
+    "role": "",
+    "text": "The platform is easy to get started with, creating applications that will monitor and manage the pipelines. We also like the integration it offers with other platforms and the ready to deploy solutions available in Devtron that can be used to improve the efficiency of DevOps workflows."
+  },
+  {
+    "name": "Senior DevOps Engineer",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5727414",
+    "role": "Industry: Banking",
+    "text": "The deployments are fast and smooth, the analysing and troubleshooting of the errors have become easy and also monitoring the application on the same platform."
+  },
+  {
+    "name": "Engineering Manager",
+    "source": "Gartner Peer Insights",
+    "url": "https://www.gartner.com/reviews/market/devops-platforms/vendor/devtron/product/devtron/review/view/5749090",
+    "role": "",
+    "text": "Quick Support, Dedicated Support Engineers who are aware of the workload criticality and setup. Some features that we liked are 1. Quick Kubernetes based application migration 2. Inbuilt RBAC 3. Critical Features like Deployment Window, Template locking , approval mechanism, Blackout Window etc"
+  },
+  {
+    "name": "Siddharth Kumar",
+    "source": "www.linkedin.com",
+    "url": "https://www.linkedin.com/posts/kumarsiddharth_introduction-devtron-activity-7124680630981771264-A979",
+    "role": "Software Engineering Manager",
+    "text": "For an organisation, deciding and setting up the pipeline for software delivery starting from version control system (GitLab) to releasing in production (Jenkins and Kubernetes) to monitoring system and app status (Grafana Labs) and logs (Elastic - ELK stack) to finally securing all of it, and much more (Cloud-cost, deployment strategies, etc), can be very very big and challenging task!! Devtron Inc. has build an open-source solution which helps and enables devsecops (and devs) to configure all of it through their very amazing intuitive dashboard, do give it a try: https://docs.devtron.ai/"
+  },
+  {
+    "name": "Rajdeep Pal",
+    "source": "www.linkedin.com",
+    "url": "https://www.linkedin.com/posts/rajdeep-pal1311_learninginpublic-devopscommunity-opensourcecommunity-activity-7093093203439972352-9zFr",
+    "role": "Junior DevOps Cloud Engineer",
+    "text": "Devtron is an open-source software delivery platform for Kubernetes. It unifies and enhances the most trusted open-source DevOps solutions into a single, powerful delivery platform. I have recently gotten involved in the Devtron community while contributing to their project. To be honest, it is really fun at the same time informative, and a great learning experience."
+  },
+  {
+    "name": "Harikrishnan Seetharaman",
+    "source": "www.linkedin.com",
+    "url": "https://www.linkedin.com/posts/harikrishnan-seetharaman-1aa266190_cicd-pipeline-for-kubernetes-using-devtron-activity-7045601877513666560-OTyz",
+    "role": "Senior DevOps Engineer",
+    "text": "Creating CI/CD pipelines for Kubernetes deployments is still challenging? Here is the awesome tool Devtron Inc."
+  },
+  {
+    "name": "@techyoutbe",
+    "source": "x.com",
+    "url": "https://x.com/techyoutbe/status/1817095168480170384",
+    "role": "x.com",
+    "text": "You are doing great & sharing valuable content to learn!!"
+  },
+  {
+    "name": "AffectionateAd5709",
+    "source": "www.reddit.com",
+    "url": "https://www.reddit.com/r/kubernetes/comments/153f9em/comment/jsjp323/",
+    "role": "Reddit",
+    "text": "If you are more into Argocd and helm deployment then you should try devtron once, they provide a great UI to deploy your helm charts and applications through gitops (Argocd). Must give a try."
+  }
+]

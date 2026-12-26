@@ -1,6 +1,6 @@
 # devtron.ai
 
-The marketing website for [Devtron](https://devtron.ai): 30 pages built with [Astro](https://astro.build) into plain HTML, CSS and one script, with a 3D scene in three.js.
+The marketing website for [Devtron](https://devtron.ai): about 120 pages built with [Astro](https://astro.build) into plain HTML, CSS and one script, with a 3D scene in three.js.
 
 ```sh
 npm install

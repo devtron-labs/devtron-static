@@ -1,0 +1,51 @@
+---
+// Guides (src/content/learn) and legal documents (src/content/legal). The file path is the address.
+import { getCollection, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Closing from '@/components/Closing.astro';
+
+export async function getStaticPaths() {
+  const of = async (name) =>
+    (await getCollection(name)).map((entry) => ({ params: { page: entry.id }, props: { entry, legal: name === 'legal' } }));
+  return [...(await of('learn')), ...(await of('legal'))];
+}
+const { entry, legal } = Astro.props;
+const { Content, headings } = await render(entry);
+const { title, description, heading, intro, cover, updated } = entry.data;
+const top = Math.min(...headings.map((h) => h.depth));
+const toc = headings.filter((h) => h.depth === top);
+const inside = entry.id.startsWith('kubernetes-management/');
+const parent = legal ? undefined : inside ? { name: 'Kubernetes management', url: '/kubernetes-management' } : { name: 'Resources', url: '/resources' };
+const LEGAL = [['privacy-policy', 'Privacy policy'], ['terms-of-use', 'Terms of use'], ['end-user-license-agreement-eula', 'License agreement']];
+const more = legal
+  ? LEGAL.filter(([id]) => id !== entry.id).map(([id, name]) => ({ id, name }))
+  : (await getCollection('learn')).filter((e) => e.id !== entry.id).map((e) => ({ id: e.id, name: e.data.heading }));
+---
+
+<Base title={title} description={description} id={legal ? 'legal' : 'guides'} parent={parent}>
+<article class="read">
+  <header>
+    {parent && <a class="up" href={parent.url}>{parent.name}</a>}
+    <h1>{heading}</h1>
+    {intro && <p class="lead">{intro}</p>}
+    {updated && <p class="lead">Last updated {updated}</p>}
+  </header>
+  {toc.length > 2 && (
+    <nav class="toc" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </details>
+    </nav>
+  )}
+  <div class="prose">
+    {cover && <img class="cover" src={cover} alt="" decoding="async">}
+    <Content />
+  </div>
+</article>
+<section class="band next">
+  <h2>{legal ? 'Other documents' : 'More guides'}</h2>
+  <ul class="links">{more.map((m) => <li><a href={`/${m.id}`}>{m.name}</a></li>)}</ul>
+</section>
+{!legal && <Closing />}
+</Base>

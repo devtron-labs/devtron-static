@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Closing from '@/components/Closing.astro';
+import Library from '@/components/Library.astro';
+import { byOrder } from '@/lib/pages';
+
+const seo = {
+  "title": "Kubernetes and DevOps resources | Devtron",
+  "description": "Guides, answers, webinars, videos and ebooks on Kubernetes, GitOps, CI/CD and platform engineering, from the team that builds Devtron."
+};
+const first = async (name, n) => (await getCollection(name)).sort(byOrder).slice(0, n).map((e) => ({ url: `/${name}/${e.id}`, cover: e.data.cover, heading: e.data.heading }));
+const guides = (await getCollection('learn')).filter((e) => !e.id.includes('/'));
+const [webinars, videos] = [await first('webinars', 2), await first('videos', 2)];
+---
+
+<Base {...seo} id="resources">
+<section class="stage" data-f="merge">
+  <div class="txt">
+    <h1>Learn Kubernetes, GitOps and CI/CD</h1><p>Guides, recorded sessions and answers from the team that builds Devtron.</p>
+    <div class="act"><a class="btn" href="/resources#guides">Read a guide</a><a class="btn alt" href="/faq">Browse questions</a></div>
+  </div>
+</section>
+<section class="band" id="guides">
+  <div class="head"><h2>Guides</h2><p>What each tool or idea is, how it works and when to use it.</p></div>
+  <ul class="links big">{guides.map((g) => <li><a href={`/${g.id}`}>{g.data.heading}</a></li>)}<li><a href="/agentic-devops">What is agentic DevOps?</a></li></ul>
+</section>
+<section class="band">
+  <div class="head"><h2>Webinars</h2><p>Recorded sessions with practitioners. <a class="go" href="/webinars">See all webinars</a></p></div>
+  <Library even level={3} items={webinars} />
+</section>
+<section class="band">
+  <div class="head"><h2>Videos</h2><p>Product walkthroughs and short lessons. <a class="go" href="/videos">See all videos</a></p></div>
+  <Library even level={3} items={videos} />
+</section>
+<section class="band">
+  <h2>More to read</h2>
+  <div class="rows" data-lay="flow">
+    <div class="row"><h3><a href="/ebooks">Ebooks</a></h3><p>Longer reads on developer experience, visibility and the business case.</p></div>
+    <div class="row"><h3><a href="/faq">FAQ</a></h3><p>Short answers on Kubernetes, CI/CD, security, cloud and tools.</p></div>
+    <div class="row"><h3><a href="/blog/">Blog</a></h3><p>Field notes and how-tos from our engineers.</p></div>
+    <div class="row"><h3><a href="/customers">Customer stories</a></h3><p>What changed for teams that run production on Devtron.</p></div>
+  </div>
+</section>
+<Closing />
+</Base>

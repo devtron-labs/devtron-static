@@ -72,6 +72,26 @@ test('integrations: search and filter', async ({ page }) => {
   await expect(page.locator('[data-tool]:visible')).toHaveCount(2);
 });
 
+test('news: filter by kind hides years without a match', async ({ page }) => {
+  await open(page, '/press-releases-and-news');
+  await page.click('[data-filter=press] [data-v=interview]');
+  await expect(page.locator('[data-press=news]:visible')).toHaveCount(0);
+  await expect(page.locator('.years h3:visible')).toHaveText(['2025', '2023', '2021']);
+});
+
+test('videos: the player loads only after a click', async ({ page }) => {
+  const asked = [];
+  await page.route('**/*vimeo.com/**', (r) => {
+    asked.push(r.request().url());
+    return r.fulfill({ body: '' });
+  });
+  await open(page, '/videos/devsecops-policies-as-guardrails');
+  expect(asked).toEqual([]);
+  await page.click('[data-film]');
+  await expect(page.locator('.film iframe')).toHaveAttribute('src', /879866269/);
+  await expect.poll(() => asked.length).toBeGreaterThan(0);
+});
+
 test('phone menu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, '/');

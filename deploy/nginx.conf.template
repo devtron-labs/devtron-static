@@ -1,4 +1,4 @@
-# New pages come from this container. Any address it does not have goes to the current site or the blog, so no page is lost.
+# Every page comes from this container. The blog has its own server, and /blog is passed on to it.
 map $sent_http_content_type $cache {
   default                  "no-cache";
   ~image/                  "public, max-age=86400";
@@ -34,17 +34,21 @@ server {
   location = /leadership { return 301 /about$is_args$args; }
   location = /team.html { return 301 /about$is_args$args; }
   location = /platform/nfrastructure-management { return 301 /platform/infrastructure-management$is_args$args; }
+  location = /news { return 301 /press-releases-and-news$is_args$args; }
+  location = /press { return 301 /press-releases-and-news$is_args$args; }
+  location = /eula { return 301 /end-user-license-agreement-eula$is_args$args; }
+  location = /cookie-policy { return 301 /privacy-policy$is_args$args; }
 
   # One address per page: no trailing slash, no .html
   location = /index.html { return 301 /; }
-  location ~ ^/(?<page>.+?)/$ { if (-f $document_root/$page.html) { return 301 /$page$is_args$args; } try_files /dev/null @legacy; }
-  location ~ ^/(?<page>.+)\.html$ { if (-f $request_filename) { return 301 /$page$is_args$args; } try_files /dev/null @legacy; }
+  location ~ ^/(?<page>.+?)/$ { if (-f $document_root/$page.html) { return 301 /$page$is_args$args; } return 404; }
+  location ~ ^/(?<page>.+)\.html$ { if (-f $request_filename) { return 301 /$page$is_args$args; } return 404; }
 
   # The blog
-  location ^~ /blog { set $up ${BLOG_ORIGIN}; proxy_pass $up; include /etc/nginx/conf.d/proxy_legacy.inc; }
+  location ^~ /blog { set $up ${BLOG_ORIGIN}; proxy_pass $up; include /etc/nginx/conf.d/proxy_blog.inc; }
 
-  location / { try_files $uri $uri.html @legacy; }
+  location / { try_files $uri $uri.html =404; }
   location = / { try_files /index.html =404; }
-
-  location @legacy { set $up ${LEGACY_ORIGIN}; proxy_pass $up; include /etc/nginx/conf.d/proxy_legacy.inc; }
+  error_page 404 /404.html;
+  location = /404.html { internal; }
 }

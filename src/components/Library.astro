@@ -1,0 +1,17 @@
+---
+// Covers with titles. The first one is large unless "even" is set.
+const { items, even = false, level = 2 } = Astro.props;
+const H = `h${level}`;
+---
+
+<ul class:list={['lib', { even }]}>
+  {items.map((x) => (
+    <li>
+      <a href={x.url}>
+        <img src={x.cover} alt="" loading="lazy" decoding="async" />
+        <H>{x.heading}</H>
+        {x.note && <p>{x.note}</p>}
+      </a>
+    </li>
+  ))}
+</ul>

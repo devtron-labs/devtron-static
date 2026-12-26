@@ -667,6 +667,31 @@ export function makeFleet(T, canvas, tagBox, MARK) {
         if (put(p)) o.c = [pal.blank, pal.c[5], pal.c[4], null][p[3]] || tint(i);
       },
     },
+    years: {
+      cam: { t: [2, 6, 0], span: 92, az: -0.3, el: 0.34, fov: 27 },
+      n: { t: [0, 6, 0], span: 108, az: -0.3, el: 0.38, fov: 27 },
+      tags: [1, 2, 4, 7, 11].map((h, k) => [String(2021 + k), (k - 2) * 18, h * 1.4 + 3.4, 0]),
+      at(i) {
+        const p = plan('years', () => {
+          const l = [];
+          [1, 2, 4, 7, 11].forEach((h, k) => pile(l, h * 48, 6, 8, (k - 2) * 18, 0, 1, 0, k));
+          return l;
+        })[i];
+        if (put(p)) o.c = p[3] === 4 ? tint(i) : [pal.c[5], pal.c[5], pal.c[4], pal.c[4]][p[3]];
+      },
+    },
+    shelf: {
+      cam: { t: [0, 8, 0], span: 62, az: -0.5, el: 0.3, fov: 27 },
+      n: { t: [0, 8, 0], span: 70, az: -0.5, el: 0.34, fov: 27 },
+      at(i) {
+        const p = plan('shelf', () => {
+          const l = [];
+          [15, 12, 17, 13].forEach((h, k) => pile(l, h * 27, 3, 9, (k - 1.5) * 13, 0, 1, 0, k));
+          return l;
+        })[i];
+        if (put(p)) o.c = [pal.c[4], null, pal.c[5], null][p[3]] || tint(i);
+      },
+    },
     minutes: {
       cam: { t: [2, 0, 0], span: 66, az: -0.24, el: 0.62, fov: 27 },
       tags: [
@@ -683,6 +708,16 @@ export function makeFleet(T, canvas, tagBox, MARK) {
         if (put(p)) o.c = p[3] ? tint(i) : pal.blank;
       },
     },
+  };
+  // The same four clusters, named for a team that runs only on Amazon.
+  F.eks = {
+    ...F.clusters,
+    tags: ['Development', 'Staging', 'Production', 'Production, EU'].map((name, k) => [
+      `@amazon-eks ${name}`,
+      [-36, -11, 14, 39][k],
+      0,
+      11,
+    ]),
   };
   function hold(v) {
     st.held = v;

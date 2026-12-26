@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Closing from '@/components/Closing.astro';
+import Film from '@/components/Film.astro';
+import Library from '@/components/Library.astro';
+import { byOrder } from '@/lib/pages';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('videos')).sort(byOrder);
+  return all.map((entry, i) => ({ params: { id: entry.id }, props: { entry, next: [1, 2].map((n) => all[(i + n) % all.length]) } }));
+}
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const x = entry.data;
+---
+
+<Base title={x.title} description={x.description} id="videos" parent={{ name: 'Videos', url: '/videos' }}>
+<article class="read watch">
+  <header>
+    <a class="up" href="/videos">Videos</a>
+    <h1>{x.heading}</h1>
+  </header>
+  <Film {...x} />
+  <div class="prose"><Content /></div>
+</article>
+<section class="band next">
+  <h2>Watch next</h2>
+  <Library even level={3} items={next.map((e) => ({ url: `/videos/${e.id}`, cover: e.data.cover, heading: e.data.heading }))} />
+</section>
+<Closing />
+</Base>

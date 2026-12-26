@@ -325,6 +325,17 @@ document.addEventListener('click', async (e) => {
     btn('approve', o.dataset.p === '4' ? 'Approve for production' : 'Clear and approve', 'check');
     say('approve', g[1]);
   }
+  const film = e.target.closest('[data-film]');
+  if (film && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+    e.preventDefault();
+    const player = document.createElement('iframe');
+    player.src = `https://player.vimeo.com/video/${film.dataset.film}?autoplay=1&dnt=1`;
+    player.allow = 'autoplay; fullscreen; picture-in-picture';
+    player.title = film.dataset.title;
+    film.replaceWith(player);
+    player.focus();
+    track('video_play', { video: film.dataset.title });
+  }
   const f = e.target.closest('[data-filter] button');
   if (f) {
     $$('button', f.parentNode).forEach((x) => x.setAttribute('aria-pressed', x === f));
@@ -480,6 +491,11 @@ document.addEventListener('click', (e) => {
   else if (a.matches('[data-copy]')) track('copy_install');
   else if (a.matches('[data-do]')) track('demo_interaction', { name: a.dataset.do });
 });
+const THANKS = {
+  demo: 'Thanks. We’ll email you to agree a time.',
+  ebook: 'Thanks. We’ll email you the ebook.',
+  aws: 'Thanks. We’ll email you how to get started.',
+};
 document.addEventListener('submit', async (e) => {
   const f = e.target.closest('[data-form]');
   if (!f) return;
@@ -506,7 +522,7 @@ document.addEventListener('submit', async (e) => {
   if (r === 'ok') {
     track('generate_lead', { form: f.dataset.form });
     f.reset();
-    show(f.dataset.form === 'demo' ? 'Thanks. We’ll email you to agree a time.' : 'Thanks. We’ll reply by email.');
+    show(THANKS[f.dataset.form] ?? 'Thanks. We’ll reply by email.');
   } else if (r === 'preview') show('This is a preview, so nothing was sent.');
   else show('That didn’t send. Please try again, or write to contact@devtron.ai.', true);
 });
@@ -515,6 +531,8 @@ document.addEventListener('submit', async (e) => {
 function mount(main) {
   page = main;
   spots = $$('.stage,.chap', main);
+  // A table wider than the text scrolls sideways, so the keyboard must reach it.
+  $$('.prose table', main).forEach((t) => t.scrollWidth > t.clientWidth && (t.tabIndex = 0));
   dialsIn(main);
   resetDemo();
   fit();

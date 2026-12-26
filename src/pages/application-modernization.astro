@@ -1,0 +1,52 @@
+---
+import Base from '@/layouts/Base.astro';
+import Closing from '@/components/Closing.astro';
+import Reviews from '@/components/Reviews.astro';
+import Logos from '@/components/Logos.astro';
+
+const seo = {
+  "title": "Application modernization on Kubernetes | Devtron",
+  "description": "Move legacy Java, .NET and other applications to containers on Kubernetes with Devtron: build, deploy, secure and run them from one platform."
+};
+---
+
+<Base {...seo} section="solutions" id="application-modernization" parent={{ name: 'Solutions', url: '/solutions' }}>
+<section class="stage" data-f="sort">
+  <div class="txt">
+    <h1>Modernize legacy applications on Kubernetes</h1><p>Package your Java, .NET or other applications in containers, deploy them to Amazon EKS or your own clusters, and run them from one place.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="https://aws.amazon.com/marketplace/pp/prodview-wn2qjzwmhgyru" rel="noopener">Buy on AWS Marketplace</a></div>
+  </div>
+</section>
+<section class="band slim"><Logos /></section>
+<section class="band">
+  <div class="head">
+    <h2>From first container to daily operations</h2><p>Modernize one application at a time, and keep the same process for each.</p>
+  </div>
+  <ol class="track">
+    <li style="--k:25%"><i class="box"></i><div><h3>Build a container</h3><p>Use a ready template or a buildpack for your language. Your team doesn’t need to be experts in Dockerfiles.</p></div></li>
+    <li style="--k:50%"><i class="box"></i><div><h3>Set up delivery</h3><p>Connect the repository and get CI/CD, GitOps and environments without writing your own scripts.</p></div></li>
+    <li style="--k:75%"><i class="box"></i><div><h3>Move the traffic</h3><p>Deploy next to the old version, compare, then switch. Roll back to an earlier version when you need to.</p></div></li>
+    <li style="--k:100%"><i class="box"></i><div><h3>Run it</h3><p>See health, logs, cost and security for old and new applications in one console.</p></div></li>
+  </ol>
+</section>
+<section class="band">
+  <h2>What usually slows a move down</h2>
+  <div class="rows" data-lay="flow">
+    <div class="row"><h3>Everyone needs to learn Kubernetes</h3><p>Developers deploy from a clear screen, without writing YAML. Platform engineers set the templates.</p></div>
+    <div class="row"><h3>Security arrives last</h3><p>Access by role, managed secrets and image scans, with your own scanner or ours, apply from the first deployment.</p></div>
+    <div class="row"><h3>Costs rise before they fall</h3><p>Move to Graviton, scale to zero when idle, and see spend for each application.</p></div>
+    <div class="row"><h3>Clusters multiply</h3><p>One set of policies and permissions covers every cluster and environment.</p></div>
+  </div>
+</section>
+<section class="band">
+  <div class="duo">
+    <div class="head"><h2>One workflow for each application</h2><p>Build, scan, approve and deploy, in the same order every time.</p></div>
+    <figure class="shot"><img src="/img/workflow.webp" alt="An application workflow in Devtron from build to production" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+<section class="band">
+  <h2>What engineers say</h2>
+  <Reviews count={6} />
+</section>
+<Closing title="Pick one application and start" text="Bring it to a demo. We’ll go through what it takes to move it." />
+</Base>

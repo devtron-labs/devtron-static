@@ -1,0 +1,11 @@
+---
+const TEAMS = { delhivery: 'Delhivery', 'tata-1mg': 'Tata 1mg', bharatpe: 'BharatPe', cars24: 'Cars24', zupee: 'Zupee', xoxoday: 'Xoxoday', atlan: 'Atlan', '6sense': '6sense', 'dmi-finance': 'DMI Finance', lemnisk: 'Lemnisk', 'emt-madrid': 'EMT Madrid', spinny: 'Spinny' }; // prettier-ignore
+---
+
+<ul class="logos" aria-label="Teams running production Kubernetes on Devtron">
+  {Object.entries(TEAMS).map(([file, name]) => (
+    <li>
+      <img src={`/logos/${file}.svg`} alt={name} loading="lazy" />
+    </li>
+  ))}
+</ul>

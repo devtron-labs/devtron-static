@@ -1,0 +1,49 @@
+---
+import Base from '@/layouts/Base.astro';
+import Closing from '@/components/Closing.astro';
+import Reviews from '@/components/Reviews.astro';
+import Logos from '@/components/Logos.astro';
+
+const seo = {
+  "title": "Simplify Amazon EKS operations with Devtron",
+  "description": "Deploy, upgrade and secure applications on Amazon EKS from one console. Cut cost with Graviton and autoscaling, and let developers release on their own."
+};
+---
+
+<Base {...seo} section="solutions" id="eks" parent={{ name: 'Solutions', url: '/solutions' }}>
+<section class="stage" data-f="eks">
+  <div class="txt">
+    <h1>Simplify Amazon EKS operations</h1><p>Create clusters, deploy applications and keep cost and security under control, from one console.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="https://aws.amazon.com/marketplace/pp/prodview-wn2qjzwmhgyru" rel="noopener">Buy on AWS Marketplace</a></div>
+  </div>
+</section>
+<section class="band slim"><Logos /></section>
+<section class="band">
+  <div class="head">
+    <h2>The work around EKS, handled</h2><p>AWS runs the control plane. The rest is still yours, and that is where Devtron helps.</p>
+  </div>
+  <div class="rows" data-lay="flow">
+    <div class="row"><h3>Migrations and upgrades</h3><p>Bring applications to EKS with their charts and settings, and find resources that use deprecated APIs before an upgrade.</p></div>
+    <div class="row"><h3>Many clusters</h3><p>See and manage every EKS cluster and environment together, with access by role.</p></div>
+    <div class="row"><h3>Cost</h3><p>Build for Graviton, use Karpenter for nodes and scale idle workloads to zero.</p></div>
+    <div class="row"><h3>Releases without a ticket</h3><p>Developers deploy from a dashboard. Approvals and deployment windows protect production.</p></div>
+  </div>
+</section>
+<section class="band">
+  <div class="duo">
+    <div class="head"><h2>Create an EKS cluster in Devtron</h2><p>Choose the region, version and nodes, then deploy your first application from the same place.</p></div>
+    <figure class="shot"><img src="/img/cluster.webp" alt="Creating a Kubernetes cluster in Devtron" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+<section class="band">
+  <article class="case">
+    <div><img class="cl" src="/logos/spinny.svg" alt="" loading="lazy"><h2>Spinny on Graviton</h2><p class="what">Used cars</p><a class="go" href="/blog/how-indias-largest-used-car-retail-platform-saved-30-cost-migrating-from-amd-to-arm-using-devtron/">Read the story</a></div>
+    <div><p class="n">30%</p><p>Lower infrastructure cost after moving from AMD to ARM, with key workloads running 25% faster.</p></div>
+  </article>
+</section>
+<section class="band">
+  <h2>What engineers say</h2>
+  <Reviews count={6} />
+</section>
+<Closing title="See Devtron on your EKS clusters" text="Connect one in a demo, or start alone with Freemium." />
+</Base>

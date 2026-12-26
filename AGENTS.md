@@ -1,6 +1,6 @@
 # Working on devtron.ai
 
-This repository holds the marketing website for Devtron: 30 pages, built with Astro into plain HTML, CSS and one script, with a 3D scene behind the text. These rules are for every person and every coding agent. Read this file first, then the document for the kind of change you are making.
+This repository holds the marketing website for Devtron: about 120 pages, built with Astro into plain HTML, CSS and one script, with a 3D scene behind the text. These rules are for every person and every coding agent. Read this file first, then the document for the kind of change you are making.
 
 **This repository is public.** Never commit traffic numbers, sales data, customer details that are not already on the live site, keys, or internal plans.
 
@@ -9,6 +9,16 @@ This repository holds the marketing website for Devtron: 30 pages, built with As
 1. Read [TODO.md](TODO.md). Pick an open item, or add yours. Put your name or branch next to it so nobody else starts it.
 2. Work on a branch named after the item, such as `todo-12-hubspot-forms`. One item, one branch, one pull request. Never push to `main`.
 3. If two agents work at once, give each its own `git worktree`, and keep them off the same files. `src/styles/site.css`, `src/scripts/site.js` and `src/scripts/fleet.js` are shared by every page: only one branch should change each of them at a time.
+
+## Commits
+
+The author is the person who asked for the work, with their own name and GitHub email. The coding agent is a co-author in the last line of the message:
+
+```
+Co-Authored-By: Claude <noreply@anthropic.com>
+```
+
+Check `git config user.name` and `git config user.email` before the first commit. Never commit as the agent.
 
 ## Commands
 
@@ -28,6 +38,7 @@ To test some pages only: `npx playwright test layout -g "/pricing"`. Rebuild fir
 | Change                         | Read                                                    | Edit                              |
 | ------------------------------ | ------------------------------------------------------- | --------------------------------- |
 | Words on a page                | [docs/CONTENT.md](docs/CONTENT.md)                      | `src/pages`                       |
+| Guide, FAQ, video, legal, news | [docs/CONTENT.md](docs/CONTENT.md#files-you-can-edit)   | `src/content`, `src/data`         |
 | Look, spacing, colors          | [docs/DESIGN.md](docs/DESIGN.md)                        | `src/styles/site.css`             |
 | The 3D scene                   | [docs/SCENE.md](docs/SCENE.md)                          | `src/scripts/fleet.js`            |
 | Menus, demos, forms, tracking  | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)            | `src/scripts/site.js`, `leads.js` |

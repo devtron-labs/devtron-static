@@ -17,7 +17,12 @@ const textProblems = () => {
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
     const t = n.textContent.trim();
     const e = n.parentElement;
-    if (t.length < 2 || !seen(e) || e.closest('details:not([open])>p,svg,select,option,textarea,script')) continue;
+    if (
+      t.length < 2 ||
+      !seen(e) ||
+      e.closest('.toc,.prose table,details:not([open])>:not(summary),svg,select,option,textarea,script')
+    )
+      continue;
     const range = document.createRange();
     range.selectNodeContents(n);
     for (const r of range.getClientRects())

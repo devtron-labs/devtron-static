@@ -4,17 +4,22 @@ const {
   PUBLIC_HUBSPOT_FORM_DEMO: demo,
   PUBLIC_HUBSPOT_FORM_CONTACT: contact,
   PUBLIC_HUBSPOT_FORM_CAREERS: careers,
+  PUBLIC_HUBSPOT_FORM_EBOOK: ebook,
+  PUBLIC_HUBSPOT_FORM_AWS: aws,
   PUBLIC_FORM_ENDPOINT: endpoint,
 } = import.meta.env;
-const FORMS = { demo, contact, careers };
+// Ebook and AWS sign-ups use the contact form until they have their own. The message says which one it was.
+const FORMS = { demo, contact, careers, ebook: ebook || contact, aws: aws || contact };
 
 export async function sendLead(data) {
   const form = FORMS[data.form];
   if (portal && form) {
     const [first, ...rest] = (data.name || '').split(' ');
     const notes = [
+      data.form === 'aws' && 'Sign-up from the AWS Marketplace page',
       data.message,
       data.clusters && `Clusters: ${data.clusters}`,
+      data.jobtitle && `Job title: ${data.jobtitle}`,
       data.topic && `Topic: ${data.topic}`,
       data.location && `Location: ${data.location}`,
       data.link && `Link: ${data.link}`,

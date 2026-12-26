@@ -22,6 +22,9 @@ Add `data-f="name"` to a `.stage` or `.chap`. `site.js` picks the section with t
 | `platform`                                          | Layers of the platform                       | Platform                           |
 | `piles`                                             | One pile per plan                            | Pricing                            |
 | `levels`                                            | Growing steps                                | Agentic DevOps                     |
+| `years`                                             | Steps that grow by year                      | News                               |
+| `shelf`                                             | Four books                                   | Ebooks                             |
+| `eks`                                               | `clusters` with Amazon labels                | EKS                                |
 | `minutes`                                           | Bars of time saved                           | Customers                          |
 | `pair`, `onTop`                                     | Two groups side by side, one above the other | Compare                            |
 | `sort`, `merge`, `islands`, `wheel`, `line`, `mark` | See the `F` table in the file                | Other pages                        |

@@ -51,6 +51,26 @@
       "source": "/platform/nfrastructure-management",
       "destination": "/platform/infrastructure-management",
       "permanent": true
+    },
+    {
+      "source": "/news",
+      "destination": "/press-releases-and-news",
+      "permanent": true
+    },
+    {
+      "source": "/press",
+      "destination": "/press-releases-and-news",
+      "permanent": true
+    },
+    {
+      "source": "/eula",
+      "destination": "/end-user-license-agreement-eula",
+      "permanent": true
+    },
+    {
+      "source": "/cookie-policy",
+      "destination": "/privacy-policy",
+      "permanent": true
     }
   ],
   "headers": [
@@ -66,8 +86,8 @@
   ],
   "rewrites": [
     {
-      "source": "/:path*",
-      "destination": "https://devtron.ai/:path*"
+      "source": "/blog/:path*",
+      "destination": "https://devtron.ai/blog/:path*"
     }
   ]
 }

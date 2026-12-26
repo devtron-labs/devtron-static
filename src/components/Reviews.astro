@@ -1,0 +1,21 @@
+---
+import all from '@/data/reviews.json';
+const { count = all.length } = Astro.props;
+const SITES = { 'www.linkedin.com': 'LinkedIn', 'www.reddit.com': 'Reddit', 'x.com': 'X' };
+const items = all.slice(0, count).map((r) => ({ ...r, source: SITES[r.source] ?? r.source }));
+---
+
+<ul class="says">
+  {items.map((r) => (
+    <li data-from={r.source}>
+      <blockquote>{r.text}</blockquote>
+      <p>
+        <b>{r.name}</b>
+        {r.role && <span>{r.role.replace(/^Industry: /, '')}</span>}
+        <a href={r.url} rel="noopener">
+          Read on {r.source}
+        </a>
+      </p>
+    </li>
+  ))}
+</ul>

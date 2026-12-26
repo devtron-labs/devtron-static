@@ -1,0 +1,45 @@
+---
+import Base from '@/layouts/Base.astro';
+import Closing from '@/components/Closing.astro';
+import Logos from '@/components/Logos.astro';
+
+const seo = {
+  "title": "Self-service Kubernetes for developers | Devtron",
+  "description": "AI helps developers write code faster. Give them self-service Kubernetes to release it: a clear dashboard, GitOps deployments and one-click rollback."
+};
+---
+
+<Base {...seo} section="solutions" id="developer-self-service" parent={{ name: 'Solutions', url: '/solutions' }}>
+<section class="stage" data-f="held">
+  <div class="txt">
+    <h1>Self-service Kubernetes for faster developers</h1><p>AI makes writing code faster. Devtron lets the same developers deploy, debug and roll back without waiting for a DevOps ticket.</p>
+    <div class="act"><a class="btn" href="/demo">Book a demo</a><a class="btn alt" href="/transform-kubernetes-operations-with-devtron#plan">See the four-week plan</a></div>
+  </div>
+</section>
+<section class="band slim"><Logos /></section>
+<section class="band">
+  <h2>From a ticket to a few clicks</h2>
+  <div class="rows" data-lay="flow">
+    <div class="row"><h3>See what is running</h3><p>Health, logs, events and a terminal for each application, without kubectl.</p></div>
+    <div class="row"><h3>Deploy with GitOps</h3><p>Configuration is kept as code, released to each environment and recorded.</p></div>
+    <div class="row"><h3>Go back quickly</h3><p>Pick an earlier version and roll back in one step.</p></div>
+    <div class="row"><h3>Stay inside the rules</h3><p>Platform engineers set templates, access and policies. Developers move freely within them.</p></div>
+  </div>
+</section>
+<section class="band" id="plan">
+  <div class="head"><h2>A four-week plan</h2><p>An example of how teams start. Yours depends on how many applications you have.</p></div>
+  <ol class="track">
+    <li style="--k:25%"><i class="box"></i><div><h3>Week 1: first service</h3><p>Deploy one application from a ready chart and set up a basic GitOps workflow.</p></div></li>
+    <li style="--k:50%"><i class="box"></i><div><h3>Week 2: more environments</h3><p>Add staging and production, with shared templates and policies.</p></div></li>
+    <li style="--k:75%"><i class="box"></i><div><h3>Week 3: safety</h3><p>Turn on security policies, monitoring and rollbacks.</p></div></li>
+    <li style="--k:100%"><i class="box"></i><div><h3>Week 4: self-service</h3><p>Open it to your developers and bring the next applications.</p></div></li>
+  </ol>
+</section>
+<section class="band">
+  <div class="duo">
+    <div class="head"><h2>One place to look</h2><p>Every cluster and resource, with access by role.</p></div>
+    <figure class="shot"><img src="/img/browser.webp" alt="The Kubernetes resource browser in Devtron" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+<Closing title="See it with one of your services" text="Watch it go from repository to production in a demo." />
+</Base>

@@ -1,0 +1,39 @@
+---
+import Base from '@/layouts/Base.astro';
+import Logos from '@/components/Logos.astro';
+import Reviews from '@/components/Reviews.astro';
+
+const seo = {
+  "title": "Devtron Kubernetes dashboard walkthrough",
+  "description": "See Devtron’s Kubernetes dashboard with an engineer: apps, clusters, logs and access in one place, shown with the setup your team runs today."
+};
+---
+
+<Base {...seo} id="walkthrough" parent={{ name: 'Platform', url: '/platform' }}>
+<section class="stage form" data-f="line">
+  <div class="two">
+    <div>
+      <h1>See the Devtron Kubernetes dashboard</h1><p class="lead">A personal walkthrough, based on the clusters and tools you run today.</p>
+      <ul class="checks"><li>Every cluster and workload in one console</li><li>Logs, events and a terminal without kubectl</li><li>Helm, Argo CD and Flux applications together</li><li>Access by role, with an audit trail</li></ul>
+    </div>
+    <form data-astro-reload data-form="demo">
+      <label for="wt-n">Name<input id="wt-n" name="name" autocomplete="name" required></label><label for="wt-e">Work email<input id="wt-e" name="email" type="email" autocomplete="email" required></label><label for="wt-c">Company<input id="wt-c" name="company" autocomplete="organization" required></label><label for="wt-j">Job title (optional)<input id="wt-j" name="jobtitle" autocomplete="organization-title"></label><label class="full" for="wt-m">What should we show you? (optional)<textarea id="wt-m" name="message"></textarea></label><label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="full act">
+        <button class="btn" type="submit">Book a walkthrough</button>
+      </div>
+      <p class="full" data-sent role="status" hidden></p><small class="full">By sending this, you agree to our <a href="/privacy-policy">privacy policy</a>.</small>
+    </form>
+  </div>
+</section>
+<section class="band">
+  <div class="duo">
+    <div class="head"><h2>What you’ll look at</h2><p>The resource browser, with live state for every object in the cluster.</p></div>
+    <figure class="shot"><img src="/img/browser.webp" alt="The Kubernetes resource browser in Devtron" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+<section class="band slim"><Logos /></section>
+<section class="band">
+  <h2>What engineers say</h2>
+  <Reviews count={9} />
+</section>
+</Base>

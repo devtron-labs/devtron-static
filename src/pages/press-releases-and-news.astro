@@ -1,0 +1,56 @@
+---
+import Base from '@/layouts/Base.astro';
+import press from '@/data/press.json';
+
+const seo = {
+  "title": "Devtron in the news: press coverage and announcements",
+  "description": "Follow Devtron from its first article in 2021 to the agentic release in 2025: press coverage, announcements, analyst reports and interviews by year."
+};
+const KIND = { news: 'Announcement', analysis: 'Article', interview: 'Interview' };
+const years = [...new Set(press.map((p) => p.date.slice(0, 4)))];
+const when = (d) => {
+  const [y, m, day] = d.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, day || 1)).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', ...(day ? { day: 'numeric' } : {}) });
+};
+---
+
+<Base {...seo} id="press" section="about" parent={{ name: 'About', url: '/about' }}>
+<section class="stage" data-f="years">
+  <div class="txt">
+    <h1>Devtron in the news</h1><p>From a first article in 2021 to an agentic platform in 2025. What others wrote, and what we announced.</p>
+    <div class="act"><a class="btn" href="/press-releases-and-news#timeline">See the timeline</a><a class="btn alt" href="/contact-us">Contact us about press</a></div>
+  </div>
+</section>
+<section class="band" id="timeline">
+  <h2>Coverage by year</h2>
+  <div class="pick picks" data-filter="press" role="group" aria-label="Filter coverage">
+    <button type="button" aria-pressed="true" data-v="all">All</button><button type="button" aria-pressed="false" data-v="news">Announcements</button><button type="button" aria-pressed="false" data-v="analysis">Articles</button><button type="button" aria-pressed="false" data-v="interview">Interviews</button>
+  </div>
+  <div class="years">
+    {years.map((y, i) => (
+      <section style={`--k:${100 - (i * 42) / (years.length - 1)}%`}>
+        <h3>{y}</h3>
+        <ol>
+          {press.filter((p) => p.date.startsWith(y)).map((p) => (
+            <li data-press={p.kind}>
+              <i class="box" aria-hidden="true"></i>
+              <div>
+                <p class="when"><time datetime={p.date}>{when(p.date)}</time><span>{KIND[p.kind]}</span></p>
+                <h4><a href={p.url} rel="noopener">{p.title}</a></h4>
+                <p>{p.text}</p>
+                <p class="outlet">{p.by}{p.also && <>. Also in {p.also.map(([n, u], j) => <>{j > 0 && (j === p.also.length - 1 ? ' and ' : ', ')}<a href={u} rel="noopener">{n}</a></>)}</>}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</section>
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>Writing about Kubernetes or AI in operations?</h2><p>We’re glad to talk, or to show you the product.</p>
+    <div class="act"><a class="btn" href="/contact-us">Contact us</a><a class="btn alt" href="/about">About Devtron</a></div>
+  </div>
+</section>
+</Base>

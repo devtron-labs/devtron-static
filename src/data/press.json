@@ -1,0 +1,134 @@
+[
+  {
+    "date": "2025-11-26",
+    "kind": "analysis",
+    "by": "Intellyx",
+    "title": "Devtron: multi-cluster Kubernetes operations",
+    "text": "The analyst firm looks at how companies end up with many clusters, and where Devtron fits when the next challenge is running them all.",
+    "url": "https://intellyx.com/2025/11/26/devtron-multi-cluster-kubernetes-operations/"
+  },
+  {
+    "date": "2025-11-14",
+    "kind": "news",
+    "by": "Business Wire",
+    "title": "Gadgeon offers managed Kubernetes on Devtron",
+    "text": "A partnership with Gadgeon Smart Systems brings managed Kubernetes services to companies that want Devtron run for them.",
+    "url": "https://www.businesswire.com/news/home/20251112937838/en/Devtron-Partners-with-Gadgeon-to-Deliver-Managed-Kubernetes-Services"
+  },
+  {
+    "date": "2025-11-10",
+    "kind": "news",
+    "by": "SiliconANGLE",
+    "title": "Devtron 2.0 adds an AI agent for Kubernetes operations",
+    "text": "Released at KubeCon in Atlanta. Apps, infrastructure and cost come together in one platform, with an agent that investigates and proposes fixes.",
+    "url": "https://siliconangle.com/2025/11/10/devtrons-new-ai-agent-optimizes-kubernetes-performance-cost-humans-dont/",
+    "also": [
+      [
+        "Business Wire",
+        "https://www.businesswire.com/news/home/20251112306613/en/Devtron-2.0-Introduces-Agentic-SRE-to-Unify-Kubernetes-Operations"
+      ],
+      [
+        "Open Source For You",
+        "https://www.opensourceforu.com/2025/11/devtron-powers-open-source-kubernetes-with-ai-autonomy-through-devtron-2-0/"
+      ],
+      ["ITOps Times", "https://itopstimes.com/kubernetes/kubecon-roundup-day-2/"],
+      ["TechArena", "https://techarena.ai/content/inside-kubecon-2025-how-ai-is-rewriting-kubernetes-operations"]
+    ]
+  },
+  {
+    "date": "2025-04-17",
+    "kind": "interview",
+    "by": "SoftwarePlaza",
+    "title": "Simplifying Kubernetes at scale",
+    "text": "Co-founder Rajesh Razdan at KubeCon on what slows teams down, and what open source has done for Devtron’s growth.",
+    "url": "https://softwareplaza.com/it-magazine/simplifying-kubernetes-at-scale:-devtron-on-innovation,-bottlenecks-&-open-source-growth/"
+  },
+  {
+    "date": "2024-11-13",
+    "kind": "news",
+    "by": "The New Stack",
+    "title": "Devtron 1.0 brings a dashboard that follows GitOps apps",
+    "text": "A look at the 1.0 release and its Kubernetes dashboard, which shows clusters and the applications deployed on them together.",
+    "url": "https://thenewstack.io/devtrons-kubernetes-dashboard-tracks-gitops-driven-apps/"
+  },
+  {
+    "date": "2024-11-05",
+    "kind": "analysis",
+    "by": "AWS Partner Network blog",
+    "title": "DevOps on Amazon EKS with Devtron",
+    "text": "AWS walks through how Devtron handles delivery and daily operations on Amazon EKS.",
+    "url": "https://aws.amazon.com/blogs/apn/enhancing-devops-efficiency-on-amazon-eks-with-devtron"
+  },
+  {
+    "date": "2023-11-17",
+    "kind": "interview",
+    "by": "Techstrong TV",
+    "title": "Rajesh Razdan at KubeCon North America 2023",
+    "text": "A video interview from the show floor about moving to Kubernetes with an open-source platform.",
+    "url": "https://techstrong.tv/videos/kubecon-cloudnativecon-north-america-2023/rajesh-razdan-devtron-kubecon-cloudnativecon-north-america-2023",
+    "also": [["Cloud Native Now", "https://cloudnativenow.com/topics/kubecon-2023-open-source-kubernetes-migration/"]]
+  },
+  {
+    "date": "2023-07-13",
+    "kind": "news",
+    "by": "ThePrint",
+    "title": "Coredge and Devtron offer GitOps as a service",
+    "text": "The partnership serves large companies and telecom operators.",
+    "url": "https://theprint.in/ani-press-releases/coredge-and-devtron-collaborate-to-provide-gitops-as-a-service-specially-tailored-for-enterprise-and-telco-customers-worldwide/1667343"
+  },
+  {
+    "date": "2023-02-15",
+    "kind": "analysis",
+    "by": "The New Stack",
+    "title": "Tech backgrounder: Devtron",
+    "text": "A profile of the platform: the problem it solves, how it is built and who it is for.",
+    "url": "https://thenewstack.io/tech-backgrounder-devtron-the-kubernetes-native-devops-platform/"
+  },
+  {
+    "date": "2022-10-26",
+    "kind": "news",
+    "by": "TechCrunch",
+    "title": "Devtron raises $12 million, led by Insight Partners",
+    "text": "The Series A round, with Leo Capital taking part, pays for work on the open-source platform and the team behind it.",
+    "url": "https://techcrunch.com/2022/10/26/devtron-raises-fresh-capital-for-its-cloud-devops-platform/",
+    "also": [
+      [
+        "Insight Partners",
+        "https://www.insightpartners.com/about-us/news-press/devops-modernization-platform-devtron-announces-12-million-in-funding-from-global-software-investor-insight-partners/"
+      ],
+      [
+        "YourStory",
+        "https://yourstory.com/2022/10/gurugram-startup-devtron-devops-platform-funding-insight-partners-kubernetes"
+      ],
+      [
+        "Business Standard",
+        "https://www.business-standard.com/article/companies/software-delivery-firm-devtron-raises-12-mn-funding-from-insight-partners-122102700705_1.html"
+      ],
+      ["Inc42", "https://inc42.com/buzz/saas-startup-devtron-raises-12-mn-to-offer-businesses-improve-user-interface/"]
+    ]
+  },
+  {
+    "date": "2022-02-09",
+    "kind": "analysis",
+    "by": "iTWire",
+    "title": "Accelerate your Kubernetes journey with Devtron",
+    "text": "An introduction to the open-source platform for teams that are new to Kubernetes.",
+    "url": "https://itwire.com/business-it-news/open-source/accelerate-your-kubernetes-journey-with-devtron"
+  },
+  {
+    "date": "2021-06",
+    "kind": "interview",
+    "by": "Financial Express",
+    "title": "A business opportunity in developers’ needs",
+    "text": "Why the founders started a company to make life easier for the people who ship software.",
+    "url": "https://www.financialexpress.com/industry/sme/devtron-a-business-opportunity-in-developers-needs/2274094/"
+  },
+  {
+    "date": "2021-05-08",
+    "kind": "analysis",
+    "by": "DZone",
+    "title": "AppOps with Kubernetes and Devtron",
+    "text": "An early article on running applications on Kubernetes with Devtron, soon after it became open source.",
+    "url": "https://dzone.com/articles/appops-with-kubernetes-and-devtron-the-perfect-fit"
+  }
+]

@@ -1,0 +1,39 @@
+---
+import Base from '@/layouts/Base.astro';
+import Logos from '@/components/Logos.astro';
+import Reviews from '@/components/Reviews.astro';
+
+const seo = {
+  "title": "Devtron platform walkthrough | Devtron",
+  "description": "Take a guided walkthrough of Devtron with an engineer: CI/CD, GitOps, release approvals, security, cost and incidents working together."
+};
+---
+
+<Base {...seo} id="walkthrough" parent={{ name: 'Platform', url: '/platform' }}>
+<section class="stage form" data-f="line">
+  <div class="two">
+    <div>
+      <h1>Take a guided walkthrough of Devtron</h1><p class="lead">See how delivery, security, cost and incidents work together, with your setup in mind.</p>
+      <ul class="checks"><li>An application from repository to production</li><li>Scans, policies and approvals on the way</li><li>An incident that Atlas traces and fixes</li><li>What it costs to run, by application</li></ul>
+    </div>
+    <form data-astro-reload data-form="demo">
+      <label for="wt-n">Name<input id="wt-n" name="name" autocomplete="name" required></label><label for="wt-e">Work email<input id="wt-e" name="email" type="email" autocomplete="email" required></label><label for="wt-c">Company<input id="wt-c" name="company" autocomplete="organization" required></label><label for="wt-j">Job title (optional)<input id="wt-j" name="jobtitle" autocomplete="organization-title"></label><label class="full" for="wt-m">What should we show you? (optional)<textarea id="wt-m" name="message"></textarea></label><label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="full act">
+        <button class="btn" type="submit">Book a walkthrough</button>
+      </div>
+      <p class="full" data-sent role="status" hidden></p><small class="full">By sending this, you agree to our <a href="/privacy-policy">privacy policy</a>.</small>
+    </form>
+  </div>
+</section>
+<section class="band">
+  <div class="duo">
+    <div class="head"><h2>Prefer to watch first?</h2><p>The recorded walkthrough takes 12 minutes. It shows the platform as it was in 2023, before Atlas. <a class="go" href="/videos/devtron-full-platform-walkthrough">Watch the video</a></p></div>
+    <figure class="shot"><img src="/img/releases.webp" alt="Releases in Devtron" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+<section class="band slim"><Logos /></section>
+<section class="band">
+  <h2>What engineers say</h2>
+  <Reviews count={9} />
+</section>
+</Base>

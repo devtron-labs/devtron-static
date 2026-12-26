@@ -1,0 +1,23 @@
+---
+// The scene and call to action that end a page.
+import { FREE_URL } from '@/config';
+const {
+  title = 'See Devtron on your own cluster',
+  text = 'Thirty minutes with an engineer, or start alone with Freemium.',
+} = Astro.props;
+---
+
+<section class="stage end" data-f="close">
+  <div class="txt">
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <div class="act">
+      <a class="btn" href="/demo">
+        Book a demo
+      </a>
+      <a class="btn alt" href={FREE_URL} rel="noopener">
+        Start free
+      </a>
+    </div>
+  </div>
+</section>

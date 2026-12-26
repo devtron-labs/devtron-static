@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Closing from '@/components/Closing.astro';
+
+const seo = {
+  "title": "Devtron FAQ: DevOps, Kubernetes and CI/CD answers",
+  "description": "Get clear, practical answers to common questions about DevOps, Kubernetes, CI/CD, security, cloud services and Devtron, written for engineers."
+};
+const ABOUT = {
+  devtron: 'What Devtron does, how to install it and how it fits your setup.',
+  kubernetes: 'How Kubernetes works, and how to run applications on it.',
+  'ci-cd': 'From the first pipeline to steady releases.',
+  security: 'Access, policies, scans and safe pipelines.',
+  cloud: 'Managed Kubernetes on Amazon and Azure, and what it costs.',
+  tools: 'Argo CD, Jenkins, GitHub and GitLab explained.',
+};
+const all = await getCollection('faq');
+const topics = Object.entries(ABOUT).map(([id, about]) => ({
+  id,
+  about,
+  label: all.find((e) => e.id === id).data.label,
+  pages: all.filter((e) => e.id.startsWith(`${id}/`)),
+}));
+---
+
+<Base {...seo} id="faq" parent={{ name: 'Resources', url: '/resources' }}>
+<section class="stage" data-f="sort">
+  <div class="txt">
+    <h1>Answers on Kubernetes, CI/CD and DevOps</h1><p>Short answers to what platform teams ask most, sorted by topic.</p>
+    <div class="act"><a class="btn" href="/faq/kubernetes">Start with Kubernetes</a><a class="btn alt" href="/faq/devtron">Questions about Devtron</a></div>
+  </div>
+</section>
+<section class="band">
+  <h2>Pick a topic</h2>
+  <div class="rows" data-lay="flow">
+    {topics.map((t) => (
+      <div class="row topic">
+        <h3><a href={`/faq/${t.id}`}>{t.label}</a></h3>
+        <p>{t.about}</p>
+        <ul class="links">{t.pages.map((p) => <li><a href={`/faq/${p.id}`}>{p.data.label}</a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+</section>
+<Closing title="Didn’t find your question?" text="Ask an engineer in a demo, or the community on Discord." />
+</Base>

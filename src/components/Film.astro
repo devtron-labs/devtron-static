@@ -1,0 +1,32 @@
+---
+// A video that loads the player only after a click, so visitors who don't play it send nothing to Vimeo.
+import { SITE } from '@/config';
+const { heading, description, vimeo, cover, uploaded, duration } = Astro.props;
+const iso = (d) => {
+  const [s, m = 0, h = 0] = d.split(':').map(Number).reverse();
+  return `PT${h ? `${h}H` : ''}${m}M${s}S`;
+};
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: heading,
+  description,
+  thumbnailUrl: SITE + cover,
+  uploadDate: uploaded,
+  embedUrl: `https://player.vimeo.com/video/${vimeo}`,
+  ...(duration ? { duration: iso(duration) } : {}),
+};
+---
+
+<div class="film">
+  <a href={`https://vimeo.com/${vimeo}`} data-film={vimeo} data-title={heading} rel="noopener">
+    <img src={cover} alt="" decoding="async" />
+    <span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 4.5v15l13-7.500z" fill="currentColor" />
+      </svg>
+      Play{duration ? `, ${duration.replace(/^0/, '')} min` : ' the recording'}
+    </span>
+  </a>
+</div>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />
