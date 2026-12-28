@@ -8,7 +8,7 @@ npm run dev      # http://localhost:4321
 npm run check    # everything that must pass before a commit
 ```
 
-Needs Node 22.12 or newer. For the tests, run `npx playwright install chromium` once.
+Needs Node 22.23.4 or newer. For the tests, run `npx playwright install chromium` once.
 
 | Read                                         | For                                                                               |
 | -------------------------------------------- | --------------------------------------------------------------------------------- |

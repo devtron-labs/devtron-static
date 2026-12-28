@@ -21,15 +21,14 @@ How to use this file: take an item by writing your name or branch in **Who**. Wh
 
 ### Launch
 
-| #   | P   | Item                                           | Who | Done when                                                                                                                                             |
-| --- | --- | ---------------------------------------------- | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 7   | 1   | Build and run the container image              |     | `docker build` passes, and pages, blog, redirects and the 404 page all answer. The nginx rules were tested on their own, the image was not built yet. |
-| 8   | 1   | Staging                                        |     | A hidden address the team can open                                                                                                                    |
-| 9   | 1   | Test on real phones, and in Safari and Firefox |     | iPhone, one mid-range Android, Safari and Firefox looked at. Only Chromium has been tested.                                                           |
-| 10  | 2   | Speed on staging                               |     | Measured on a phone profile: main text within 2.5 s, no layout shift                                                                                  |
-| 11  | 2   | Triggers in Tag Manager                        |     | Events from docs/ARCHITECTURE.md arrive, `generate_lead` is a conversion                                                                              |
-| 12  | 1   | Switch the domain                              |     | Steps in docs/GO-LIVE.md are done, with a yes from the product owner                                                                                  |
-| 13  | 2   | Search Console after the switch                |     | Sitemap submitted, two weeks without a rise in missing pages                                                                                          |
+| #   | P   | Item                                           | Who | Done when                                                                                   |
+| --- | --- | ---------------------------------------------- | --- | ------------------------------------------------------------------------------------------- |
+| 8   | 1   | Staging                                        |     | A hidden address the team can open                                                          |
+| 9   | 1   | Test on real phones, and in Safari and Firefox |     | iPhone, one mid-range Android, Safari and Firefox looked at. Only Chromium has been tested. |
+| 10  | 2   | Speed on staging                               |     | Measured on a phone profile: main text within 2.5 s, no layout shift                        |
+| 11  | 2   | Triggers in Tag Manager                        |     | Events from docs/ARCHITECTURE.md arrive, `generate_lead` is a conversion                    |
+| 12  | 1   | Switch the domain                              |     | Steps in docs/GO-LIVE.md are done, with a yes from the product owner                        |
+| 13  | 2   | Search Console after the switch                |     | Sitemap submitted, two weeks without a rise in missing pages                                |
 
 ### Code
 
@@ -54,6 +53,7 @@ How to use this file: take an item by writing your name or branch in **Who**. Wh
 
 | Date       | Item                                                                                                        |
 | ---------- | ----------------------------------------------------------------------------------------------------------- |
+| 2026-12-28 | Container image on Node 26 and nginx 1.30, built and run: pages, blog, redirects and the 404 page answer    |
 | 2026-12-26 | Every remaining page of the previous site: guides, FAQ, webinars, videos, ebooks, reviews, legal, campaigns |
 | 2026-12-26 | Menu on phones: an icon instead of text, a proper "Start free" button, a link to resources                  |
 | 2026-12-26 | News as a timeline by year, from 2021 to 2025                                                               |

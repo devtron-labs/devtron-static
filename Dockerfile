@@ -1,4 +1,4 @@
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -17,7 +17,7 @@ ARG PUBLIC_CLARITY_ID=q5cdkfs685
 ARG PUBLIC_AHREFS_KEY=zRQfiGfgA62WbD8KHfcskQ
 RUN npm run build && npm run check:links
 
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginxinc/nginx-unprivileged:1.30-alpine
 # On staging the blog can come from the live site. In production, set the blog server's own address.
 ENV BLOG_ORIGIN=https://devtron.ai NGINX_RESOLVER=1.1.1.1
 COPY deploy/nginx.conf.template /etc/nginx/templates/default.conf.template
